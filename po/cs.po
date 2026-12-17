@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: NetworkManager-gpclient\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-10-26 09:44+0000\n"
+"POT-Creation-Date: 2026-10-28 22:57+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Czech\n"
@@ -51,6 +51,10 @@ msgstr "Ověření selhalo. Zadejte přihlašovací údaje pro „%s“ znovu."
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Authentication:"
 msgstr "Ověření:"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Automatic"
+msgstr "Automaticky"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Automatic (enable when the portal needs it)"
@@ -150,9 +154,17 @@ msgstr ""
 msgid "Legacy TLS renegotiation:"
 msgstr "Starší opětovné vyjednání TLS:"
 
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Linux"
+msgstr "Linux"
+
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "MTU:"
 msgstr "MTU:"
+
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Mac"
+msgstr "Mac"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
@@ -167,6 +179,10 @@ msgstr ""
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Never"
 msgstr "Nikdy"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Operating system:"
+msgstr "Operační systém:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
@@ -249,6 +265,10 @@ msgstr ""
 "K jaké bráně se připojit. Seznam se vyplní po prvním úspěšném připojení.\n"
 "Pokud portál zvolenou bránu už nenabízí, použije se první návrh."
 
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Windows"
+msgstr "Windows"
+
 #: auth-dialog/nm-gpclient-auth-dialog.py
 msgid "_Cancel"
 msgstr "_Zrušit"
@@ -280,6 +300,10 @@ msgstr "gateway nesmí začínat znakem „-“ ani obsahovat mezery či řídic
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "hip-script must be an absolute path"
 msgstr "hip-script musí být absolutní cesta"
+
+#: plugins/gnome/nm-gpclient-validate.h
+msgid "os must be Linux, Windows, or Mac"
+msgstr "os musí být Linux, Windows nebo Mac"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "seconds (0 = NetworkManager default)"

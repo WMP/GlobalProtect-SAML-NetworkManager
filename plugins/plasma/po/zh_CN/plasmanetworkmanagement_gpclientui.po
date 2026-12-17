@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasmanetworkmanagement_gpclientui\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-10-26 09:43+0000\n"
+"POT-Creation-Date: 2026-12-17 16:13+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -167,10 +167,20 @@ msgstr "留空以使用自动 VPN DNS（推荐）"
 msgid "Legacy TLS renegotiation:"
 msgstr "旧版 TLS 重新协商："
 
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Linux"
+msgstr "Linux"
+
 #: rc.cpp
 #, kde-format
 msgid "MTU:"
 msgstr "MTU："
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Mac"
+msgstr "Mac"
 
 #: rc.cpp
 #, kde-format
@@ -192,6 +202,11 @@ msgstr "NetworkManager 默认值（通常为 60 秒）"
 #, kde-format
 msgid "Never"
 msgstr "从不"
+
+#: rc.cpp
+#, kde-format
+msgid "Operating system:"
+msgstr "操作系统:"
 
 #: rc.cpp
 #, kde-format
@@ -287,6 +302,16 @@ msgid ""
 msgstr ""
 "要连接到哪个网关。该列表在首次成功连接后填充。\n"
 "如果门户不再提供所选网关，则改用第一个提议。"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Windows"
+msgstr "Windows"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "os must be Linux, Windows, or Mac"
+msgstr "os 必须为 Linux、Windows 或 Mac"
 
 #: rc.cpp
 #, kde-format

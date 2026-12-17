@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: NetworkManager-gpclient\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-10-26 09:44+0000\n"
+"POT-Creation-Date: 2026-10-28 22:57+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Finnish\n"
@@ -51,6 +51,10 @@ msgstr "Todennus epäonnistui. Anna yhteyden “%s” tunnistetiedot uudelleen."
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Authentication:"
 msgstr "Todennus:"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Automatic"
+msgstr "Automaattinen"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Automatic (enable when the portal needs it)"
@@ -150,9 +154,17 @@ msgstr ""
 msgid "Legacy TLS renegotiation:"
 msgstr "Vanha TLS-uudelleenneuvottelu:"
 
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Linux"
+msgstr "Linux"
+
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "MTU:"
 msgstr "MTU:"
+
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Mac"
+msgstr "Mac"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
@@ -167,6 +179,10 @@ msgstr ""
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Never"
 msgstr "Ei koskaan"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Operating system:"
+msgstr "Käyttöjärjestelmä:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
@@ -249,6 +265,10 @@ msgstr ""
 "Mihin yhdyskäytävään yhdistetään. Luettelo täytetään ensimmäisen onnistuneen yhteyden jälkeen.\n"
 "Jos portaali ei enää tarjoa valittua yhdyskäytävää, käytetään ensimmäistä ehdotusta."
 
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Windows"
+msgstr "Windows"
+
 #: auth-dialog/nm-gpclient-auth-dialog.py
 msgid "_Cancel"
 msgstr "_Peruuta"
@@ -280,6 +300,10 @@ msgstr "yhdyskäytävä ei saa alkaa merkillä ”-” eikä sisältää välily
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "hip-script must be an absolute path"
 msgstr "hip-script-arvon on oltava absoluuttinen polku"
+
+#: plugins/gnome/nm-gpclient-validate.h
+msgid "os must be Linux, Windows, or Mac"
+msgstr "os-arvon on oltava Linux, Windows tai Mac"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "seconds (0 = NetworkManager default)"

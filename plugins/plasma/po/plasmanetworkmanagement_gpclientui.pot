@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: plasmanetworkmanagement_gpclientui\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-10-26 12:55+0000\n"
+"POT-Creation-Date: 2026-12-17 16:13+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -178,9 +178,19 @@ msgstr ""
 msgid "Legacy TLS renegotiation:"
 msgstr ""
 
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Linux"
+msgstr ""
+
 #: rc.cpp
 #, kde-format
 msgid "MTU:"
+msgstr ""
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Mac"
 msgstr ""
 
 #: rc.cpp
@@ -202,6 +212,11 @@ msgstr ""
 #: gpclientwidget.cpp
 #, kde-format
 msgid "Never"
+msgstr ""
+
+#: rc.cpp
+#, kde-format
+msgid "Operating system:"
 msgstr ""
 
 #: rc.cpp
@@ -300,6 +315,16 @@ msgid ""
 "successful connection.\n"
 "If the chosen gateway is not offered by the portal any more, the first "
 "proposal is used instead."
+msgstr ""
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Windows"
+msgstr ""
+
+#: gpclientui.cpp
+#, kde-format
+msgid "os must be Linux, Windows, or Mac"
 msgstr ""
 
 #: rc.cpp

@@ -101,7 +101,7 @@ def test_connect_command_omits_optional_flags_by_default(
         vpn_username="",
     )
 
-    for flag in ("--fix-openssl", "--hip", "--as-gateway", "--user"):
+    for flag in ("--fix-openssl", "--hip", "--as-gateway", "--user", "--os"):
         assert flag not in argv
     assert argv == [
         "--log-format",
@@ -111,6 +111,36 @@ def test_connect_command_omits_optional_flags_by_default(
         "--",
         "portal.example.com",
     ]
+
+
+@pytest.mark.parametrize("value", ["Linux", "Windows", "Mac"])
+def test_os_override_is_validated(service_module, value):
+    assert service_module.resolve_os_override(value) == value
+
+
+@pytest.mark.parametrize("value", ["", "  "])
+def test_empty_os_override_keeps_runtime_default(service_module, value):
+    assert service_module.resolve_os_override(value) is None
+
+
+@pytest.mark.parametrize("value", ["linux", "Ubuntu", "--hip"])
+def test_invalid_os_override_is_rejected(service_module, value):
+    with pytest.raises(ValueError, match="must be one of"):
+        service_module.resolve_os_override(value)
+
+
+@pytest.mark.parametrize("value", ["Linux", "Windows", "Mac"])
+def test_connect_command_passes_os_override(service_module, monkeypatch, tmp_path, value):
+    argv, _ = _command(
+        service_module,
+        monkeypatch,
+        tmp_path,
+        os_override=value,
+        **TYPICAL,
+    )
+
+    assert f"--os={value}" in argv
+    assert argv.index("connect") < argv.index(f"--os={value}") < argv.index("--")
 
 
 BROWSER_SETTINGS = [

@@ -51,6 +51,9 @@ private Q_SLOTS:
     void trimsGateway();
     void fieldValidity_data();
     void fieldValidity();
+    void osOverride_data();
+    void osOverride();
+    void automaticOsOverrideRemovesKey();
     void readsBooleansIgnoringCase_data();
     void readsBooleansIgnoringCase();
     void mtuTyping_data();
@@ -384,6 +387,43 @@ void GpclientWidgetTest::fieldValidity()
 
     QCOMPARE(widget.isValid(), valid);
     QCOMPARE(spy.last().at(0).toBool(), valid);
+}
+
+void GpclientWidgetTest::osOverride_data()
+{
+    QTest::addColumn<QString>("os");
+    QTest::newRow("Linux") << QStringLiteral("Linux");
+    QTest::newRow("Windows") << QStringLiteral("Windows");
+    QTest::newRow("Mac") << QStringLiteral("Mac");
+}
+
+void GpclientWidgetTest::osOverride()
+{
+    QFETCH(QString, os);
+    GpclientWidget widget(makeSetting({{QStringLiteral("gateway"), QStringLiteral("vpn.example.com")},
+                                       {QStringLiteral("os"), os}}, 0));
+    auto *combo = widget.findChild<QComboBox *>(QStringLiteral("osComboBox"));
+    QVERIFY(combo);
+    QCOMPARE(combo->currentData().toString(), os);
+    QVERIFY(widget.isValid());
+
+    NetworkManager::VpnSetting result;
+    result.fromMap(widget.setting());
+    QCOMPARE(result.data().value(QStringLiteral("os")), os);
+}
+
+void GpclientWidgetTest::automaticOsOverrideRemovesKey()
+{
+    GpclientWidget widget(makeSetting({{QStringLiteral("gateway"), QStringLiteral("vpn.example.com")},
+                                       {QStringLiteral("os"), QStringLiteral("Windows")}}, 0));
+    auto *combo = widget.findChild<QComboBox *>(QStringLiteral("osComboBox"));
+    QVERIFY(combo);
+    combo->setCurrentIndex(0);
+    QVERIFY(widget.isValid());
+
+    NetworkManager::VpnSetting result;
+    result.fromMap(widget.setting());
+    QVERIFY(!result.data().contains(QStringLiteral("os")));
 }
 
 void GpclientWidgetTest::readsBooleansIgnoringCase_data()

@@ -41,7 +41,7 @@ RULES = {
         "makes the base directory absolute for libnm": r"base_dir = g_canonicalize_filename \(dir, NULL\);.*nm_keyfile_read \(keyfile, base_dir,",
         "never returns NULL without an error": r"if \(error && !\*error\)\s*g_set_error_literal",
         "checks the fields with the rules of the editors": r"nm_gpclient_validate_form \(",
-        "checks the certificate and key paths": r'"usercert"\),\s*nm_setting_vpn_get_data_item \(s_vpn, "userkey"\)\);',
+        "checks the certificate and key paths": r'"usercert"\),\s*nm_setting_vpn_get_data_item \(s_vpn, "userkey"\),\s*nm_setting_vpn_get_data_item \(s_vpn, "os"\)\);',
         "translates the message of the rule": r"_\(problem\)",
         "gives a new UUID": r"nm_utils_uuid_generate \(\)[^}]*NM_SETTING_CONNECTION_UUID",
         "drops the secrets": r"nm_connection_clear_secrets \(connection\)",
@@ -367,7 +367,7 @@ def uncovered(headers, catalog_text, cpp, translated=False):
 
 def test_every_message_of_the_helper_headers_is_in_the_plasma_catalog():
     headers = [read(HEADER), read(VALIDATOR)]
-    assert len(english_messages(*headers)) == 9
+    assert len(english_messages(*headers)) == 10
     assert uncovered(headers, read(POT), PLASMA) == []
 
 

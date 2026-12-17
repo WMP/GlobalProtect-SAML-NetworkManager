@@ -129,6 +129,19 @@ nm_gpclient_validate_browser (const char *text)
     return 1;
 }
 
+/* os is optional: an empty value keeps gpclient's runtime OS detection. */
+static inline int
+nm_gpclient_validate_os (const char *text)
+{
+    size_t len;
+
+    text = nm_gpclient_validate_strip (text, &len);
+    return len == 0
+           || (len == 5 && memcmp (text, "Linux", 5) == 0)
+           || (len == 7 && memcmp (text, "Windows", 7) == 0)
+           || (len == 3 && memcmp (text, "Mac", 3) == 0);
+}
+
 /* dns is optional: mirrors parse_dns_servers (entries separated by commas,
  * semicolons or white space). The service ignores an entry that is no IP
  * address, so each entry must be an IPv4 or IPv6 address. */
@@ -209,7 +222,8 @@ nm_gpclient_validate_form (const char *gateway,
                            int hip_enabled,
                            const char *hip_script,
                            const char *usercert,
-                           const char *userkey)
+                           const char *userkey,
+                           const char *os)
 {
     size_t len;
 
@@ -222,6 +236,8 @@ nm_gpclient_validate_form (const char *gateway,
         return N_("username must not start with '-' or contain control characters");
     if (!nm_gpclient_validate_browser (browser))
         return N_("browser must be a name, a command name or an absolute path without spaces");
+    if (!nm_gpclient_validate_os (os))
+        return N_("os must be Linux, Windows, or Mac");
     if (!nm_gpclient_validate_dns (dns))
         return N_("dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces");
     if (hip_enabled && !nm_gpclient_validate_hip_script (hip_script))

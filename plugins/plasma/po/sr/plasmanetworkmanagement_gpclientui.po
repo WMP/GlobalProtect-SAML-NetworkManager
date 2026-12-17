@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasmanetworkmanagement_gpclientui\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-10-26 09:43+0000\n"
+"POT-Creation-Date: 2026-12-17 16:13+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Serbian\n"
@@ -167,10 +167,20 @@ msgstr "Оставите празно за аутоматски DNS из VPN-а 
 msgid "Legacy TLS renegotiation:"
 msgstr "Старо поновно преговарање TLS-а:"
 
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Linux"
+msgstr "Linux"
+
 #: rc.cpp
 #, kde-format
 msgid "MTU:"
 msgstr "MTU:"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Mac"
+msgstr "Mac"
 
 #: rc.cpp
 #, kde-format
@@ -192,6 +202,11 @@ msgstr "Подразумевано за NetworkManager (обично 60 s)"
 #, kde-format
 msgid "Never"
 msgstr "Никада"
+
+#: rc.cpp
+#, kde-format
+msgid "Operating system:"
+msgstr "Оперативни систем:"
 
 #: rc.cpp
 #, kde-format
@@ -287,6 +302,16 @@ msgid ""
 msgstr ""
 "Са којим мрежним пролазом се повезати. Списак се попуњава након првог успешног повезивања.\n"
 "Ако изабрани мрежни пролаз портал више не нуди, уместо њега се користи први предлог."
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Windows"
+msgstr "Windows"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "os must be Linux, Windows, or Mac"
+msgstr "os мора бити Linux, Windows или Mac"
 
 #: rc.cpp
 #, kde-format

@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasmanetworkmanagement_gpclientui\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-10-26 09:44+0000\n"
+"POT-Creation-Date: 2026-12-17 16:13+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Bulgarian\n"
@@ -167,10 +167,20 @@ msgstr "Оставете празно за автоматичен DNS от VPN (
 msgid "Legacy TLS renegotiation:"
 msgstr "Остаряло повторно договаряне на TLS:"
 
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Linux"
+msgstr "Linux"
+
 #: rc.cpp
 #, kde-format
 msgid "MTU:"
 msgstr "MTU:"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Mac"
+msgstr "Mac"
 
 #: rc.cpp
 #, kde-format
@@ -192,6 +202,11 @@ msgstr "Стандартно за NetworkManager (обикновено 60 s)"
 #, kde-format
 msgid "Never"
 msgstr "Никога"
+
+#: rc.cpp
+#, kde-format
+msgid "Operating system:"
+msgstr "Операционна система:"
 
 #: rc.cpp
 #, kde-format
@@ -287,6 +302,16 @@ msgid ""
 msgstr ""
 "С кой шлюз да се свърже. Списъкът се попълва след първата успешна връзка.\n"
 "Ако избраният шлюз вече не се предлага от портала, вместо това се използва първото предложение."
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Windows"
+msgstr "Windows"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "os must be Linux, Windows, or Mac"
+msgstr "os трябва да е Linux, Windows или Mac"
 
 #: rc.cpp
 #, kde-format

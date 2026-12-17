@@ -125,6 +125,23 @@ def test_start_gpclient_leaves_out_optional_flags_by_default(start_env):
     assert "GP_BROWSER" not in dumped["env"]
 
 
+def test_start_gpclient_passes_os_override(start_env):
+    start_env.plugin.os_override = "Windows"
+
+    assert start_env.start() is True
+
+    argv = json.loads(start_env.dump.read_text())["argv"]
+    assert "--os=Windows" in argv
+    assert argv.index("connect") < argv.index("--os=Windows") < argv.index("--")
+
+
+def test_start_gpclient_leaves_out_os_override_by_default(start_env):
+    assert start_env.start() is True
+
+    argv = json.loads(start_env.dump.read_text())["argv"]
+    assert not any(arg == "--os" or arg.startswith("--os=") for arg in argv)
+
+
 def test_start_gpclient_passes_the_mtu_before_the_browser(start_env):
     start_env.plugin.mtu = 1300
 
