@@ -105,6 +105,8 @@ int main (int argc, char **argv)
     else if (!strcmp (op, "save_os")) { nm_gpclient_editor_save_os (v, atoi (a[0])); have_ret = 0; }
     else if (!strcmp (op, "constants")) { printf ("saml=%d\nauto=%s\nbrowsers=", SAML_TIMEOUT_DEFAULT, GATEWAY_AUTO_LABEL);
         for (i = 0; browser_values[i]; i++) { printf ("%s;", browser_values[i]); }
+        printf ("\nos_labels=");
+        for (i = 0; os_labels[i]; i++) { printf ("%s;", os_labels[i]); }
         printf ("\n"); have_ret = 0; }
     else return 2;
 
@@ -167,6 +169,7 @@ def test_the_constants(program):
     assert "saml=360\n" in out
     assert "auto=First proposed by portal (automatic)\n" in out
     assert "browsers=edge;firefox;chrome;chromium;default;\n" in out
+    assert "os_labels=Linux;Windows;Mac;\n" in out
 
 
 @pytest.mark.parametrize("items, expected", [
