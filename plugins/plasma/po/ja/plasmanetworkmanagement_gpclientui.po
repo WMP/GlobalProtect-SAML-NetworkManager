@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasmanetworkmanagement_gpclientui\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-10-26 09:43+0000\n"
+"POT-Creation-Date: 2026-12-17 15:59+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Japanese\n"
@@ -40,7 +40,8 @@ msgid ""
 "is a gateway\" below."
 msgstr ""
 "GlobalProtect ポータルのアドレス (例: vpn.company.com)。\n"
-"お使いの組織からゲートウェイのアドレスを受け取った場合は、下の「アドレスはゲートウェイです」にもチェックを入れてください。"
+"お使いの組織からゲートウェイのアドレスを受け取った場合は、下の「アドレスは"
+"ゲートウェイです」にもチェックを入れてください。"
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -52,7 +53,7 @@ msgstr "常に有効"
 msgid "Authentication:"
 msgstr "認証:"
 
-#: rc.cpp
+#: rc.cpp gpclientwidget.cpp
 #, kde-format
 msgid "Automatic"
 msgstr "自動"
@@ -74,7 +75,8 @@ msgid ""
 "option; \"default\" uses your desktop's default browser.\n"
 "Select 'Custom...' to give the full path to your own executable."
 msgstr ""
-"SAML/2FA 認証に使用するブラウザー。\"edge\" は最も検証されている選択肢です。\"default\" はデスクトップの既定のブラウザーを使用します。\n"
+"SAML/2FA 認証に使用するブラウザー。\"edge\" は最も検証されている選択肢です。"
+"\"default\" はデスクトップの既定のブラウザーを使用します。\n"
 "独自の実行ファイルのフルパスを指定するには「カスタム...」を選択してください。"
 
 #: rc.cpp
@@ -89,8 +91,55 @@ msgid ""
 "Username and password: the portal asks on the terminal - the credentials and "
 "any token are requested in a dialog instead."
 msgstr ""
-"ブラウザー: ポータルがシングルサインオン用のブラウザーウィンドウを開きます (既定)。\n"
-"ユーザー名とパスワード: ポータルが端末で入力を求めます。代わりにダイアログで認証情報とトークンを入力します。"
+"ブラウザー: ポータルがシングルサインオン用のブラウザーウィンドウを開きます "
+"(既定)。\n"
+"ユーザー名とパスワード: ポータルが端末で入力を求めます。代わりにダイアログで"
+"認証情報とトークンを入力します。"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "Cannot export the connection: %1"
+msgstr "接続をエクスポートできません: %1"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "Cannot import the connection: %1"
+msgstr "接続をインポートできません: %1"
+
+#: gpclientauthwidget.cpp
+#, kde-format
+msgid "Certificate passphrase"
+msgstr "証明書のパスフレーズ"
+
+#: rc.cpp
+#, kde-format
+msgid "Certificate passphrase:"
+msgstr "証明書のパスフレーズ:"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose a file"
+msgstr "ファイルを選択"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the HIP script"
+msgstr "HIP スクリプトを選択"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the client certificate"
+msgstr "クライアント証明書を選択"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the private key"
+msgstr "秘密鍵を選択"
+
+#: rc.cpp
+#, kde-format
+msgid "Client certificate:"
+msgstr "クライアント証明書:"
 
 #: rc.cpp
 #, kde-format
@@ -114,10 +163,22 @@ msgstr "空の場合: 組み込みの HIP レポート"
 
 #: rc.cpp
 #, kde-format
+msgid "Empty: no client certificate"
+msgstr "空: クライアント証明書なし"
+
+#: rc.cpp
+#, kde-format
+msgid "Empty: the key is in the certificate file"
+msgstr "空: 鍵は証明書ファイルに含まれます"
+
+#: rc.cpp
+#, kde-format
 msgid ""
 "Enable HIP (Host Integrity Protection) to send host information to the VPN "
 "gateway. This is required by some organizations for security compliance."
-msgstr "HIP (Host Integrity Protection) を有効にすると、ホスト情報を VPN ゲートウェイに送信します。セキュリティコンプライアンスのために必要とする組織もあります。"
+msgstr ""
+"HIP (Host Integrity Protection) を有効にすると、ホスト情報を VPN ゲートウェイ"
+"に送信します。セキュリティコンプライアンスのために必要とする組織もあります。"
 
 #: rc.cpp
 #, kde-format
@@ -132,7 +193,8 @@ msgid ""
 "authenticate twice."
 msgstr ""
 "上のアドレスがポータルではなくゲートウェイの場合に有効にしてください。\n"
-"無効の場合は最初にポータルのワークフローが試され、認証が 2 回必要になることがあります。"
+"無効の場合は最初にポータルのワークフローが試され、認証が 2 回必要になることが"
+"あります。"
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -164,8 +226,22 @@ msgid ""
 "s. While a connection has no timeout of its own (0) and you have not changed "
 "this field, choosing browser authentication sets 360 s."
 msgstr ""
-"ブラウザーでのログインを含め、VPN の接続を NetworkManager が待つ時間 (vpn.timeout)。\n"
-"0 は NetworkManager の既定値 (通常 60 秒) を使用します。MFA を使う SAML ログインには短すぎることがよくあります。ブラウザー認証の新しい接続は 360 秒で始まります。接続に独自のタイムアウトがなく (0)、このフィールドを変更していない間は、ブラウザー認証を選ぶと 360 秒に設定されます。"
+"ブラウザーでのログインを含め、VPN の接続を NetworkManager が待つ時間 "
+"(vpn.timeout)。\n"
+"0 は NetworkManager の既定値 (通常 60 秒) を使用します。MFA を使う SAML ログ"
+"インには短すぎることがよくあります。ブラウザー認証の新しい接続は 360 秒で始ま"
+"ります。接続に独自のタイムアウトがなく (0)、このフィールドを変更していない間"
+"は、ブラウザー認証を選ぶと 360 秒に設定されます。"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "In the login dialog"
+msgstr "ログインダイアログ内"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "In the service (default)"
+msgstr "サービス内 (既定)"
 
 #: rc.cpp
 #, kde-format
@@ -179,8 +255,23 @@ msgstr "レガシー TLS 再ネゴシエーション:"
 
 #: rc.cpp
 #, kde-format
+msgid "Let NetworkManager set the routes and DNS (experimental)"
+msgstr "NetworkManager にルートと DNS を設定させる (実験的)"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Linux"
+msgstr "Linux"
+
+#: rc.cpp
+#, kde-format
 msgid "MTU:"
 msgstr "MTU:"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Mac"
+msgstr "Mac"
 
 #: rc.cpp
 #, kde-format
@@ -193,8 +284,22 @@ msgid ""
 "1 to 575 are saved as 576, the lowest value that is used."
 msgstr ""
 "トンネル内のパケットの最大サイズ。\n"
-"自動 (0): openconnect が値を選びます。値を下げる (例: 1300-1400) と、トンネルが ESP から HTTPS にフォールバックして \"Message too long\" が出る場合に改善することがあります。\n"
-"ゲートウェイが独自の MTU を送らない場合にのみ有効です。1 から 575 の値は、使用できる最小値の 576 として保存されます。"
+"自動 (0): openconnect が値を選びます。値を下げる (例: 1300-1400) と、トンネル"
+"が ESP から HTTPS にフォールバックして \"Message too long\" が出る場合に改善"
+"することがあります。\n"
+"ゲートウェイが独自の MTU を送らない場合にのみ有効です。1 から 575 の値は、使"
+"用できる最小値の 576 として保存されます。"
+
+#: rc.cpp
+#, kde-format
+msgid ""
+"NetworkManager configures the tunnel's routes, DNS and default route from "
+"what the gateway sends, instead of vpnc-script. Routes the gateway excludes "
+"from the tunnel are ignored."
+msgstr ""
+"vpnc-script の代わりに、ゲートウェイから送られた情報をもとに NetworkManager "
+"がトンネルのルート、DNS、デフォルトルートを設定します。ゲートウェイがトンネル"
+"から除外したルートは無視されます。"
 
 #: rc.cpp
 #, kde-format
@@ -205,6 +310,11 @@ msgstr "NetworkManager の既定値 (通常 60 秒)"
 #, kde-format
 msgid "Never"
 msgstr "しない"
+
+#: rc.cpp
+#, kde-format
+msgid "Operating system:"
+msgstr "オペレーティングシステム:"
 
 #: rc.cpp
 #, kde-format
@@ -221,16 +331,40 @@ msgid ""
 "by group or others. Otherwise the connection fails.\n"
 "Ignored when HIP is off."
 msgstr ""
-"カスタム HIP 実行ファイルへの絶対パス (任意)。gpclient に --hip=<path> として渡されます。\n"
-"サービスはこれを root として実行します。ファイルは root 所有で、グループやその他のユーザーに書き込み権限がなく、root 所有でグループやその他のユーザーに書き込み権限がないディレクトリ内にある必要があります。そうでない場合、接続は失敗します。\n"
+"カスタム HIP 実行ファイルへの絶対パス (任意)。gpclient に --hip=<path> として"
+"渡されます。\n"
+"サービスはこれを root として実行します。ファイルは root 所有で、グループやそ"
+"の他のユーザーに書き込み権限がなく、root 所有でグループやその他のユーザーに書"
+"き込み権限がないディレクトリ内にある必要があります。そうでない場合、接続は失"
+"敗します。\n"
 "HIP が無効の場合は無視されます。"
+
+#: rc.cpp
+#, kde-format
+msgid ""
+"Optional absolute path to the client certificate file (PEM or PKCS#12), "
+"owned by your desktop user."
+msgstr ""
+"クライアント証明書ファイル (PEM または PKCS#12) の絶対パス (省略可)。デスク"
+"トップユーザーが所有している必要があります。"
+
+#: rc.cpp
+#, kde-format
+msgid ""
+"Optional absolute path to the private key file (PEM), owned by your desktop "
+"user. Ignored without a client certificate."
+msgstr ""
+"秘密鍵ファイル (PEM) の絶対パス (省略可)。デスクトップユーザーが所有している"
+"必要があります。クライアント証明書がない場合は無視されます。"
 
 #: rc.cpp
 #, kde-format
 msgid ""
 "Optional. Used by portals that ask for credentials on the terminal, so you "
 "are not asked for the username every time."
-msgstr "任意。端末で認証情報を尋ねるポータルで使用され、毎回ユーザー名を尋ねられなくなります。"
+msgstr ""
+"任意。端末で認証情報を尋ねるポータルで使用され、毎回ユーザー名を尋ねられなく"
+"なります。"
 
 #: rc.cpp
 #, kde-format
@@ -261,13 +395,20 @@ msgid ""
 "switch this setting to \"Always on\" afterwards, so the failed first attempt "
 "does not repeat."
 msgstr ""
-"古い TLS スタックを使うポータルには再ネゴシエーションが必要ですが、OpenSSL 3 は既定で拒否します。\n"
-"自動: ポータルが求めたときに回避策を使って 1 回再試行し、その後この設定を「常に有効」に切り替えて、失敗する最初の試行を繰り返さないようにします。"
+"古い TLS スタックを使うポータルには再ネゴシエーションが必要ですが、OpenSSL 3 "
+"は既定で拒否します。\n"
+"自動: ポータルが求めたときに回避策を使って 1 回再試行し、その後この設定を「常"
+"に有効」に切り替えて、失敗する最初の試行を繰り返さないようにします。"
 
 #: rc.cpp
 #, kde-format
 msgid "Preferred gateway:"
 msgstr "優先ゲートウェイ:"
+
+#: rc.cpp
+#, kde-format
+msgid "Private key:"
+msgstr "秘密鍵:"
 
 #: rc.cpp
 #, kde-format
@@ -279,9 +420,32 @@ msgid ""
 "Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to "
 "use custom DNS instead."
 msgstr ""
-"推奨: 空のままにすると、VPN の DNS サーバーを自動スプリット DNS 構成で使用します。\n"
-"スプリット DNS では、VPN 固有のドメインは VPN の DNS で名前解決し、それ以外のドメインはローカルの DNS を使用します。\n"
-"オーバーライド: セミコロンで区切った DNS サーバー (例: 8.8.8.8;8.8.4.4) を入力すると、代わりにそれらを使用します。"
+"推奨: 空のままにすると、VPN の DNS サーバーを自動スプリット DNS 構成で使用し"
+"ます。\n"
+"スプリット DNS では、VPN 固有のドメインは VPN の DNS で名前解決し、それ以外の"
+"ドメインはローカルの DNS を使用します。\n"
+"オーバーライド: セミコロンで区切った DNS サーバー (例: 8.8.8.8;8.8.4.4) を入"
+"力すると、代わりにそれらを使用します。"
+
+#: rc.cpp
+#, kde-format
+msgid "SAML login:"
+msgstr "SAML ログイン:"
+
+#: gpclientauthwidget.cpp
+#, kde-format
+msgid "Signing in…"
+msgstr "サインイン中…"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "The connection \"%1\" is not saved in NetworkManager"
+msgstr "接続 \"%1\" は NetworkManager に保存されていません"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "The file is not a GlobalProtect VPN connection"
+msgstr "このファイルは GlobalProtect VPN 接続ではありません"
 
 #: gpclientauthwidget.cpp
 #, kde-format
@@ -306,38 +470,44 @@ msgstr "ユーザー名:"
 #: rc.cpp
 #, kde-format
 msgid ""
+"Where the browser login runs: in the service, or in the login dialog (in "
+"your session)."
+msgstr ""
+"ブラウザーによるログインを実行する場所: サービス内、またはログインダイアログ"
+"内 (ユーザーのセッション)。"
+
+#: rc.cpp
+#, kde-format
+msgid ""
 "Which gateway to connect to. The list is filled in after the first "
 "successful connection.\n"
 "If the chosen gateway is not offered by the portal any more, the first "
 "proposal is used instead."
 msgstr ""
 "接続するゲートウェイ。一覧は最初の接続に成功した後に入力されます。\n"
-"選択したゲートウェイがポータルから提示されなくなった場合は、最初に提示されたものが代わりに使用されます。"
+"選択したゲートウェイがポータルから提示されなくなった場合は、最初に提示された"
+"ものが代わりに使用されます。"
 
-#: rc.cpp
+#: gpclientwidget.cpp
 #, kde-format
-msgid "vpn.company.com"
-msgstr "vpn.company.com"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "Cannot export the connection: %1"
-msgstr "接続をエクスポートできません: %1"
+msgid "Windows"
+msgstr "Windows"
 
 #: gpclientui.cpp
 #, kde-format
-msgid "Cannot import the connection: %1"
-msgstr "接続をインポートできません: %1"
+msgid ""
+"browser must be a name, a command name or an absolute path without spaces"
+msgstr ""
+"ブラウザーには、名前、コマンド名、または空白を含まない絶対パスを指定する必要"
+"があります"
 
 #: gpclientui.cpp
 #, kde-format
-msgid "The connection \"%1\" is not saved in NetworkManager"
-msgstr "接続 \"%1\" は NetworkManager に保存されていません"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "The file is not a GlobalProtect VPN connection"
-msgstr "このファイルは GlobalProtect VPN 接続ではありません"
+msgid ""
+"dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
+msgstr ""
+"dns には、カンマ、セミコロン、または空白で区切った IPv4 または IPv6 アドレス"
+"を指定する必要があります"
 
 #: gpclientui.cpp
 #, kde-format
@@ -347,96 +517,18 @@ msgstr "ゲートウェイが必要です"
 #: gpclientui.cpp
 #, kde-format
 msgid "gateway must not start with '-' or contain spaces or control characters"
-msgstr "ゲートウェイは '-' で始まってはならず、空白や制御文字を含んではなりません"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "username must not start with '-' or contain control characters"
-msgstr "ユーザー名は '-' で始まってはならず、制御文字を含んではなりません"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "browser must be a name, a command name or an absolute path without spaces"
-msgstr "ブラウザーには、名前、コマンド名、または空白を含まない絶対パスを指定する必要があります"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
-msgstr "dns には、カンマ、セミコロン、または空白で区切った IPv4 または IPv6 アドレスを指定する必要があります"
+msgstr ""
+"ゲートウェイは '-' で始まってはならず、空白や制御文字を含んではなりません"
 
 #: gpclientui.cpp
 #, kde-format
 msgid "hip-script must be an absolute path"
 msgstr "hip-script は絶対パスである必要があります"
 
-#: rc.cpp
+#: gpclientui.cpp
 #, kde-format
-msgid "SAML login:"
-msgstr "SAML ログイン:"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "In the service (default)"
-msgstr "サービス内 (既定)"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "In the login dialog"
-msgstr "ログインダイアログ内"
-
-#: rc.cpp
-#, kde-format
-msgid "Where the browser login runs: in the service, or in the login dialog (in your session)."
-msgstr "ブラウザーによるログインを実行する場所: サービス内、またはログインダイアログ内 (ユーザーのセッション)。"
-
-#: gpclientauthwidget.cpp
-#, kde-format
-msgid "Signing in…"
-msgstr "サインイン中…"
-
-#: gpclientauthwidget.cpp
-#, kde-format
-msgid "Certificate passphrase"
-msgstr "証明書のパスフレーズ"
-
-#: rc.cpp
-#, kde-format
-msgid "Certificate passphrase:"
-msgstr "証明書のパスフレーズ:"
-
-#: rc.cpp
-#, kde-format
-msgid "Client certificate:"
-msgstr "クライアント証明書:"
-
-#: rc.cpp
-#, kde-format
-msgid "Empty: no client certificate"
-msgstr "空: クライアント証明書なし"
-
-#: rc.cpp
-#, kde-format
-msgid "Empty: the key is in the certificate file"
-msgstr "空: 鍵は証明書ファイルに含まれます"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Optional absolute path to the client certificate file (PEM or PKCS#12), "
-"owned by your desktop user."
-msgstr "クライアント証明書ファイル (PEM または PKCS#12) の絶対パス (省略可)。デスクトップユーザーが所有している必要があります。"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Optional absolute path to the private key file (PEM), owned by your "
-"desktop user. Ignored without a client certificate."
-msgstr "秘密鍵ファイル (PEM) の絶対パス (省略可)。デスクトップユーザーが所有している必要があります。クライアント証明書がない場合は無視されます。"
-
-#: rc.cpp
-#, kde-format
-msgid "Private key:"
-msgstr "秘密鍵:"
+msgid "os must be Linux, Windows, or Mac"
+msgstr "os は Linux、Windows、または Mac である必要があります"
 
 #: gpclientui.cpp
 #, kde-format
@@ -448,32 +540,12 @@ msgstr "usercert は絶対パスである必要があります"
 msgid "userkey must be an absolute path"
 msgstr "userkey は絶対パスである必要があります"
 
-#: gpclientwidget.cpp
+#: gpclientui.cpp
 #, kde-format
-msgid "Choose a file"
-msgstr "ファイルを選択"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the client certificate"
-msgstr "クライアント証明書を選択"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the private key"
-msgstr "秘密鍵を選択"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the HIP script"
-msgstr "HIP スクリプトを選択"
+msgid "username must not start with '-' or contain control characters"
+msgstr "ユーザー名は '-' で始まってはならず、制御文字を含んではなりません"
 
 #: rc.cpp
 #, kde-format
-msgid "Let NetworkManager set the routes and DNS (experimental)"
-msgstr "NetworkManager にルートと DNS を設定させる (実験的)"
-
-#: rc.cpp
-#, kde-format
-msgid "NetworkManager configures the tunnel's routes, DNS and default route from what the gateway sends, instead of vpnc-script. Routes the gateway excludes from the tunnel are ignored."
-msgstr "vpnc-script の代わりに、ゲートウェイから送られた情報をもとに NetworkManager がトンネルのルート、DNS、デフォルトルートを設定します。ゲートウェイがトンネルから除外したルートは無視されます。"
+msgid "vpn.company.com"
+msgstr "vpn.company.com"

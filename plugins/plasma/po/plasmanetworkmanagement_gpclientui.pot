@@ -9,13 +9,13 @@ msgstr ""
 "Project-Id-Version: plasmanetworkmanagement_gpclientui\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-10-26 12:55+0000\n"
+"POT-Creation-Date: 2026-12-17 16:13+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
 #: rc.cpp
@@ -51,7 +51,7 @@ msgstr ""
 msgid "Authentication:"
 msgstr ""
 
-#: rc.cpp
+#: rc.cpp gpclientwidget.cpp
 #, kde-format
 msgid "Automatic"
 msgstr ""
@@ -97,6 +97,41 @@ msgstr ""
 msgid "Cannot import the connection: %1"
 msgstr ""
 
+#: gpclientauthwidget.cpp
+#, kde-format
+msgid "Certificate passphrase"
+msgstr ""
+
+#: rc.cpp
+#, kde-format
+msgid "Certificate passphrase:"
+msgstr ""
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose a file"
+msgstr ""
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the HIP script"
+msgstr ""
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the client certificate"
+msgstr ""
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the private key"
+msgstr ""
+
+#: rc.cpp
+#, kde-format
+msgid "Client certificate:"
+msgstr ""
+
 #: rc.cpp
 #, kde-format
 msgid "Connect timeout:"
@@ -115,6 +150,16 @@ msgstr ""
 #: rc.cpp
 #, kde-format
 msgid "Empty: built-in HIP report"
+msgstr ""
+
+#: rc.cpp
+#, kde-format
+msgid "Empty: no client certificate"
+msgstr ""
+
+#: rc.cpp
+#, kde-format
+msgid "Empty: the key is in the certificate file"
 msgstr ""
 
 #: rc.cpp
@@ -168,6 +213,16 @@ msgid ""
 "this field, choosing browser authentication sets 360 s."
 msgstr ""
 
+#: gpclientwidget.cpp
+#, kde-format
+msgid "In the login dialog"
+msgstr ""
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "In the service (default)"
+msgstr ""
+
 #: rc.cpp
 #, kde-format
 msgid "Leave empty for automatic VPN DNS (recommended)"
@@ -180,7 +235,22 @@ msgstr ""
 
 #: rc.cpp
 #, kde-format
+msgid "Let NetworkManager set the routes and DNS (experimental)"
+msgstr ""
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Linux"
+msgstr ""
+
+#: rc.cpp
+#, kde-format
 msgid "MTU:"
+msgstr ""
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Mac"
 msgstr ""
 
 #: rc.cpp
@@ -196,12 +266,25 @@ msgstr ""
 
 #: rc.cpp
 #, kde-format
+msgid ""
+"NetworkManager configures the tunnel's routes, DNS and default route from "
+"what the gateway sends, instead of vpnc-script. Routes the gateway excludes "
+"from the tunnel are ignored."
+msgstr ""
+
+#: rc.cpp
+#, kde-format
 msgid "NetworkManager default (usually 60 s)"
 msgstr ""
 
 #: gpclientwidget.cpp
 #, kde-format
 msgid "Never"
+msgstr ""
+
+#: rc.cpp
+#, kde-format
+msgid "Operating system:"
 msgstr ""
 
 #: rc.cpp
@@ -218,6 +301,20 @@ msgid ""
 "writable by group or others, in root-owned directories that are not writable "
 "by group or others. Otherwise the connection fails.\n"
 "Ignored when HIP is off."
+msgstr ""
+
+#: rc.cpp
+#, kde-format
+msgid ""
+"Optional absolute path to the client certificate file (PEM or PKCS#12), "
+"owned by your desktop user."
+msgstr ""
+
+#: rc.cpp
+#, kde-format
+msgid ""
+"Optional absolute path to the private key file (PEM), owned by your desktop "
+"user. Ignored without a client certificate."
 msgstr ""
 
 #: rc.cpp
@@ -264,6 +361,11 @@ msgstr ""
 
 #: rc.cpp
 #, kde-format
+msgid "Private key:"
+msgstr ""
+
+#: rc.cpp
+#, kde-format
 msgid ""
 "Recommended: Leave empty to use DNS servers from VPN with automatic split "
 "DNS configuration.\n"
@@ -271,6 +373,26 @@ msgid ""
 "local DNS for other domains.\n"
 "Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to "
 "use custom DNS instead."
+msgstr ""
+
+#: rc.cpp
+#, kde-format
+msgid "SAML login:"
+msgstr ""
+
+#: gpclientauthwidget.cpp
+#, kde-format
+msgid "Signing in…"
+msgstr ""
+
+#: gpclientui.cpp
+#, kde-format
+msgid "The connection \"%1\" is not saved in NetworkManager"
+msgstr ""
+
+#: gpclientui.cpp
+#, kde-format
+msgid "The file is not a GlobalProtect VPN connection"
 msgstr ""
 
 #: gpclientauthwidget.cpp
@@ -296,25 +418,34 @@ msgstr ""
 #: rc.cpp
 #, kde-format
 msgid ""
+"Where the browser login runs: in the service, or in the login dialog (in "
+"your session)."
+msgstr ""
+
+#: rc.cpp
+#, kde-format
+msgid ""
 "Which gateway to connect to. The list is filled in after the first "
 "successful connection.\n"
 "If the chosen gateway is not offered by the portal any more, the first "
 "proposal is used instead."
 msgstr ""
 
-#: rc.cpp
+#: gpclientwidget.cpp
 #, kde-format
-msgid "vpn.company.com"
+msgid "Windows"
 msgstr ""
 
 #: gpclientui.cpp
 #, kde-format
-msgid "The connection \"%1\" is not saved in NetworkManager"
+msgid ""
+"browser must be a name, a command name or an absolute path without spaces"
 msgstr ""
 
 #: gpclientui.cpp
 #, kde-format
-msgid "The file is not a GlobalProtect VPN connection"
+msgid ""
+"dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
 msgstr ""
 
 #: gpclientui.cpp
@@ -329,91 +460,12 @@ msgstr ""
 
 #: gpclientui.cpp
 #, kde-format
-msgid "username must not start with '-' or contain control characters"
-msgstr ""
-
-#: gpclientui.cpp
-#, kde-format
-msgid "browser must be a name, a command name or an absolute path without spaces"
-msgstr ""
-
-#: gpclientui.cpp
-#, kde-format
-msgid "dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
-msgstr ""
-
-#: gpclientui.cpp
-#, kde-format
 msgid "hip-script must be an absolute path"
 msgstr ""
 
-#: rc.cpp
+#: gpclientui.cpp
 #, kde-format
-msgid "SAML login:"
-msgstr ""
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "In the service (default)"
-msgstr ""
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "In the login dialog"
-msgstr ""
-
-#: rc.cpp
-#, kde-format
-msgid "Where the browser login runs: in the service, or in the login dialog (in your session)."
-msgstr ""
-
-#: gpclientauthwidget.cpp
-#, kde-format
-msgid "Signing in…"
-msgstr ""
-
-#: gpclientauthwidget.cpp
-#, kde-format
-msgid "Certificate passphrase"
-msgstr ""
-
-#: rc.cpp
-#, kde-format
-msgid "Certificate passphrase:"
-msgstr ""
-
-#: rc.cpp
-#, kde-format
-msgid "Client certificate:"
-msgstr ""
-
-#: rc.cpp
-#, kde-format
-msgid "Empty: no client certificate"
-msgstr ""
-
-#: rc.cpp
-#, kde-format
-msgid "Empty: the key is in the certificate file"
-msgstr ""
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Optional absolute path to the client certificate file (PEM or PKCS#12), "
-"owned by your desktop user."
-msgstr ""
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Optional absolute path to the private key file (PEM), owned by your "
-"desktop user. Ignored without a client certificate."
-msgstr ""
-
-#: rc.cpp
-#, kde-format
-msgid "Private key:"
+msgid "os must be Linux, Windows, or Mac"
 msgstr ""
 
 #: gpclientui.cpp
@@ -426,32 +478,12 @@ msgstr ""
 msgid "userkey must be an absolute path"
 msgstr ""
 
-#: gpclientwidget.cpp
+#: gpclientui.cpp
 #, kde-format
-msgid "Choose a file"
-msgstr ""
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the client certificate"
-msgstr ""
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the private key"
-msgstr ""
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the HIP script"
+msgid "username must not start with '-' or contain control characters"
 msgstr ""
 
 #: rc.cpp
 #, kde-format
-msgid "Let NetworkManager set the routes and DNS (experimental)"
-msgstr ""
-
-#: rc.cpp
-#, kde-format
-msgid "NetworkManager configures the tunnel's routes, DNS and default route from what the gateway sends, instead of vpnc-script. Routes the gateway excludes from the tunnel are ignored."
+msgid "vpn.company.com"
 msgstr ""

@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasmanetworkmanagement_gpclientui\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-10-26 09:43+0000\n"
+"POT-Creation-Date: 2026-12-17 15:59+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Swedish\n"
@@ -36,10 +36,12 @@ msgstr "Adressen är en gateway (hoppa över portalen)"
 #, kde-format
 msgid ""
 "Address of the GlobalProtect portal (e.g. vpn.company.com).\n"
-"If your organisation gave you a gateway address instead, also tick \"Address is a gateway\" below."
+"If your organisation gave you a gateway address instead, also tick \"Address "
+"is a gateway\" below."
 msgstr ""
 "Adress till GlobalProtect-portalen (t.ex. vpn.company.com).\n"
-"Om din organisation i stället gav dig en gateway-adress, kryssa också i ”Adressen är en gateway” nedan."
+"Om din organisation i stället gav dig en gateway-adress, kryssa också i "
+"”Adressen är en gateway” nedan."
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -51,7 +53,7 @@ msgstr "Alltid på"
 msgid "Authentication:"
 msgstr "Autentisering:"
 
-#: rc.cpp
+#: rc.cpp gpclientwidget.cpp
 #, kde-format
 msgid "Automatic"
 msgstr "Automatisk"
@@ -69,11 +71,14 @@ msgstr "Webbläsare (SAML, passkey, 2FA)"
 #: rc.cpp
 #, kde-format
 msgid ""
-"Browser used for SAML/2FA authentication. \"edge\" is the best tested option; \"default\" uses your desktop's default browser.\n"
+"Browser used for SAML/2FA authentication. \"edge\" is the best tested "
+"option; \"default\" uses your desktop's default browser.\n"
 "Select 'Custom...' to give the full path to your own executable."
 msgstr ""
-"Webbläsare som används för SAML/2FA-autentisering. ”edge” är det bäst testade alternativet; ”default” använder skrivbordets standardwebbläsare.\n"
-"Välj ”Anpassad...” för att ange den fullständiga sökvägen till din egen körbara fil."
+"Webbläsare som används för SAML/2FA-autentisering. ”edge” är det bäst "
+"testade alternativet; ”default” använder skrivbordets standardwebbläsare.\n"
+"Välj ”Anpassad...” för att ange den fullständiga sökvägen till din egen "
+"körbara fil."
 
 #: rc.cpp
 #, kde-format
@@ -84,10 +89,58 @@ msgstr "Webbläsare:"
 #, kde-format
 msgid ""
 "Browser: the portal opens a browser window for single sign-on (default).\n"
-"Username and password: the portal asks on the terminal - the credentials and any token are requested in a dialog instead."
+"Username and password: the portal asks on the terminal - the credentials and "
+"any token are requested in a dialog instead."
 msgstr ""
-"Webbläsare: portalen öppnar ett webbläsarfönster för enkel inloggning (standard).\n"
-"Användarnamn och lösenord: portalen frågar i terminalen - inloggningsuppgifterna och eventuell token begärs i stället i en dialogruta."
+"Webbläsare: portalen öppnar ett webbläsarfönster för enkel inloggning "
+"(standard).\n"
+"Användarnamn och lösenord: portalen frågar i terminalen - "
+"inloggningsuppgifterna och eventuell token begärs i stället i en dialogruta."
+
+#: gpclientui.cpp
+#, kde-format
+msgid "Cannot export the connection: %1"
+msgstr "Det går inte att exportera anslutningen: %1"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "Cannot import the connection: %1"
+msgstr "Det går inte att importera anslutningen: %1"
+
+#: gpclientauthwidget.cpp
+#, kde-format
+msgid "Certificate passphrase"
+msgstr "Certifikatets lösenfras"
+
+#: rc.cpp
+#, kde-format
+msgid "Certificate passphrase:"
+msgstr "Certifikatets lösenfras:"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose a file"
+msgstr "Välj en fil"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the HIP script"
+msgstr "Välj HIP-skriptet"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the client certificate"
+msgstr "Välj klientcertifikatet"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the private key"
+msgstr "Välj den privata nyckeln"
+
+#: rc.cpp
+#, kde-format
+msgid "Client certificate:"
+msgstr "Klientcertifikat:"
 
 #: rc.cpp
 #, kde-format
@@ -111,8 +164,23 @@ msgstr "Tomt: inbyggd HIP-rapport"
 
 #: rc.cpp
 #, kde-format
-msgid "Enable HIP (Host Integrity Protection) to send host information to the VPN gateway. This is required by some organizations for security compliance."
-msgstr "Aktivera HIP (Host Integrity Protection) för att skicka värdinformation till VPN-gatewayen. Det krävs av vissa organisationer för att uppfylla säkerhetskrav."
+msgid "Empty: no client certificate"
+msgstr "Tom: inget klientcertifikat"
+
+#: rc.cpp
+#, kde-format
+msgid "Empty: the key is in the certificate file"
+msgstr "Tom: nyckeln finns i certifikatfilen"
+
+#: rc.cpp
+#, kde-format
+msgid ""
+"Enable HIP (Host Integrity Protection) to send host information to the VPN "
+"gateway. This is required by some organizations for security compliance."
+msgstr ""
+"Aktivera HIP (Host Integrity Protection) för att skicka värdinformation till "
+"VPN-gatewayen. Det krävs av vissa organisationer för att uppfylla "
+"säkerhetskrav."
 
 #: rc.cpp
 #, kde-format
@@ -123,10 +191,12 @@ msgstr "Aktivera Host Integrity Protection (HIP)"
 #, kde-format
 msgid ""
 "Enable when the address above is a gateway rather than a portal.\n"
-"Without this the portal workflow is tried first, which can make you authenticate twice."
+"Without this the portal workflow is tried first, which can make you "
+"authenticate twice."
 msgstr ""
 "Aktivera när adressen ovan är en gateway och inte en portal.\n"
-"Utan detta provas portalarbetsflödet först, vilket kan göra att du måste autentisera dig två gånger."
+"Utan detta provas portalarbetsflödet först, vilket kan göra att du måste "
+"autentisera dig två gånger."
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -151,11 +221,30 @@ msgstr "HIP:"
 #: rc.cpp
 #, kde-format
 msgid ""
-"How long NetworkManager waits for the VPN to connect, including the login in the browser (vpn.timeout).\n"
-"0 uses the NetworkManager default, usually 60 s - often too short for a SAML login with MFA. A new connection with browser authentication starts with 360 s. While a connection has no timeout of its own (0) and you have not changed this field, choosing browser authentication sets 360 s."
+"How long NetworkManager waits for the VPN to connect, including the login in "
+"the browser (vpn.timeout).\n"
+"0 uses the NetworkManager default, usually 60 s - often too short for a SAML "
+"login with MFA. A new connection with browser authentication starts with 360 "
+"s. While a connection has no timeout of its own (0) and you have not changed "
+"this field, choosing browser authentication sets 360 s."
 msgstr ""
-"Hur länge NetworkManager väntar på att VPN ska ansluta, inklusive inloggningen i webbläsaren (vpn.timeout).\n"
-"0 använder NetworkManagers standardvärde, vanligtvis 60 s - ofta för kort för en SAML-inloggning med MFA. En ny anslutning med webbläsarautentisering börjar med 360 s. Så länge en anslutning inte har någon egen tidsgräns (0) och du inte har ändrat det här fältet, ställer val av webbläsarautentisering in 360 s."
+"Hur länge NetworkManager väntar på att VPN ska ansluta, inklusive "
+"inloggningen i webbläsaren (vpn.timeout).\n"
+"0 använder NetworkManagers standardvärde, vanligtvis 60 s - ofta för kort "
+"för en SAML-inloggning med MFA. En ny anslutning med webbläsarautentisering "
+"börjar med 360 s. Så länge en anslutning inte har någon egen tidsgräns (0) "
+"och du inte har ändrat det här fältet, ställer val av webbläsarautentisering "
+"in 360 s."
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "In the login dialog"
+msgstr "I inloggningsdialogen"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "In the service (default)"
+msgstr "I tjänsten (standard)"
 
 #: rc.cpp
 #, kde-format
@@ -169,19 +258,51 @@ msgstr "Äldre TLS-omförhandling:"
 
 #: rc.cpp
 #, kde-format
+msgid "Let NetworkManager set the routes and DNS (experimental)"
+msgstr "Låt NetworkManager ange rutter och DNS (experimentellt)"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Linux"
+msgstr "Linux"
+
+#: rc.cpp
+#, kde-format
 msgid "MTU:"
 msgstr "MTU:"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Mac"
+msgstr "Mac"
 
 #: rc.cpp
 #, kde-format
 msgid ""
 "Maximum size of a packet in the tunnel.\n"
-"Automatic (0): openconnect picks the value. Lowering it (for example to 1300-1400) may help when the tunnel falls back from ESP to HTTPS with \"Message too long\".\n"
-"It has an effect only when the gateway sends no MTU of its own. Values from 1 to 575 are saved as 576, the lowest value that is used."
+"Automatic (0): openconnect picks the value. Lowering it (for example to "
+"1300-1400) may help when the tunnel falls back from ESP to HTTPS with "
+"\"Message too long\".\n"
+"It has an effect only when the gateway sends no MTU of its own. Values from "
+"1 to 575 are saved as 576, the lowest value that is used."
 msgstr ""
 "Största storlek på ett paket i tunneln.\n"
-"Automatisk (0): openconnect väljer värdet. Att sänka värdet (till exempel till 1300-1400) kan hjälpa när tunneln faller tillbaka från ESP till HTTPS med ”Message too long”.\n"
-"Det har endast effekt när gatewayen inte skickar någon egen MTU. Värden från 1 till 575 sparas som 576, det lägsta värde som används."
+"Automatisk (0): openconnect väljer värdet. Att sänka värdet (till exempel "
+"till 1300-1400) kan hjälpa när tunneln faller tillbaka från ESP till HTTPS "
+"med ”Message too long”.\n"
+"Det har endast effekt när gatewayen inte skickar någon egen MTU. Värden från "
+"1 till 575 sparas som 576, det lägsta värde som används."
+
+#: rc.cpp
+#, kde-format
+msgid ""
+"NetworkManager configures the tunnel's routes, DNS and default route from "
+"what the gateway sends, instead of vpnc-script. Routes the gateway excludes "
+"from the tunnel are ignored."
+msgstr ""
+"NetworkManager ställer in tunnelns rutter, DNS och standardrutt utifrån vad "
+"gatewayen skickar, i stället för vpnc-script. Rutter som gatewayen utesluter "
+"från tunneln ignoreras."
 
 #: rc.cpp
 #, kde-format
@@ -195,24 +316,57 @@ msgstr "Aldrig"
 
 #: rc.cpp
 #, kde-format
+msgid "Operating system:"
+msgstr "Operativsystem:"
+
+#: rc.cpp
+#, kde-format
 msgid "Optional"
 msgstr "Valfritt"
 
 #: rc.cpp
 #, kde-format
 msgid ""
-"Optional absolute path to a custom HIP executable, passed to gpclient as --hip=<path>.\n"
-"The service runs it as root: it must be a root-owned file that is not writable by group or others, in root-owned directories that are not writable by group or others. Otherwise the connection fails.\n"
+"Optional absolute path to a custom HIP executable, passed to gpclient as --"
+"hip=<path>.\n"
+"The service runs it as root: it must be a root-owned file that is not "
+"writable by group or others, in root-owned directories that are not writable "
+"by group or others. Otherwise the connection fails.\n"
 "Ignored when HIP is off."
 msgstr ""
-"Valfri absolut sökväg till en egen körbar HIP-fil, som skickas till gpclient som --hip=<path>.\n"
-"Tjänsten kör den som root: den måste vara en fil som ägs av root och som inte är skrivbar för grupp eller andra, i kataloger som ägs av root och som inte är skrivbara för grupp eller andra. Annars misslyckas anslutningen.\n"
+"Valfri absolut sökväg till en egen körbar HIP-fil, som skickas till gpclient "
+"som --hip=<path>.\n"
+"Tjänsten kör den som root: den måste vara en fil som ägs av root och som "
+"inte är skrivbar för grupp eller andra, i kataloger som ägs av root och som "
+"inte är skrivbara för grupp eller andra. Annars misslyckas anslutningen.\n"
 "Ignoreras när HIP är av."
 
 #: rc.cpp
 #, kde-format
-msgid "Optional. Used by portals that ask for credentials on the terminal, so you are not asked for the username every time."
-msgstr "Valfritt. Används av portaler som frågar efter inloggningsuppgifter i terminalen, så att du inte behöver ange användarnamnet varje gång."
+msgid ""
+"Optional absolute path to the client certificate file (PEM or PKCS#12), "
+"owned by your desktop user."
+msgstr ""
+"Valfri absolut sökväg till filen med klientcertifikatet (PEM eller PKCS#12), "
+"som måste ägas av skrivbordsanvändaren."
+
+#: rc.cpp
+#, kde-format
+msgid ""
+"Optional absolute path to the private key file (PEM), owned by your desktop "
+"user. Ignored without a client certificate."
+msgstr ""
+"Valfri absolut sökväg till filen med den privata nyckeln (PEM), som måste "
+"ägas av skrivbordsanvändaren. Ignoreras utan klientcertifikat."
+
+#: rc.cpp
+#, kde-format
+msgid ""
+"Optional. Used by portals that ask for credentials on the terminal, so you "
+"are not asked for the username every time."
+msgstr ""
+"Valfritt. Används av portaler som frågar efter inloggningsuppgifter i "
+"terminalen, så att du inte behöver ange användarnamnet varje gång."
 
 #: rc.cpp
 #, kde-format
@@ -237,11 +391,17 @@ msgstr "Adress till portal eller gateway:"
 #: rc.cpp
 #, kde-format
 msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
+"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by "
+"default.\n"
+"Automatic: retry once with the workaround when the portal asks for it, and "
+"switch this setting to \"Always on\" afterwards, so the failed first attempt "
+"does not repeat."
 msgstr ""
-"Portaler med en gammal TLS-stack kräver omförhandling som OpenSSL 3 nekar som standard.\n"
-"Automatisk: försök en gång till med lösningen när portalen begär det, och ställ sedan om den här inställningen till ”Alltid på”, så att det misslyckade första försöket inte upprepas."
+"Portaler med en gammal TLS-stack kräver omförhandling som OpenSSL 3 nekar "
+"som standard.\n"
+"Automatisk: försök en gång till med lösningen när portalen begär det, och "
+"ställ sedan om den här inställningen till ”Alltid på”, så att det "
+"misslyckade första försöket inte upprepas."
 
 #: rc.cpp
 #, kde-format
@@ -250,14 +410,45 @@ msgstr "Föredragen gateway:"
 
 #: rc.cpp
 #, kde-format
+msgid "Private key:"
+msgstr "Privat nyckel:"
+
+#: rc.cpp
+#, kde-format
 msgid ""
-"Recommended: Leave empty to use DNS servers from VPN with automatic split DNS configuration.\n"
-"Split DNS allows resolving VPN-specific domains through VPN DNS while using local DNS for other domains.\n"
-"Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to use custom DNS instead."
+"Recommended: Leave empty to use DNS servers from VPN with automatic split "
+"DNS configuration.\n"
+"Split DNS allows resolving VPN-specific domains through VPN DNS while using "
+"local DNS for other domains.\n"
+"Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to "
+"use custom DNS instead."
 msgstr ""
-"Rekommenderas: lämna tomt för att använda DNS-servrar från VPN med automatisk split DNS-konfiguration.\n"
-"Split DNS gör att VPN-specifika domäner kan slås upp via VPN-DNS medan lokal DNS används för andra domäner.\n"
-"Åsidosätt: ange DNS-servrar separerade med semikolon (t.ex. 8.8.8.8;8.8.4.4) för att använda egen DNS i stället."
+"Rekommenderas: lämna tomt för att använda DNS-servrar från VPN med "
+"automatisk split DNS-konfiguration.\n"
+"Split DNS gör att VPN-specifika domäner kan slås upp via VPN-DNS medan lokal "
+"DNS används för andra domäner.\n"
+"Åsidosätt: ange DNS-servrar separerade med semikolon (t.ex. 8.8.8.8;8.8.4.4) "
+"för att använda egen DNS i stället."
+
+#: rc.cpp
+#, kde-format
+msgid "SAML login:"
+msgstr "SAML-inloggning:"
+
+#: gpclientauthwidget.cpp
+#, kde-format
+msgid "Signing in…"
+msgstr "Loggar in…"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "The connection \"%1\" is not saved in NetworkManager"
+msgstr "Anslutningen \"%1\" är inte sparad i NetworkManager"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "The file is not a GlobalProtect VPN connection"
+msgstr "Filen är inte en GlobalProtect VPN-anslutning"
 
 #: gpclientauthwidget.cpp
 #, kde-format
@@ -282,36 +473,45 @@ msgstr "Användarnamn:"
 #: rc.cpp
 #, kde-format
 msgid ""
-"Which gateway to connect to. The list is filled in after the first successful connection.\n"
-"If the chosen gateway is not offered by the portal any more, the first proposal is used instead."
+"Where the browser login runs: in the service, or in the login dialog (in "
+"your session)."
 msgstr ""
-"Vilken gateway som ska anslutas till. Listan fylls i efter den första lyckade anslutningen.\n"
-"Om den valda gatewayen inte längre erbjuds av portalen används det första förslaget i stället."
+"Var webbläsarinloggningen körs: i tjänsten eller i inloggningsdialogen (i "
+"din session)."
 
 #: rc.cpp
 #, kde-format
-msgid "vpn.company.com"
-msgstr "vpn.company.com"
+msgid ""
+"Which gateway to connect to. The list is filled in after the first "
+"successful connection.\n"
+"If the chosen gateway is not offered by the portal any more, the first "
+"proposal is used instead."
+msgstr ""
+"Vilken gateway som ska anslutas till. Listan fylls i efter den första "
+"lyckade anslutningen.\n"
+"Om den valda gatewayen inte längre erbjuds av portalen används det första "
+"förslaget i stället."
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Windows"
+msgstr "Windows"
 
 #: gpclientui.cpp
 #, kde-format
-msgid "Cannot export the connection: %1"
-msgstr "Det går inte att exportera anslutningen: %1"
+msgid ""
+"browser must be a name, a command name or an absolute path without spaces"
+msgstr ""
+"webbläsare måste vara ett namn, ett kommandonamn eller en absolut sökväg "
+"utan blanksteg"
 
 #: gpclientui.cpp
 #, kde-format
-msgid "Cannot import the connection: %1"
-msgstr "Det går inte att importera anslutningen: %1"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "The connection \"%1\" is not saved in NetworkManager"
-msgstr "Anslutningen \"%1\" är inte sparad i NetworkManager"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "The file is not a GlobalProtect VPN connection"
-msgstr "Filen är inte en GlobalProtect VPN-anslutning"
+msgid ""
+"dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
+msgstr ""
+"dns måste vara IPv4- eller IPv6-adresser separerade med kommatecken, "
+"semikolon eller blanksteg"
 
 #: gpclientui.cpp
 #, kde-format
@@ -321,96 +521,18 @@ msgstr "gateway krävs"
 #: gpclientui.cpp
 #, kde-format
 msgid "gateway must not start with '-' or contain spaces or control characters"
-msgstr "gateway får inte börja med ”-” eller innehålla blanksteg eller styrtecken"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "username must not start with '-' or contain control characters"
-msgstr "användarnamn får inte börja med ”-” eller innehålla styrtecken"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "browser must be a name, a command name or an absolute path without spaces"
-msgstr "webbläsare måste vara ett namn, ett kommandonamn eller en absolut sökväg utan blanksteg"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
-msgstr "dns måste vara IPv4- eller IPv6-adresser separerade med kommatecken, semikolon eller blanksteg"
+msgstr ""
+"gateway får inte börja med ”-” eller innehålla blanksteg eller styrtecken"
 
 #: gpclientui.cpp
 #, kde-format
 msgid "hip-script must be an absolute path"
 msgstr "hip-script måste vara en absolut sökväg"
 
-#: rc.cpp
+#: gpclientui.cpp
 #, kde-format
-msgid "SAML login:"
-msgstr "SAML-inloggning:"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "In the service (default)"
-msgstr "I tjänsten (standard)"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "In the login dialog"
-msgstr "I inloggningsdialogen"
-
-#: rc.cpp
-#, kde-format
-msgid "Where the browser login runs: in the service, or in the login dialog (in your session)."
-msgstr "Var webbläsarinloggningen körs: i tjänsten eller i inloggningsdialogen (i din session)."
-
-#: gpclientauthwidget.cpp
-#, kde-format
-msgid "Signing in…"
-msgstr "Loggar in…"
-
-#: gpclientauthwidget.cpp
-#, kde-format
-msgid "Certificate passphrase"
-msgstr "Certifikatets lösenfras"
-
-#: rc.cpp
-#, kde-format
-msgid "Certificate passphrase:"
-msgstr "Certifikatets lösenfras:"
-
-#: rc.cpp
-#, kde-format
-msgid "Client certificate:"
-msgstr "Klientcertifikat:"
-
-#: rc.cpp
-#, kde-format
-msgid "Empty: no client certificate"
-msgstr "Tom: inget klientcertifikat"
-
-#: rc.cpp
-#, kde-format
-msgid "Empty: the key is in the certificate file"
-msgstr "Tom: nyckeln finns i certifikatfilen"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Optional absolute path to the client certificate file (PEM or PKCS#12), "
-"owned by your desktop user."
-msgstr "Valfri absolut sökväg till filen med klientcertifikatet (PEM eller PKCS#12), som måste ägas av skrivbordsanvändaren."
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Optional absolute path to the private key file (PEM), owned by your "
-"desktop user. Ignored without a client certificate."
-msgstr "Valfri absolut sökväg till filen med den privata nyckeln (PEM), som måste ägas av skrivbordsanvändaren. Ignoreras utan klientcertifikat."
-
-#: rc.cpp
-#, kde-format
-msgid "Private key:"
-msgstr "Privat nyckel:"
+msgid "os must be Linux, Windows, or Mac"
+msgstr "os måste vara Linux, Windows eller Mac"
 
 #: gpclientui.cpp
 #, kde-format
@@ -422,32 +544,12 @@ msgstr "usercert måste vara en absolut sökväg"
 msgid "userkey must be an absolute path"
 msgstr "userkey måste vara en absolut sökväg"
 
-#: gpclientwidget.cpp
+#: gpclientui.cpp
 #, kde-format
-msgid "Choose a file"
-msgstr "Välj en fil"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the client certificate"
-msgstr "Välj klientcertifikatet"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the private key"
-msgstr "Välj den privata nyckeln"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the HIP script"
-msgstr "Välj HIP-skriptet"
+msgid "username must not start with '-' or contain control characters"
+msgstr "användarnamn får inte börja med ”-” eller innehålla styrtecken"
 
 #: rc.cpp
 #, kde-format
-msgid "Let NetworkManager set the routes and DNS (experimental)"
-msgstr "Låt NetworkManager ange rutter och DNS (experimentellt)"
-
-#: rc.cpp
-#, kde-format
-msgid "NetworkManager configures the tunnel's routes, DNS and default route from what the gateway sends, instead of vpnc-script. Routes the gateway excludes from the tunnel are ignored."
-msgstr "NetworkManager ställer in tunnelns rutter, DNS och standardrutt utifrån vad gatewayen skickar, i stället för vpnc-script. Rutter som gatewayen utesluter från tunneln ignoreras."
+msgid "vpn.company.com"
+msgstr "vpn.company.com"

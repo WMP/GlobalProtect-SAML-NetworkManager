@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: NetworkManager-gpclient\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-10-26 09:44+0000\n"
+"POT-Creation-Date: 2026-10-28 22:57+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: German\n"
@@ -29,10 +29,12 @@ msgstr "Adresse ist ein Gateway (Portal überspringen)"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
 "Address of the GlobalProtect portal (e.g. vpn.company.com).\n"
-"If your organisation gave you a gateway address instead, also tick \"Address is a gateway\" below."
+"If your organisation gave you a gateway address instead, also tick \"Address "
+"is a gateway\" below."
 msgstr ""
 "Adresse des GlobalProtect-Portals (z. B. vpn.company.com).\n"
-"Wenn Ihre Organisation Ihnen stattdessen eine Gateway-Adresse gegeben hat, aktivieren Sie unten auch „Adresse ist ein Gateway“."
+"Wenn Ihre Organisation Ihnen stattdessen eine Gateway-Adresse gegeben hat, "
+"aktivieren Sie unten auch „Adresse ist ein Gateway“."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Always on"
@@ -46,11 +48,17 @@ msgstr "VPN authentifizieren: %s"
 #: auth-dialog/nm-gpclient-auth-dialog.py
 #, python-format
 msgid "Authentication failed. Enter the credentials for “%s” again."
-msgstr "Authentifizierung fehlgeschlagen. Geben Sie die Zugangsdaten für „%s“ erneut ein."
+msgstr ""
+"Authentifizierung fehlgeschlagen. Geben Sie die Zugangsdaten für „%s“ erneut "
+"ein."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Authentication:"
 msgstr "Authentifizierung:"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Automatic"
+msgstr "Automatisch"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Automatic (enable when the portal needs it)"
@@ -62,11 +70,15 @@ msgstr "Browser (SAML, Passkey, 2FA)"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Browser used for SAML/2FA authentication. \"edge\" is the best tested option; \"default\" uses your desktop's default browser.\n"
+"Browser used for SAML/2FA authentication. \"edge\" is the best tested "
+"option; \"default\" uses your desktop's default browser.\n"
 "Select 'Custom...' to give the full path to your own executable."
 msgstr ""
-"Browser für die SAML/2FA-Authentifizierung. „edge“ ist die am besten getestete Option; „default“ verwendet den Standardbrowser Ihrer Arbeitsumgebung.\n"
-"Wählen Sie „Benutzerdefiniert...“, um den vollständigen Pfad zu Ihrer eigenen ausführbaren Datei anzugeben."
+"Browser für die SAML/2FA-Authentifizierung. „edge“ ist die am besten "
+"getestete Option; „default“ verwendet den Standardbrowser Ihrer "
+"Arbeitsumgebung.\n"
+"Wählen Sie „Benutzerdefiniert...“, um den vollständigen Pfad zu Ihrer "
+"eigenen ausführbaren Datei anzugeben."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Browser:"
@@ -75,10 +87,42 @@ msgstr "Browser:"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
 "Browser: the portal opens a browser window for single sign-on (default).\n"
-"Username and password: the portal asks on the terminal - the credentials and any token are requested in a dialog instead."
+"Username and password: the portal asks on the terminal - the credentials and "
+"any token are requested in a dialog instead."
 msgstr ""
-"Browser: Das Portal öffnet ein Browserfenster für Single Sign-on (Standard).\n"
-"Benutzername und Passwort: Das Portal fragt im Terminal ab – die Zugangsdaten und ein eventuelles Token werden stattdessen in einem Dialog abgefragt."
+"Browser: Das Portal öffnet ein Browserfenster für Single Sign-on "
+"(Standard).\n"
+"Benutzername und Passwort: Das Portal fragt im Terminal ab – die "
+"Zugangsdaten und ein eventuelles Token werden stattdessen in einem Dialog "
+"abgefragt."
+
+#: auth-dialog/nm-gpclient-auth-dialog.py
+msgid "Certificate passphrase"
+msgstr "Zertifikat-Passphrase"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Certificate passphrase:"
+msgstr "Zertifikat-Passphrase:"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Choose a file"
+msgstr "Datei auswählen"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Choose the HIP script"
+msgstr "HIP-Skript auswählen"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Choose the client certificate"
+msgstr "Clientzertifikat auswählen"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Choose the private key"
+msgstr "Privaten Schlüssel auswählen"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Client certificate:"
+msgstr "Clientzertifikat:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Connect timeout:"
@@ -89,7 +133,8 @@ msgstr "Verbindungs-Zeitlimit:"
 msgid "Credentials are required to connect to “%s”."
 msgstr "Für die Verbindung mit „%s“ sind Zugangsdaten erforderlich."
 
-#: plugins/gnome/nm-gpclient-editor-common.h plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+#: plugins/gnome/nm-gpclient-editor-common.h
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Custom..."
 msgstr "Benutzerdefiniert..."
 
@@ -102,11 +147,21 @@ msgid "Empty: built-in HIP report"
 msgstr "Leer: integrierter HIP-Bericht"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Empty: no client certificate"
+msgstr "Leer: kein Clientzertifikat"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Empty: the key is in the certificate file"
+msgstr "Leer: Der Schlüssel liegt in der Zertifikatsdatei"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Enable HIP (Host Integrity Protection) to send host information to the VPN gateway.\n"
+"Enable HIP (Host Integrity Protection) to send host information to the VPN "
+"gateway.\n"
 "This is required by some organizations for security compliance."
 msgstr ""
-"HIP (Host Integrity Protection) aktivieren, um Host-Informationen an das VPN-Gateway zu senden.\n"
+"HIP (Host Integrity Protection) aktivieren, um Host-Informationen an das VPN-"
+"Gateway zu senden.\n"
 "Dies wird von manchen Organisationen aus Sicherheitsgründen verlangt."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
@@ -116,10 +171,12 @@ msgstr "Host Integrity Protection (HIP) aktivieren"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
 "Enable when the address above is a gateway rather than a portal.\n"
-"Without this the portal workflow is tried first, which can make you authenticate twice."
+"Without this the portal workflow is tried first, which can make you "
+"authenticate twice."
 msgstr ""
 "Aktivieren, wenn die obige Adresse ein Gateway und kein Portal ist.\n"
-"Ohne diese Option wird zuerst der Portal-Ablauf versucht, wodurch Sie sich eventuell zweimal authentifizieren müssen."
+"Ohne diese Option wird zuerst der Portal-Ablauf versucht, wodurch Sie sich "
+"eventuell zweimal authentifizieren müssen."
 
 #: plugins/gnome/nm-gpclient-editor-common.h
 msgid "First proposed by portal (automatic)"
@@ -140,51 +197,131 @@ msgstr "HIP:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"How long NetworkManager waits for the VPN to connect, including the login in the browser (vpn.timeout).\n"
-"0 uses the NetworkManager default, usually 60 s - often too short for a SAML login with MFA. A new connection with browser authentication starts with 360 s. While a connection has no timeout of its own (0) and you have not changed this field, choosing browser authentication sets 360 s."
+"How long NetworkManager waits for the VPN to connect, including the login in "
+"the browser (vpn.timeout).\n"
+"0 uses the NetworkManager default, usually 60 s - often too short for a SAML "
+"login with MFA. A new connection with browser authentication starts with 360 "
+"s. While a connection has no timeout of its own (0) and you have not changed "
+"this field, choosing browser authentication sets 360 s."
 msgstr ""
-"Wie lange NetworkManager auf den Verbindungsaufbau des VPN wartet, einschließlich der Anmeldung im Browser (vpn.timeout).\n"
-"0 verwendet den NetworkManager-Standard, meist 60 s – oft zu kurz für eine SAML-Anmeldung mit MFA. Eine neue Verbindung mit Browser-Authentifizierung beginnt mit 360 s. Solange eine Verbindung kein eigenes Zeitlimit hat (0) und Sie dieses Feld nicht geändert haben, setzt die Wahl der Browser-Authentifizierung 360 s."
+"Wie lange NetworkManager auf den Verbindungsaufbau des VPN wartet, "
+"einschließlich der Anmeldung im Browser (vpn.timeout).\n"
+"0 verwendet den NetworkManager-Standard, meist 60 s – oft zu kurz für eine "
+"SAML-Anmeldung mit MFA. Eine neue Verbindung mit Browser-Authentifizierung "
+"beginnt mit 360 s. Solange eine Verbindung kein eigenes Zeitlimit hat (0) "
+"und Sie dieses Feld nicht geändert haben, setzt die Wahl der Browser-"
+"Authentifizierung 360 s."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "In the login dialog"
+msgstr "Im Anmeldedialog"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "In the service (default)"
+msgstr "Im Dienst (Standard)"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Legacy TLS renegotiation:"
 msgstr "Legacy-TLS-Neuaushandlung:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Let NetworkManager set the routes and DNS (experimental)"
+msgstr "NetworkManager Routen und DNS festlegen lassen (experimentell)"
+
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Linux"
+msgstr "Linux"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "MTU:"
 msgstr "MTU:"
+
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Mac"
+msgstr "Mac"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
 "Maximum size of a packet in the tunnel.\n"
-"0 = Automatic. Lowering it (for example to 1300-1400) may help when the tunnel falls back from ESP to HTTPS with \"Message too long\".\n"
-"It has an effect only when the gateway sends no MTU of its own. Values from 1 to 575 are saved as 576, the lowest value that is used."
+"0 = Automatic. Lowering it (for example to 1300-1400) may help when the "
+"tunnel falls back from ESP to HTTPS with \"Message too long\".\n"
+"It has an effect only when the gateway sends no MTU of its own. Values from "
+"1 to 575 are saved as 576, the lowest value that is used."
 msgstr ""
 "Maximale Größe eines Pakets im Tunnel.\n"
-"0 = Automatisch. Ein niedrigerer Wert (zum Beispiel 1300-1400) kann helfen, wenn der Tunnel von ESP auf HTTPS zurückfällt und „Message too long“ erscheint.\n"
-"Er wirkt nur, wenn das Gateway keine eigene MTU sendet. Werte von 1 bis 575 werden als 576 gespeichert, dem niedrigsten verwendeten Wert."
+"0 = Automatisch. Ein niedrigerer Wert (zum Beispiel 1300-1400) kann helfen, "
+"wenn der Tunnel von ESP auf HTTPS zurückfällt und „Message too long“ "
+"erscheint.\n"
+"Er wirkt nur, wenn das Gateway keine eigene MTU sendet. Werte von 1 bis 575 "
+"werden als 576 gespeichert, dem niedrigsten verwendeten Wert."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid ""
+"NetworkManager configures the tunnel's routes, DNS and default route from "
+"what the gateway sends, instead of vpnc-script. Routes the gateway excludes "
+"from the tunnel are ignored."
+msgstr ""
+"NetworkManager richtet die Routen, den DNS und die Standardroute des Tunnels "
+"anhand der Angaben des Gateways ein, statt vpnc-script. Routen, die das "
+"Gateway vom Tunnel ausschließt, werden ignoriert."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Never"
 msgstr "Nie"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Operating system:"
+msgstr "Betriebssystem:"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Optional absolute path to a custom HIP executable, passed to gpclient as --hip=<path>.\n"
-"The service runs it as root: it must be a root-owned file that is not writable by group or others, in root-owned directories that are not writable by group or others. Otherwise the connection fails.\n"
+"Optional absolute path to a custom HIP executable, passed to gpclient as --"
+"hip=<path>.\n"
+"The service runs it as root: it must be a root-owned file that is not "
+"writable by group or others, in root-owned directories that are not writable "
+"by group or others. Otherwise the connection fails.\n"
 "Ignored when HIP is off."
 msgstr ""
-"Optionaler absoluter Pfad zu einer benutzerdefinierten HIP-Programmdatei, die als --hip=<path> an gpclient übergeben wird.\n"
-"Der Dienst führt sie als root aus: Sie muss eine Datei sein, die root gehört und für Gruppe und andere nicht schreibbar ist, in Verzeichnissen, die root gehören und für Gruppe und andere nicht schreibbar sind. Sonst schlägt die Verbindung fehl.\n"
+"Optionaler absoluter Pfad zu einer benutzerdefinierten HIP-Programmdatei, "
+"die als --hip=<path> an gpclient übergeben wird.\n"
+"Der Dienst führt sie als root aus: Sie muss eine Datei sein, die root gehört "
+"und für Gruppe und andere nicht schreibbar ist, in Verzeichnissen, die root "
+"gehören und für Gruppe und andere nicht schreibbar sind. Sonst schlägt die "
+"Verbindung fehl.\n"
 "Wird ignoriert, wenn HIP aus ist."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Optional. Use the icon in the field to choose where the password is kept: for this user only, for all users, or not at all (asked every time)."
-msgstr "Optional. Wählen Sie mit dem Symbol im Feld, wo das Passwort gespeichert wird: nur für diesen Benutzer, für alle Benutzer oder gar nicht (jedes Mal nachfragen)."
+msgid ""
+"Optional absolute path to the client certificate file (PEM or PKCS#12), "
+"owned by your desktop user."
+msgstr ""
+"Optionaler absoluter Pfad der Datei mit dem Clientzertifikat (PEM oder "
+"PKCS#12), die dem Desktop-Benutzer gehören muss."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Optional. Used by portals that ask for credentials on the terminal, so you are not asked for the username every time."
-msgstr "Optional. Wird von Portalen verwendet, die die Zugangsdaten im Terminal abfragen, damit Sie nicht jedes Mal nach dem Benutzernamen gefragt werden."
+msgid ""
+"Optional absolute path to the private key file (PEM), owned by your desktop "
+"user. Ignored without a client certificate."
+msgstr ""
+"Optionaler absoluter Pfad der Datei mit dem privaten Schlüssel (PEM), die "
+"dem Desktop-Benutzer gehören muss. Ohne Clientzertifikat ignoriert."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid ""
+"Optional. Use the icon in the field to choose where the password is kept: "
+"for this user only, for all users, or not at all (asked every time)."
+msgstr ""
+"Optional. Wählen Sie mit dem Symbol im Feld, wo das Passwort gespeichert "
+"wird: nur für diesen Benutzer, für alle Benutzer oder gar nicht (jedes Mal "
+"nachfragen)."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid ""
+"Optional. Used by portals that ask for credentials on the terminal, so you "
+"are not asked for the username every time."
+msgstr ""
+"Optional. Wird von Portalen verwendet, die die Zugangsdaten im Terminal "
+"abfragen, damit Sie nicht jedes Mal nach dem Benutzernamen gefragt werden."
 
 #: auth-dialog/nm-gpclient-auth-dialog.py
 msgid "Password"
@@ -200,25 +337,49 @@ msgstr "Portal- oder Gateway-Adresse:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
+"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by "
+"default.\n"
+"Automatic: retry once with the workaround when the portal asks for it, and "
+"switch this setting to \"Always on\" afterwards, so the failed first attempt "
+"does not repeat."
 msgstr ""
-"Portale mit einem alten TLS-Stack benötigen eine Neuaushandlung, die OpenSSL 3 standardmäßig ablehnt.\n"
-"Automatisch: einmal mit der Umgehung erneut versuchen, wenn das Portal es verlangt, und danach diese Einstellung auf „Immer an“ stellen, damit der fehlgeschlagene erste Versuch nicht wiederholt wird."
+"Portale mit einem alten TLS-Stack benötigen eine Neuaushandlung, die OpenSSL "
+"3 standardmäßig ablehnt.\n"
+"Automatisch: einmal mit der Umgehung erneut versuchen, wenn das Portal es "
+"verlangt, und danach diese Einstellung auf „Immer an“ stellen, damit der "
+"fehlgeschlagene erste Versuch nicht wiederholt wird."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Preferred gateway:"
 msgstr "Bevorzugtes Gateway:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Private key:"
+msgstr "Privater Schlüssel:"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Recommended: Leave empty to use DNS servers from VPN with automatic split DNS configuration.\n"
-"Split DNS allows resolving VPN-specific domains through VPN DNS while using local DNS for other domains.\n"
-"Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to use custom DNS instead."
+"Recommended: Leave empty to use DNS servers from VPN with automatic split "
+"DNS configuration.\n"
+"Split DNS allows resolving VPN-specific domains through VPN DNS while using "
+"local DNS for other domains.\n"
+"Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to "
+"use custom DNS instead."
 msgstr ""
-"Empfohlen: Leer lassen, um die DNS-Server des VPN mit automatischer Split-DNS-Konfiguration zu verwenden.\n"
-"Split DNS erlaubt es, VPN-spezifische Domains über den VPN-DNS aufzulösen und für andere Domains den lokalen DNS zu verwenden.\n"
-"Überschreiben: Geben Sie durch Semikolon getrennte DNS-Server ein (z. B. 8.8.8.8;8.8.4.4), um stattdessen eigene DNS-Server zu verwenden."
+"Empfohlen: Leer lassen, um die DNS-Server des VPN mit automatischer Split-"
+"DNS-Konfiguration zu verwenden.\n"
+"Split DNS erlaubt es, VPN-spezifische Domains über den VPN-DNS aufzulösen "
+"und für andere Domains den lokalen DNS zu verwenden.\n"
+"Überschreiben: Geben Sie durch Semikolon getrennte DNS-Server ein (z. B. "
+"8.8.8.8;8.8.4.4), um stattdessen eigene DNS-Server zu verwenden."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "SAML login:"
+msgstr "SAML-Anmeldung:"
+
+#: plugins/gnome/nm-gpclient-keyfile.h
+msgid "The file is not a GlobalProtect VPN connection"
+msgstr "Die Datei ist keine GlobalProtect-VPN-Verbindung"
 
 #: auth-dialog/nm-gpclient-auth-dialog.py
 msgid "Token / one-time code"
@@ -243,11 +404,27 @@ msgstr "Benutzername:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Which gateway to connect to. The list is filled in after the first successful connection.\n"
-"If the chosen gateway is not offered by the portal any more, the first proposal is used instead."
+"Where the browser login runs: in the service, or in the login dialog (in "
+"your session)."
 msgstr ""
-"Mit welchem Gateway die Verbindung aufgebaut wird. Die Liste wird nach der ersten erfolgreichen Verbindung gefüllt.\n"
-"Wenn das gewählte Gateway vom Portal nicht mehr angeboten wird, wird stattdessen der erste Vorschlag verwendet."
+"Wo die Anmeldung im Browser läuft: im Dienst oder im Anmeldedialog (in Ihrer "
+"Sitzung)."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid ""
+"Which gateway to connect to. The list is filled in after the first "
+"successful connection.\n"
+"If the chosen gateway is not offered by the portal any more, the first "
+"proposal is used instead."
+msgstr ""
+"Mit welchem Gateway die Verbindung aufgebaut wird. Die Liste wird nach der "
+"ersten erfolgreichen Verbindung gefüllt.\n"
+"Wenn das gewählte Gateway vom Portal nicht mehr angeboten wird, wird "
+"stattdessen der erste Vorschlag verwendet."
+
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Windows"
+msgstr "Windows"
 
 #: auth-dialog/nm-gpclient-auth-dialog.py
 msgid "_Cancel"
@@ -258,16 +435,22 @@ msgid "_OK"
 msgstr "_OK"
 
 #: plugins/gnome/nm-gpclient-validate.h
-msgid "browser must be a name, a command name or an absolute path without spaces"
-msgstr "Browser muss ein Name, ein Befehlsname oder ein absoluter Pfad ohne Leerzeichen sein"
+msgid ""
+"browser must be a name, a command name or an absolute path without spaces"
+msgstr ""
+"Browser muss ein Name, ein Befehlsname oder ein absoluter Pfad ohne "
+"Leerzeichen sein"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "bytes (0 = Automatic)"
 msgstr "Bytes (0 = Automatisch)"
 
 #: plugins/gnome/nm-gpclient-validate.h
-msgid "dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
-msgstr "DNS muss aus IPv4- oder IPv6-Adressen bestehen, getrennt durch Kommas, Semikolons oder Leerzeichen"
+msgid ""
+"dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
+msgstr ""
+"DNS muss aus IPv4- oder IPv6-Adressen bestehen, getrennt durch Kommas, "
+"Semikolons oder Leerzeichen"
 
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "gateway is required"
@@ -275,75 +458,21 @@ msgstr "Gateway ist erforderlich"
 
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "gateway must not start with '-' or contain spaces or control characters"
-msgstr "Gateway darf nicht mit „-“ beginnen und keine Leerzeichen oder Steuerzeichen enthalten"
+msgstr ""
+"Gateway darf nicht mit „-“ beginnen und keine Leerzeichen oder Steuerzeichen "
+"enthalten"
 
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "hip-script must be an absolute path"
 msgstr "hip-script muss ein absoluter Pfad sein"
 
+#: plugins/gnome/nm-gpclient-validate.h
+msgid "os must be Linux, Windows, or Mac"
+msgstr "os muss Linux, Windows oder Mac sein"
+
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "seconds (0 = NetworkManager default)"
 msgstr "Sekunden (0 = NetworkManager-Standard)"
-
-#: plugins/gnome/nm-gpclient-validate.h
-msgid "username must not start with '-' or contain control characters"
-msgstr "Benutzername darf nicht mit „-“ beginnen und keine Steuerzeichen enthalten"
-
-#: plugins/gnome/nm-gpclient-keyfile.h
-msgid "The file is not a GlobalProtect VPN connection"
-msgstr "Die Datei ist keine GlobalProtect-VPN-Verbindung"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "SAML login:"
-msgstr "SAML-Anmeldung:"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "In the service (default)"
-msgstr "Im Dienst (Standard)"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "In the login dialog"
-msgstr "Im Anmeldedialog"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Where the browser login runs: in the service, or in the login dialog (in your session)."
-msgstr "Wo die Anmeldung im Browser läuft: im Dienst oder im Anmeldedialog (in Ihrer Sitzung)."
-
-#: auth-dialog/nm-gpclient-auth-dialog.py
-msgid "Certificate passphrase"
-msgstr "Zertifikat-Passphrase"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Certificate passphrase:"
-msgstr "Zertifikat-Passphrase:"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Client certificate:"
-msgstr "Clientzertifikat:"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Empty: no client certificate"
-msgstr "Leer: kein Clientzertifikat"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Empty: the key is in the certificate file"
-msgstr "Leer: Der Schlüssel liegt in der Zertifikatsdatei"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid ""
-"Optional absolute path to the client certificate file (PEM or PKCS#12), "
-"owned by your desktop user."
-msgstr "Optionaler absoluter Pfad der Datei mit dem Clientzertifikat (PEM oder PKCS#12), die dem Desktop-Benutzer gehören muss."
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid ""
-"Optional absolute path to the private key file (PEM), owned by your "
-"desktop user. Ignored without a client certificate."
-msgstr "Optionaler absoluter Pfad der Datei mit dem privaten Schlüssel (PEM), die dem Desktop-Benutzer gehören muss. Ohne Clientzertifikat ignoriert."
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Private key:"
-msgstr "Privater Schlüssel:"
 
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "usercert must be an absolute path"
@@ -353,26 +482,7 @@ msgstr "usercert muss ein absoluter Pfad sein"
 msgid "userkey must be an absolute path"
 msgstr "userkey muss ein absoluter Pfad sein"
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Choose a file"
-msgstr "Datei auswählen"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Choose the client certificate"
-msgstr "Clientzertifikat auswählen"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Choose the private key"
-msgstr "Privaten Schlüssel auswählen"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Choose the HIP script"
-msgstr "HIP-Skript auswählen"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Let NetworkManager set the routes and DNS (experimental)"
-msgstr "NetworkManager Routen und DNS festlegen lassen (experimentell)"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "NetworkManager configures the tunnel's routes, DNS and default route from what the gateway sends, instead of vpnc-script. Routes the gateway excludes from the tunnel are ignored."
-msgstr "NetworkManager richtet die Routen, den DNS und die Standardroute des Tunnels anhand der Angaben des Gateways ein, statt vpnc-script. Routen, die das Gateway vom Tunnel ausschließt, werden ignoriert."
+#: plugins/gnome/nm-gpclient-validate.h
+msgid "username must not start with '-' or contain control characters"
+msgstr ""
+"Benutzername darf nicht mit „-“ beginnen und keine Steuerzeichen enthalten"

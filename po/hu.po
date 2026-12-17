@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: NetworkManager-gpclient\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-10-26 09:44+0000\n"
+"POT-Creation-Date: 2026-10-28 22:57+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Hungarian\n"
@@ -29,10 +29,12 @@ msgstr "A cím egy átjáró (a portál kihagyása)"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
 "Address of the GlobalProtect portal (e.g. vpn.company.com).\n"
-"If your organisation gave you a gateway address instead, also tick \"Address is a gateway\" below."
+"If your organisation gave you a gateway address instead, also tick \"Address "
+"is a gateway\" below."
 msgstr ""
 "A GlobalProtect-portál címe (pl. vpn.company.com).\n"
-"Ha a szervezete egy átjáró címét adta meg, jelölje be alább az „A cím egy átjáró” lehetőséget is."
+"Ha a szervezete egy átjáró címét adta meg, jelölje be alább az „A cím egy "
+"átjáró” lehetőséget is."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Always on"
@@ -53,6 +55,10 @@ msgid "Authentication:"
 msgstr "Hitelesítés:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Automatic"
+msgstr "Automatikus"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Automatic (enable when the portal needs it)"
 msgstr "Automatikus (bekapcsolás, ha a portál igényli)"
 
@@ -62,11 +68,15 @@ msgstr "Böngésző (SAML, passkey, 2FA)"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Browser used for SAML/2FA authentication. \"edge\" is the best tested option; \"default\" uses your desktop's default browser.\n"
+"Browser used for SAML/2FA authentication. \"edge\" is the best tested "
+"option; \"default\" uses your desktop's default browser.\n"
 "Select 'Custom...' to give the full path to your own executable."
 msgstr ""
-"Az SAML/2FA hitelesítéshez használt böngésző. Az „edge” a legjobban tesztelt lehetőség; a „default” az asztali környezet alapértelmezett böngészőjét használja.\n"
-"Válassza az „Egyéni...” lehetőséget a saját végrehajtható fájl teljes elérési útjának megadásához."
+"Az SAML/2FA hitelesítéshez használt böngésző. Az „edge” a legjobban tesztelt "
+"lehetőség; a „default” az asztali környezet alapértelmezett böngészőjét "
+"használja.\n"
+"Válassza az „Egyéni...” lehetőséget a saját végrehajtható fájl teljes "
+"elérési útjának megadásához."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Browser:"
@@ -75,10 +85,41 @@ msgstr "Böngésző:"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
 "Browser: the portal opens a browser window for single sign-on (default).\n"
-"Username and password: the portal asks on the terminal - the credentials and any token are requested in a dialog instead."
+"Username and password: the portal asks on the terminal - the credentials and "
+"any token are requested in a dialog instead."
 msgstr ""
-"Böngésző: a portál böngészőablakot nyit az egyszeri bejelentkezéshez (alapértelmezett).\n"
-"Felhasználónév és jelszó: a portál a terminálon kérdez - ehelyett a hitelesítő adatokat és az esetleges tokent egy párbeszédablakban kéri."
+"Böngésző: a portál böngészőablakot nyit az egyszeri bejelentkezéshez "
+"(alapértelmezett).\n"
+"Felhasználónév és jelszó: a portál a terminálon kérdez - ehelyett a "
+"hitelesítő adatokat és az esetleges tokent egy párbeszédablakban kéri."
+
+#: auth-dialog/nm-gpclient-auth-dialog.py
+msgid "Certificate passphrase"
+msgstr "Tanúsítvány jelmondata"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Certificate passphrase:"
+msgstr "Tanúsítvány jelmondata:"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Choose a file"
+msgstr "Fájl kiválasztása"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Choose the HIP script"
+msgstr "Válassza ki a HIP-szkriptet"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Choose the client certificate"
+msgstr "Válassza ki a kliens tanúsítványt"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Choose the private key"
+msgstr "Válassza ki a privát kulcsot"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Client certificate:"
+msgstr "Ügyféltanúsítvány:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Connect timeout:"
@@ -89,7 +130,8 @@ msgstr "Kapcsolódási időkorlát:"
 msgid "Credentials are required to connect to “%s”."
 msgstr "Hitelesítő adatok szükségesek a(z) „%s” kapcsolathoz."
 
-#: plugins/gnome/nm-gpclient-editor-common.h plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+#: plugins/gnome/nm-gpclient-editor-common.h
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Custom..."
 msgstr "Egyéni..."
 
@@ -102,11 +144,21 @@ msgid "Empty: built-in HIP report"
 msgstr "Üres: beépített HIP-jelentés"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Empty: no client certificate"
+msgstr "Üres: nincs ügyféltanúsítvány"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Empty: the key is in the certificate file"
+msgstr "Üres: a kulcs a tanúsítványfájlban van"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Enable HIP (Host Integrity Protection) to send host information to the VPN gateway.\n"
+"Enable HIP (Host Integrity Protection) to send host information to the VPN "
+"gateway.\n"
 "This is required by some organizations for security compliance."
 msgstr ""
-"A HIP (Host Integrity Protection) engedélyezése a gép adatainak a VPN-átjárónak való elküldéséhez.\n"
+"A HIP (Host Integrity Protection) engedélyezése a gép adatainak a VPN-"
+"átjárónak való elküldéséhez.\n"
 "Egyes szervezetek ezt a biztonsági megfelelőség miatt megkövetelik."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
@@ -116,10 +168,12 @@ msgstr "Gépintegritás-védelem (HIP) engedélyezése"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
 "Enable when the address above is a gateway rather than a portal.\n"
-"Without this the portal workflow is tried first, which can make you authenticate twice."
+"Without this the portal workflow is tried first, which can make you "
+"authenticate twice."
 msgstr ""
 "Engedélyezze, ha a fenti cím átjáró, nem portál.\n"
-"Ennek hiányában először a portál munkafolyamatát próbálja, ami miatt előfordulhat, hogy kétszer kell hitelesítenie."
+"Ennek hiányában először a portál munkafolyamatát próbálja, ami miatt "
+"előfordulhat, hogy kétszer kell hitelesítenie."
 
 #: plugins/gnome/nm-gpclient-editor-common.h
 msgid "First proposed by portal (automatic)"
@@ -140,51 +194,133 @@ msgstr "HIP:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"How long NetworkManager waits for the VPN to connect, including the login in the browser (vpn.timeout).\n"
-"0 uses the NetworkManager default, usually 60 s - often too short for a SAML login with MFA. A new connection with browser authentication starts with 360 s. While a connection has no timeout of its own (0) and you have not changed this field, choosing browser authentication sets 360 s."
+"How long NetworkManager waits for the VPN to connect, including the login in "
+"the browser (vpn.timeout).\n"
+"0 uses the NetworkManager default, usually 60 s - often too short for a SAML "
+"login with MFA. A new connection with browser authentication starts with 360 "
+"s. While a connection has no timeout of its own (0) and you have not changed "
+"this field, choosing browser authentication sets 360 s."
 msgstr ""
-"Mennyi ideig vár a NetworkManager a VPN kapcsolódására, a böngészőben történő bejelentkezést is beleértve (vpn.timeout).\n"
-"A 0 a NetworkManager alapértelmezését használja, általában 60 s - ez gyakran túl rövid MFA-s SAML-bejelentkezéshez. A böngészős hitelesítésű új kapcsolat 360 s-sel indul. Amíg a kapcsolatnak nincs saját időkorlátja (0), és Ön nem módosította ezt a mezőt, a böngészős hitelesítés kiválasztása 360 s-ot állít be."
+"Mennyi ideig vár a NetworkManager a VPN kapcsolódására, a böngészőben "
+"történő bejelentkezést is beleértve (vpn.timeout).\n"
+"A 0 a NetworkManager alapértelmezését használja, általában 60 s - ez gyakran "
+"túl rövid MFA-s SAML-bejelentkezéshez. A böngészős hitelesítésű új kapcsolat "
+"360 s-sel indul. Amíg a kapcsolatnak nincs saját időkorlátja (0), és Ön nem "
+"módosította ezt a mezőt, a böngészős hitelesítés kiválasztása 360 s-ot állít "
+"be."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "In the login dialog"
+msgstr "A bejelentkezési párbeszédablakban"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "In the service (default)"
+msgstr "A szolgáltatásban (alapértelmezett)"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Legacy TLS renegotiation:"
 msgstr "Régi TLS-újratárgyalás:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Let NetworkManager set the routes and DNS (experimental)"
+msgstr "A NetworkManager állítsa be az útvonalakat és a DNS-t (kísérleti)"
+
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Linux"
+msgstr "Linux"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "MTU:"
 msgstr "MTU:"
+
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Mac"
+msgstr "Mac"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
 "Maximum size of a packet in the tunnel.\n"
-"0 = Automatic. Lowering it (for example to 1300-1400) may help when the tunnel falls back from ESP to HTTPS with \"Message too long\".\n"
-"It has an effect only when the gateway sends no MTU of its own. Values from 1 to 575 are saved as 576, the lowest value that is used."
+"0 = Automatic. Lowering it (for example to 1300-1400) may help when the "
+"tunnel falls back from ESP to HTTPS with \"Message too long\".\n"
+"It has an effect only when the gateway sends no MTU of its own. Values from "
+"1 to 575 are saved as 576, the lowest value that is used."
 msgstr ""
 "Egy csomag legnagyobb mérete az alagútban.\n"
-"0 = Automatikus. Csökkentése (például 1300-1400-ra) segíthet, ha az alagút ESP-ről HTTPS-re vált „Message too long” hibával.\n"
-"Csak akkor van hatása, ha az átjáró nem küld saját MTU-t. Az 1 és 575 közötti értékek 576-ként kerülnek mentésre, ez a legalacsonyabb használt érték."
+"0 = Automatikus. Csökkentése (például 1300-1400-ra) segíthet, ha az alagút "
+"ESP-ről HTTPS-re vált „Message too long” hibával.\n"
+"Csak akkor van hatása, ha az átjáró nem küld saját MTU-t. Az 1 és 575 "
+"közötti értékek 576-ként kerülnek mentésre, ez a legalacsonyabb használt "
+"érték."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid ""
+"NetworkManager configures the tunnel's routes, DNS and default route from "
+"what the gateway sends, instead of vpnc-script. Routes the gateway excludes "
+"from the tunnel are ignored."
+msgstr ""
+"A NetworkManager az átjáró által küldött adatok alapján állítja be az alagút "
+"útvonalait, DNS-ét és alapértelmezett útvonalát a vpnc-script helyett. Az "
+"átjáró által az alagútból kizárt útvonalakat figyelmen kívül hagyja."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Never"
 msgstr "Soha"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Operating system:"
+msgstr "Operációs rendszer:"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Optional absolute path to a custom HIP executable, passed to gpclient as --hip=<path>.\n"
-"The service runs it as root: it must be a root-owned file that is not writable by group or others, in root-owned directories that are not writable by group or others. Otherwise the connection fails.\n"
+"Optional absolute path to a custom HIP executable, passed to gpclient as --"
+"hip=<path>.\n"
+"The service runs it as root: it must be a root-owned file that is not "
+"writable by group or others, in root-owned directories that are not writable "
+"by group or others. Otherwise the connection fails.\n"
 "Ignored when HIP is off."
 msgstr ""
-"Nem kötelező. Egyéni HIP végrehajtható fájl abszolút elérési útja, amelyet a gpclient --hip=<path> formában kap meg.\n"
-"A szolgáltatás rootként futtatja: root tulajdonában lévő fájlnak kell lennie, amelyet csoport vagy mások nem írhatnak, root tulajdonában lévő könyvtárakban, amelyeket csoport vagy mások nem írhatnak. Ellenkező esetben a kapcsolat sikertelen.\n"
+"Nem kötelező. Egyéni HIP végrehajtható fájl abszolút elérési útja, amelyet a "
+"gpclient --hip=<path> formában kap meg.\n"
+"A szolgáltatás rootként futtatja: root tulajdonában lévő fájlnak kell "
+"lennie, amelyet csoport vagy mások nem írhatnak, root tulajdonában lévő "
+"könyvtárakban, amelyeket csoport vagy mások nem írhatnak. Ellenkező esetben "
+"a kapcsolat sikertelen.\n"
 "Figyelmen kívül marad, ha a HIP ki van kapcsolva."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Optional. Use the icon in the field to choose where the password is kept: for this user only, for all users, or not at all (asked every time)."
-msgstr "Nem kötelező. A mezőben lévő ikonnal választhatja ki, hol tárolódjon a jelszó: csak ennek a felhasználónak, minden felhasználónak, vagy sehol (minden alkalommal rákérdez)."
+msgid ""
+"Optional absolute path to the client certificate file (PEM or PKCS#12), "
+"owned by your desktop user."
+msgstr ""
+"Az ügyféltanúsítvány fájljának választható abszolút elérési útja (PEM vagy "
+"PKCS#12), amelynek az asztali felhasználó a tulajdonosa."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Optional. Used by portals that ask for credentials on the terminal, so you are not asked for the username every time."
-msgstr "Nem kötelező. Azok a portálok használják, amelyek a terminálon kérik a hitelesítő adatokat, hogy ne kelljen minden alkalommal megadni a felhasználónevet."
+msgid ""
+"Optional absolute path to the private key file (PEM), owned by your desktop "
+"user. Ignored without a client certificate."
+msgstr ""
+"A privát kulcs fájljának választható abszolút elérési útja (PEM), amelynek "
+"az asztali felhasználó a tulajdonosa. Ügyféltanúsítvány nélkül figyelmen "
+"kívül marad."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid ""
+"Optional. Use the icon in the field to choose where the password is kept: "
+"for this user only, for all users, or not at all (asked every time)."
+msgstr ""
+"Nem kötelező. A mezőben lévő ikonnal választhatja ki, hol tárolódjon a "
+"jelszó: csak ennek a felhasználónak, minden felhasználónak, vagy sehol "
+"(minden alkalommal rákérdez)."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid ""
+"Optional. Used by portals that ask for credentials on the terminal, so you "
+"are not asked for the username every time."
+msgstr ""
+"Nem kötelező. Azok a portálok használják, amelyek a terminálon kérik a "
+"hitelesítő adatokat, hogy ne kelljen minden alkalommal megadni a "
+"felhasználónevet."
 
 #: auth-dialog/nm-gpclient-auth-dialog.py
 msgid "Password"
@@ -200,25 +336,49 @@ msgstr "A portál vagy az átjáró címe:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
+"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by "
+"default.\n"
+"Automatic: retry once with the workaround when the portal asks for it, and "
+"switch this setting to \"Always on\" afterwards, so the failed first attempt "
+"does not repeat."
 msgstr ""
-"A régi TLS-veremmel rendelkező portáloknak olyan újratárgyalás kell, amelyet az OpenSSL 3 alapértelmezetten elutasít.\n"
-"Automatikus: egyszeri újrapróbálás a kerülő megoldással, ha a portál kéri, majd ennek a beállításnak az átállítása „Mindig bekapcsolva” értékre, hogy a sikertelen első kísérlet ne ismétlődjön."
+"A régi TLS-veremmel rendelkező portáloknak olyan újratárgyalás kell, amelyet "
+"az OpenSSL 3 alapértelmezetten elutasít.\n"
+"Automatikus: egyszeri újrapróbálás a kerülő megoldással, ha a portál kéri, "
+"majd ennek a beállításnak az átállítása „Mindig bekapcsolva” értékre, hogy a "
+"sikertelen első kísérlet ne ismétlődjön."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Preferred gateway:"
 msgstr "Előnyben részesített átjáró:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Private key:"
+msgstr "Privát kulcs:"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Recommended: Leave empty to use DNS servers from VPN with automatic split DNS configuration.\n"
-"Split DNS allows resolving VPN-specific domains through VPN DNS while using local DNS for other domains.\n"
-"Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to use custom DNS instead."
+"Recommended: Leave empty to use DNS servers from VPN with automatic split "
+"DNS configuration.\n"
+"Split DNS allows resolving VPN-specific domains through VPN DNS while using "
+"local DNS for other domains.\n"
+"Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to "
+"use custom DNS instead."
 msgstr ""
-"Ajánlott: hagyja üresen, hogy a VPN DNS-kiszolgálóit használja automatikus split DNS beállítással.\n"
-"A split DNS lehetővé teszi, hogy a VPN-specifikus tartományokat a VPN DNS-e oldja fel, a többi tartományhoz pedig a helyi DNS-t használja.\n"
-"Felülbírálás: adjon meg pontosvesszővel elválasztott DNS-kiszolgálókat (pl. 8.8.8.8;8.8.4.4) egyéni DNS használatához."
+"Ajánlott: hagyja üresen, hogy a VPN DNS-kiszolgálóit használja automatikus "
+"split DNS beállítással.\n"
+"A split DNS lehetővé teszi, hogy a VPN-specifikus tartományokat a VPN DNS-e "
+"oldja fel, a többi tartományhoz pedig a helyi DNS-t használja.\n"
+"Felülbírálás: adjon meg pontosvesszővel elválasztott DNS-kiszolgálókat (pl. "
+"8.8.8.8;8.8.4.4) egyéni DNS használatához."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "SAML login:"
+msgstr "SAML-bejelentkezés:"
+
+#: plugins/gnome/nm-gpclient-keyfile.h
+msgid "The file is not a GlobalProtect VPN connection"
+msgstr "A fájl nem GlobalProtect VPN-kapcsolat"
 
 #: auth-dialog/nm-gpclient-auth-dialog.py
 msgid "Token / one-time code"
@@ -243,11 +403,27 @@ msgstr "Felhasználónév:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Which gateway to connect to. The list is filled in after the first successful connection.\n"
-"If the chosen gateway is not offered by the portal any more, the first proposal is used instead."
+"Where the browser login runs: in the service, or in the login dialog (in "
+"your session)."
 msgstr ""
-"Melyik átjáróhoz kapcsolódjon. A lista az első sikeres kapcsolódás után töltődik fel.\n"
-"Ha a kiválasztott átjárót a portál már nem kínálja, az első javaslat lesz használva."
+"Hol fut a böngészős bejelentkezés: a szolgáltatásban vagy a bejelentkezési "
+"párbeszédablakban (a saját munkamenetében)."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid ""
+"Which gateway to connect to. The list is filled in after the first "
+"successful connection.\n"
+"If the chosen gateway is not offered by the portal any more, the first "
+"proposal is used instead."
+msgstr ""
+"Melyik átjáróhoz kapcsolódjon. A lista az első sikeres kapcsolódás után "
+"töltődik fel.\n"
+"Ha a kiválasztott átjárót a portál már nem kínálja, az első javaslat lesz "
+"használva."
+
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Windows"
+msgstr "Windows"
 
 #: auth-dialog/nm-gpclient-auth-dialog.py
 msgid "_Cancel"
@@ -258,16 +434,22 @@ msgid "_OK"
 msgstr "_OK"
 
 #: plugins/gnome/nm-gpclient-validate.h
-msgid "browser must be a name, a command name or an absolute path without spaces"
-msgstr "a böngészőnek névnek, parancsnévnek vagy szóközök nélküli abszolút elérési útnak kell lennie"
+msgid ""
+"browser must be a name, a command name or an absolute path without spaces"
+msgstr ""
+"a böngészőnek névnek, parancsnévnek vagy szóközök nélküli abszolút elérési "
+"útnak kell lennie"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "bytes (0 = Automatic)"
 msgstr "bájt (0 = automatikus)"
 
 #: plugins/gnome/nm-gpclient-validate.h
-msgid "dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
-msgstr "a dns-nek vesszővel, pontosvesszővel vagy szóközzel elválasztott IPv4- vagy IPv6-címeknek kell lennie"
+msgid ""
+"dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
+msgstr ""
+"a dns-nek vesszővel, pontosvesszővel vagy szóközzel elválasztott IPv4- vagy "
+"IPv6-címeknek kell lennie"
 
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "gateway is required"
@@ -275,75 +457,21 @@ msgstr "az átjáró megadása kötelező"
 
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "gateway must not start with '-' or contain spaces or control characters"
-msgstr "az átjáró nem kezdődhet „-” karakterrel, és nem tartalmazhat szóközt vagy vezérlőkaraktert"
+msgstr ""
+"az átjáró nem kezdődhet „-” karakterrel, és nem tartalmazhat szóközt vagy "
+"vezérlőkaraktert"
 
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "hip-script must be an absolute path"
 msgstr "a hip-script-nek abszolút elérési útnak kell lennie"
 
+#: plugins/gnome/nm-gpclient-validate.h
+msgid "os must be Linux, Windows, or Mac"
+msgstr "az os értéke Linux, Windows vagy Mac lehet"
+
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "seconds (0 = NetworkManager default)"
 msgstr "másodperc (0 = a NetworkManager alapértelmezése)"
-
-#: plugins/gnome/nm-gpclient-validate.h
-msgid "username must not start with '-' or contain control characters"
-msgstr "a felhasználónév nem kezdődhet „-” karakterrel, és nem tartalmazhat vezérlőkaraktert"
-
-#: plugins/gnome/nm-gpclient-keyfile.h
-msgid "The file is not a GlobalProtect VPN connection"
-msgstr "A fájl nem GlobalProtect VPN-kapcsolat"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "SAML login:"
-msgstr "SAML-bejelentkezés:"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "In the service (default)"
-msgstr "A szolgáltatásban (alapértelmezett)"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "In the login dialog"
-msgstr "A bejelentkezési párbeszédablakban"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Where the browser login runs: in the service, or in the login dialog (in your session)."
-msgstr "Hol fut a böngészős bejelentkezés: a szolgáltatásban vagy a bejelentkezési párbeszédablakban (a saját munkamenetében)."
-
-#: auth-dialog/nm-gpclient-auth-dialog.py
-msgid "Certificate passphrase"
-msgstr "Tanúsítvány jelmondata"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Certificate passphrase:"
-msgstr "Tanúsítvány jelmondata:"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Client certificate:"
-msgstr "Ügyféltanúsítvány:"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Empty: no client certificate"
-msgstr "Üres: nincs ügyféltanúsítvány"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Empty: the key is in the certificate file"
-msgstr "Üres: a kulcs a tanúsítványfájlban van"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid ""
-"Optional absolute path to the client certificate file (PEM or PKCS#12), "
-"owned by your desktop user."
-msgstr "Az ügyféltanúsítvány fájljának választható abszolút elérési útja (PEM vagy PKCS#12), amelynek az asztali felhasználó a tulajdonosa."
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid ""
-"Optional absolute path to the private key file (PEM), owned by your "
-"desktop user. Ignored without a client certificate."
-msgstr "A privát kulcs fájljának választható abszolút elérési útja (PEM), amelynek az asztali felhasználó a tulajdonosa. Ügyféltanúsítvány nélkül figyelmen kívül marad."
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Private key:"
-msgstr "Privát kulcs:"
 
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "usercert must be an absolute path"
@@ -353,26 +481,8 @@ msgstr "a usercert-nek abszolút elérési útnak kell lennie"
 msgid "userkey must be an absolute path"
 msgstr "a userkey-nek abszolút elérési útnak kell lennie"
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Choose a file"
-msgstr "Fájl kiválasztása"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Choose the client certificate"
-msgstr "Válassza ki a kliens tanúsítványt"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Choose the private key"
-msgstr "Válassza ki a privát kulcsot"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Choose the HIP script"
-msgstr "Válassza ki a HIP-szkriptet"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Let NetworkManager set the routes and DNS (experimental)"
-msgstr "A NetworkManager állítsa be az útvonalakat és a DNS-t (kísérleti)"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "NetworkManager configures the tunnel's routes, DNS and default route from what the gateway sends, instead of vpnc-script. Routes the gateway excludes from the tunnel are ignored."
-msgstr "A NetworkManager az átjáró által küldött adatok alapján állítja be az alagút útvonalait, DNS-ét és alapértelmezett útvonalát a vpnc-script helyett. Az átjáró által az alagútból kizárt útvonalakat figyelmen kívül hagyja."
+#: plugins/gnome/nm-gpclient-validate.h
+msgid "username must not start with '-' or contain control characters"
+msgstr ""
+"a felhasználónév nem kezdődhet „-” karakterrel, és nem tartalmazhat "
+"vezérlőkaraktert"

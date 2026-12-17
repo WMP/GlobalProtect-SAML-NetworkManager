@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: NetworkManager-gpclient\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-10-26 09:44+0000\n"
+"POT-Creation-Date: 2026-10-28 22:57+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Finnish\n"
@@ -29,10 +29,12 @@ msgstr "Osoite on yhdyskäytävä (ohita portaali)"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
 "Address of the GlobalProtect portal (e.g. vpn.company.com).\n"
-"If your organisation gave you a gateway address instead, also tick \"Address is a gateway\" below."
+"If your organisation gave you a gateway address instead, also tick \"Address "
+"is a gateway\" below."
 msgstr ""
 "GlobalProtect-portaalin osoite (esim. vpn.company.com).\n"
-"Jos organisaatiosi antoi sinulle yhdyskäytävän osoitteen, valitse myös alla ”Osoite on yhdyskäytävä”."
+"Jos organisaatiosi antoi sinulle yhdyskäytävän osoitteen, valitse myös alla "
+"”Osoite on yhdyskäytävä”."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Always on"
@@ -53,6 +55,10 @@ msgid "Authentication:"
 msgstr "Todennus:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Automatic"
+msgstr "Automaattinen"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Automatic (enable when the portal needs it)"
 msgstr "Automaattinen (otetaan käyttöön, kun portaali tarvitsee sitä)"
 
@@ -62,10 +68,12 @@ msgstr "Selain (SAML, passkey, 2FA)"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Browser used for SAML/2FA authentication. \"edge\" is the best tested option; \"default\" uses your desktop's default browser.\n"
+"Browser used for SAML/2FA authentication. \"edge\" is the best tested "
+"option; \"default\" uses your desktop's default browser.\n"
 "Select 'Custom...' to give the full path to your own executable."
 msgstr ""
-"SAML/2FA-todennuksessa käytettävä selain. ”edge” on parhaiten testattu vaihtoehto; ”default” käyttää työpöytäsi oletusselainta.\n"
+"SAML/2FA-todennuksessa käytettävä selain. ”edge” on parhaiten testattu "
+"vaihtoehto; ”default” käyttää työpöytäsi oletusselainta.\n"
 "Valitse ”Mukautettu...” antaaksesi oman suoritettavan tiedostosi koko polun."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
@@ -75,10 +83,40 @@ msgstr "Selain:"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
 "Browser: the portal opens a browser window for single sign-on (default).\n"
-"Username and password: the portal asks on the terminal - the credentials and any token are requested in a dialog instead."
+"Username and password: the portal asks on the terminal - the credentials and "
+"any token are requested in a dialog instead."
 msgstr ""
 "Selain: portaali avaa selainikkunan kertakirjautumista varten (oletus).\n"
-"Käyttäjätunnus ja salasana: portaali kysyy päätteessä - tunnistetiedot ja mahdollinen tunnus pyydetään sen sijaan valintaikkunassa."
+"Käyttäjätunnus ja salasana: portaali kysyy päätteessä - tunnistetiedot ja "
+"mahdollinen tunnus pyydetään sen sijaan valintaikkunassa."
+
+#: auth-dialog/nm-gpclient-auth-dialog.py
+msgid "Certificate passphrase"
+msgstr "Varmenteen salasana"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Certificate passphrase:"
+msgstr "Varmenteen salasana:"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Choose a file"
+msgstr "Valitse tiedosto"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Choose the HIP script"
+msgstr "Valitse HIP-komentosarja"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Choose the client certificate"
+msgstr "Valitse asiakassertifikaatti"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Choose the private key"
+msgstr "Valitse yksityinen avain"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Client certificate:"
+msgstr "Asiakasvarmenne:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Connect timeout:"
@@ -89,7 +127,8 @@ msgstr "Yhteyden aikakatkaisu:"
 msgid "Credentials are required to connect to “%s”."
 msgstr "Tunnistetiedot tarvitaan yhteyden “%s” muodostamiseen."
 
-#: plugins/gnome/nm-gpclient-editor-common.h plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+#: plugins/gnome/nm-gpclient-editor-common.h
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Custom..."
 msgstr "Mukautettu..."
 
@@ -102,11 +141,21 @@ msgid "Empty: built-in HIP report"
 msgstr "Tyhjä: sisäänrakennettu HIP-raportti"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Empty: no client certificate"
+msgstr "Tyhjä: ei asiakasvarmennetta"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Empty: the key is in the certificate file"
+msgstr "Tyhjä: avain on varmennetiedostossa"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Enable HIP (Host Integrity Protection) to send host information to the VPN gateway.\n"
+"Enable HIP (Host Integrity Protection) to send host information to the VPN "
+"gateway.\n"
 "This is required by some organizations for security compliance."
 msgstr ""
-"Ota HIP (Host Integrity Protection) käyttöön lähettääksesi isäntäkoneen tiedot VPN-yhdyskäytävälle.\n"
+"Ota HIP (Host Integrity Protection) käyttöön lähettääksesi isäntäkoneen "
+"tiedot VPN-yhdyskäytävälle.\n"
 "Jotkin organisaatiot vaativat tätä tietoturvavaatimusten täyttämiseksi."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
@@ -116,10 +165,12 @@ msgstr "Ota isäntäkoneen eheyden suojaus (HIP) käyttöön"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
 "Enable when the address above is a gateway rather than a portal.\n"
-"Without this the portal workflow is tried first, which can make you authenticate twice."
+"Without this the portal workflow is tried first, which can make you "
+"authenticate twice."
 msgstr ""
 "Ota käyttöön, kun yllä oleva osoite on yhdyskäytävä eikä portaali.\n"
-"Ilman tätä kokeillaan ensin portaalin työnkulkua, mikä voi saada sinut todentamaan kahdesti."
+"Ilman tätä kokeillaan ensin portaalin työnkulkua, mikä voi saada sinut "
+"todentamaan kahdesti."
 
 #: plugins/gnome/nm-gpclient-editor-common.h
 msgid "First proposed by portal (automatic)"
@@ -140,51 +191,130 @@ msgstr "HIP:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"How long NetworkManager waits for the VPN to connect, including the login in the browser (vpn.timeout).\n"
-"0 uses the NetworkManager default, usually 60 s - often too short for a SAML login with MFA. A new connection with browser authentication starts with 360 s. While a connection has no timeout of its own (0) and you have not changed this field, choosing browser authentication sets 360 s."
+"How long NetworkManager waits for the VPN to connect, including the login in "
+"the browser (vpn.timeout).\n"
+"0 uses the NetworkManager default, usually 60 s - often too short for a SAML "
+"login with MFA. A new connection with browser authentication starts with 360 "
+"s. While a connection has no timeout of its own (0) and you have not changed "
+"this field, choosing browser authentication sets 360 s."
 msgstr ""
-"Kuinka kauan NetworkManager odottaa VPN-yhteyden muodostumista, selaimessa kirjautuminen mukaan lukien (vpn.timeout).\n"
-"0 käyttää NetworkManagerin oletusta, yleensä 60 s - usein liian lyhyt SAML-kirjautumiselle, jossa on MFA. Uusi yhteys selaintodennuksella alkaa arvolla 360 s. Kun yhteydellä ei ole omaa aikakatkaisua (0) etkä ole muuttanut tätä kenttää, selaintodennuksen valinta asettaa arvoksi 360 s."
+"Kuinka kauan NetworkManager odottaa VPN-yhteyden muodostumista, selaimessa "
+"kirjautuminen mukaan lukien (vpn.timeout).\n"
+"0 käyttää NetworkManagerin oletusta, yleensä 60 s - usein liian lyhyt SAML-"
+"kirjautumiselle, jossa on MFA. Uusi yhteys selaintodennuksella alkaa arvolla "
+"360 s. Kun yhteydellä ei ole omaa aikakatkaisua (0) etkä ole muuttanut tätä "
+"kenttää, selaintodennuksen valinta asettaa arvoksi 360 s."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "In the login dialog"
+msgstr "Kirjautumisikkunassa"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "In the service (default)"
+msgstr "Palvelussa (oletus)"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Legacy TLS renegotiation:"
 msgstr "Vanha TLS-uudelleenneuvottelu:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Let NetworkManager set the routes and DNS (experimental)"
+msgstr "Anna NetworkManagerin asettaa reitit ja DNS (kokeellinen)"
+
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Linux"
+msgstr "Linux"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "MTU:"
 msgstr "MTU:"
+
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Mac"
+msgstr "Mac"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
 "Maximum size of a packet in the tunnel.\n"
-"0 = Automatic. Lowering it (for example to 1300-1400) may help when the tunnel falls back from ESP to HTTPS with \"Message too long\".\n"
-"It has an effect only when the gateway sends no MTU of its own. Values from 1 to 575 are saved as 576, the lowest value that is used."
+"0 = Automatic. Lowering it (for example to 1300-1400) may help when the "
+"tunnel falls back from ESP to HTTPS with \"Message too long\".\n"
+"It has an effect only when the gateway sends no MTU of its own. Values from "
+"1 to 575 are saved as 576, the lowest value that is used."
 msgstr ""
 "Tunnelin paketin enimmäiskoko.\n"
-"0 = automaattinen. Sen pienentäminen (esimerkiksi arvoon 1300-1400) voi auttaa, kun tunneli palaa ESP:stä HTTPS:ään ja antaa virheen ”Message too long”.\n"
-"Vaikuttaa vain, jos yhdyskäytävä ei lähetä omaa MTU-arvoa. Arvot 1-575 tallennetaan arvona 576, pienimpänä käytettävänä arvona."
+"0 = automaattinen. Sen pienentäminen (esimerkiksi arvoon 1300-1400) voi "
+"auttaa, kun tunneli palaa ESP:stä HTTPS:ään ja antaa virheen ”Message too "
+"long”.\n"
+"Vaikuttaa vain, jos yhdyskäytävä ei lähetä omaa MTU-arvoa. Arvot 1-575 "
+"tallennetaan arvona 576, pienimpänä käytettävänä arvona."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid ""
+"NetworkManager configures the tunnel's routes, DNS and default route from "
+"what the gateway sends, instead of vpnc-script. Routes the gateway excludes "
+"from the tunnel are ignored."
+msgstr ""
+"NetworkManager määrittää tunnelin reitit, DNS:n ja oletusreitin "
+"yhdyskäytävän lähettämien tietojen perusteella vpnc-scriptin sijaan. Reitit, "
+"jotka yhdyskäytävä sulkee tunnelin ulkopuolelle, ohitetaan."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Never"
 msgstr "Ei koskaan"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Operating system:"
+msgstr "Käyttöjärjestelmä:"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Optional absolute path to a custom HIP executable, passed to gpclient as --hip=<path>.\n"
-"The service runs it as root: it must be a root-owned file that is not writable by group or others, in root-owned directories that are not writable by group or others. Otherwise the connection fails.\n"
+"Optional absolute path to a custom HIP executable, passed to gpclient as --"
+"hip=<path>.\n"
+"The service runs it as root: it must be a root-owned file that is not "
+"writable by group or others, in root-owned directories that are not writable "
+"by group or others. Otherwise the connection fails.\n"
 "Ignored when HIP is off."
 msgstr ""
-"Valinnainen. Oman HIP-suoritettavan tiedoston absoluuttinen polku, joka välitetään gpclientille muodossa --hip=<path>.\n"
-"Palvelu suorittaa sen rootina: sen on oltava root-omisteinen tiedosto, johon ryhmällä tai muilla ei ole kirjoitusoikeutta, root-omisteisissa hakemistoissa, joihin ryhmällä tai muilla ei ole kirjoitusoikeutta. Muuten yhteys epäonnistuu.\n"
+"Valinnainen. Oman HIP-suoritettavan tiedoston absoluuttinen polku, joka "
+"välitetään gpclientille muodossa --hip=<path>.\n"
+"Palvelu suorittaa sen rootina: sen on oltava root-omisteinen tiedosto, johon "
+"ryhmällä tai muilla ei ole kirjoitusoikeutta, root-omisteisissa "
+"hakemistoissa, joihin ryhmällä tai muilla ei ole kirjoitusoikeutta. Muuten "
+"yhteys epäonnistuu.\n"
 "Jätetään huomiotta, kun HIP on pois käytöstä."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Optional. Use the icon in the field to choose where the password is kept: for this user only, for all users, or not at all (asked every time)."
-msgstr "Valinnainen. Valitse kentän kuvakkeella, minne salasana tallennetaan: vain tälle käyttäjälle, kaikille käyttäjille tai ei lainkaan (kysytään joka kerta)."
+msgid ""
+"Optional absolute path to the client certificate file (PEM or PKCS#12), "
+"owned by your desktop user."
+msgstr ""
+"Asiakasvarmennetiedoston valinnainen absoluuttinen polku (PEM tai PKCS#12), "
+"jonka omistajan on oltava työpöytäkäyttäjä."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Optional. Used by portals that ask for credentials on the terminal, so you are not asked for the username every time."
-msgstr "Valinnainen. Portaalit, jotka kysyvät tunnistetietoja päätteessä, käyttävät tätä, jotta käyttäjätunnusta ei kysytä joka kerta."
+msgid ""
+"Optional absolute path to the private key file (PEM), owned by your desktop "
+"user. Ignored without a client certificate."
+msgstr ""
+"Yksityisen avaimen tiedoston valinnainen absoluuttinen polku (PEM), jonka "
+"omistajan on oltava työpöytäkäyttäjä. Ohitetaan ilman asiakasvarmennetta."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid ""
+"Optional. Use the icon in the field to choose where the password is kept: "
+"for this user only, for all users, or not at all (asked every time)."
+msgstr ""
+"Valinnainen. Valitse kentän kuvakkeella, minne salasana tallennetaan: vain "
+"tälle käyttäjälle, kaikille käyttäjille tai ei lainkaan (kysytään joka "
+"kerta)."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid ""
+"Optional. Used by portals that ask for credentials on the terminal, so you "
+"are not asked for the username every time."
+msgstr ""
+"Valinnainen. Portaalit, jotka kysyvät tunnistetietoja päätteessä, käyttävät "
+"tätä, jotta käyttäjätunnusta ei kysytä joka kerta."
 
 #: auth-dialog/nm-gpclient-auth-dialog.py
 msgid "Password"
@@ -200,25 +330,49 @@ msgstr "Portaalin tai yhdyskäytävän osoite:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
+"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by "
+"default.\n"
+"Automatic: retry once with the workaround when the portal asks for it, and "
+"switch this setting to \"Always on\" afterwards, so the failed first attempt "
+"does not repeat."
 msgstr ""
-"Portaalit, joissa on vanha TLS-pino, tarvitsevat uudelleenneuvottelun, jonka OpenSSL 3 estää oletuksena.\n"
-"Automaattinen: yritä kerran uudelleen kiertotavalla, kun portaali sitä pyytää, ja vaihda tämä asetus sen jälkeen arvoon ”Aina käytössä”, jotta epäonnistunut ensimmäinen yritys ei toistu."
+"Portaalit, joissa on vanha TLS-pino, tarvitsevat uudelleenneuvottelun, jonka "
+"OpenSSL 3 estää oletuksena.\n"
+"Automaattinen: yritä kerran uudelleen kiertotavalla, kun portaali sitä "
+"pyytää, ja vaihda tämä asetus sen jälkeen arvoon ”Aina käytössä”, jotta "
+"epäonnistunut ensimmäinen yritys ei toistu."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Preferred gateway:"
 msgstr "Ensisijainen yhdyskäytävä:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Private key:"
+msgstr "Yksityinen avain:"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Recommended: Leave empty to use DNS servers from VPN with automatic split DNS configuration.\n"
-"Split DNS allows resolving VPN-specific domains through VPN DNS while using local DNS for other domains.\n"
-"Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to use custom DNS instead."
+"Recommended: Leave empty to use DNS servers from VPN with automatic split "
+"DNS configuration.\n"
+"Split DNS allows resolving VPN-specific domains through VPN DNS while using "
+"local DNS for other domains.\n"
+"Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to "
+"use custom DNS instead."
 msgstr ""
-"Suositus: jätä tyhjäksi, jos haluat käyttää VPN:n DNS-palvelimia automaattisella split DNS -asetuksella.\n"
-"Split DNS mahdollistaa VPN-kohtaisten verkkotunnusten selvittämisen VPN:n DNS:llä, kun muille verkkotunnuksille käytetään paikallista DNS:ää.\n"
-"Ohitus: anna puolipisteillä erotetut DNS-palvelimet (esim. 8.8.8.8;8.8.4.4) käyttääksesi omaa DNS:ää."
+"Suositus: jätä tyhjäksi, jos haluat käyttää VPN:n DNS-palvelimia "
+"automaattisella split DNS -asetuksella.\n"
+"Split DNS mahdollistaa VPN-kohtaisten verkkotunnusten selvittämisen VPN:n "
+"DNS:llä, kun muille verkkotunnuksille käytetään paikallista DNS:ää.\n"
+"Ohitus: anna puolipisteillä erotetut DNS-palvelimet (esim. 8.8.8.8;8.8.4.4) "
+"käyttääksesi omaa DNS:ää."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "SAML login:"
+msgstr "SAML-kirjautuminen:"
+
+#: plugins/gnome/nm-gpclient-keyfile.h
+msgid "The file is not a GlobalProtect VPN connection"
+msgstr "Tiedosto ei ole GlobalProtect VPN -yhteys"
 
 #: auth-dialog/nm-gpclient-auth-dialog.py
 msgid "Token / one-time code"
@@ -243,11 +397,27 @@ msgstr "Käyttäjätunnus:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Which gateway to connect to. The list is filled in after the first successful connection.\n"
-"If the chosen gateway is not offered by the portal any more, the first proposal is used instead."
+"Where the browser login runs: in the service, or in the login dialog (in "
+"your session)."
 msgstr ""
-"Mihin yhdyskäytävään yhdistetään. Luettelo täytetään ensimmäisen onnistuneen yhteyden jälkeen.\n"
-"Jos portaali ei enää tarjoa valittua yhdyskäytävää, käytetään ensimmäistä ehdotusta."
+"Missä selainkirjautuminen suoritetaan: palvelussa tai kirjautumisikkunassa "
+"(omassa istunnossasi)."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid ""
+"Which gateway to connect to. The list is filled in after the first "
+"successful connection.\n"
+"If the chosen gateway is not offered by the portal any more, the first "
+"proposal is used instead."
+msgstr ""
+"Mihin yhdyskäytävään yhdistetään. Luettelo täytetään ensimmäisen onnistuneen "
+"yhteyden jälkeen.\n"
+"Jos portaali ei enää tarjoa valittua yhdyskäytävää, käytetään ensimmäistä "
+"ehdotusta."
+
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Windows"
+msgstr "Windows"
 
 #: auth-dialog/nm-gpclient-auth-dialog.py
 msgid "_Cancel"
@@ -258,16 +428,22 @@ msgid "_OK"
 msgstr "_OK"
 
 #: plugins/gnome/nm-gpclient-validate.h
-msgid "browser must be a name, a command name or an absolute path without spaces"
-msgstr "selaimen on oltava nimi, komennon nimi tai absoluuttinen polku ilman välilyöntejä"
+msgid ""
+"browser must be a name, a command name or an absolute path without spaces"
+msgstr ""
+"selaimen on oltava nimi, komennon nimi tai absoluuttinen polku ilman "
+"välilyöntejä"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "bytes (0 = Automatic)"
 msgstr "tavua (0 = automaattinen)"
 
 #: plugins/gnome/nm-gpclient-validate.h
-msgid "dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
-msgstr "dns:n on oltava IPv4- tai IPv6-osoitteita, jotka on erotettu pilkuilla, puolipisteillä tai välilyönneillä"
+msgid ""
+"dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
+msgstr ""
+"dns:n on oltava IPv4- tai IPv6-osoitteita, jotka on erotettu pilkuilla, "
+"puolipisteillä tai välilyönneillä"
 
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "gateway is required"
@@ -275,75 +451,21 @@ msgstr "yhdyskäytävä vaaditaan"
 
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "gateway must not start with '-' or contain spaces or control characters"
-msgstr "yhdyskäytävä ei saa alkaa merkillä ”-” eikä sisältää välilyöntejä tai ohjausmerkkejä"
+msgstr ""
+"yhdyskäytävä ei saa alkaa merkillä ”-” eikä sisältää välilyöntejä tai "
+"ohjausmerkkejä"
 
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "hip-script must be an absolute path"
 msgstr "hip-script-arvon on oltava absoluuttinen polku"
 
+#: plugins/gnome/nm-gpclient-validate.h
+msgid "os must be Linux, Windows, or Mac"
+msgstr "os-arvon on oltava Linux, Windows tai Mac"
+
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "seconds (0 = NetworkManager default)"
 msgstr "sekuntia (0 = NetworkManagerin oletus)"
-
-#: plugins/gnome/nm-gpclient-validate.h
-msgid "username must not start with '-' or contain control characters"
-msgstr "käyttäjätunnus ei saa alkaa merkillä ”-” eikä sisältää ohjausmerkkejä"
-
-#: plugins/gnome/nm-gpclient-keyfile.h
-msgid "The file is not a GlobalProtect VPN connection"
-msgstr "Tiedosto ei ole GlobalProtect VPN -yhteys"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "SAML login:"
-msgstr "SAML-kirjautuminen:"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "In the service (default)"
-msgstr "Palvelussa (oletus)"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "In the login dialog"
-msgstr "Kirjautumisikkunassa"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Where the browser login runs: in the service, or in the login dialog (in your session)."
-msgstr "Missä selainkirjautuminen suoritetaan: palvelussa tai kirjautumisikkunassa (omassa istunnossasi)."
-
-#: auth-dialog/nm-gpclient-auth-dialog.py
-msgid "Certificate passphrase"
-msgstr "Varmenteen salasana"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Certificate passphrase:"
-msgstr "Varmenteen salasana:"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Client certificate:"
-msgstr "Asiakasvarmenne:"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Empty: no client certificate"
-msgstr "Tyhjä: ei asiakasvarmennetta"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Empty: the key is in the certificate file"
-msgstr "Tyhjä: avain on varmennetiedostossa"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid ""
-"Optional absolute path to the client certificate file (PEM or PKCS#12), "
-"owned by your desktop user."
-msgstr "Asiakasvarmennetiedoston valinnainen absoluuttinen polku (PEM tai PKCS#12), jonka omistajan on oltava työpöytäkäyttäjä."
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid ""
-"Optional absolute path to the private key file (PEM), owned by your "
-"desktop user. Ignored without a client certificate."
-msgstr "Yksityisen avaimen tiedoston valinnainen absoluuttinen polku (PEM), jonka omistajan on oltava työpöytäkäyttäjä. Ohitetaan ilman asiakasvarmennetta."
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Private key:"
-msgstr "Yksityinen avain:"
 
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "usercert must be an absolute path"
@@ -353,26 +475,6 @@ msgstr "usercert-arvon on oltava absoluuttinen polku"
 msgid "userkey must be an absolute path"
 msgstr "userkey-arvon on oltava absoluuttinen polku"
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Choose a file"
-msgstr "Valitse tiedosto"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Choose the client certificate"
-msgstr "Valitse asiakassertifikaatti"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Choose the private key"
-msgstr "Valitse yksityinen avain"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Choose the HIP script"
-msgstr "Valitse HIP-komentosarja"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Let NetworkManager set the routes and DNS (experimental)"
-msgstr "Anna NetworkManagerin asettaa reitit ja DNS (kokeellinen)"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "NetworkManager configures the tunnel's routes, DNS and default route from what the gateway sends, instead of vpnc-script. Routes the gateway excludes from the tunnel are ignored."
-msgstr "NetworkManager määrittää tunnelin reitit, DNS:n ja oletusreitin yhdyskäytävän lähettämien tietojen perusteella vpnc-scriptin sijaan. Reitit, jotka yhdyskäytävä sulkee tunnelin ulkopuolelle, ohitetaan."
+#: plugins/gnome/nm-gpclient-validate.h
+msgid "username must not start with '-' or contain control characters"
+msgstr "käyttäjätunnus ei saa alkaa merkillä ”-” eikä sisältää ohjausmerkkejä"

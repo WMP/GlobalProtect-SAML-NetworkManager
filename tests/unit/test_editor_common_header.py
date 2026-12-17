@@ -101,6 +101,8 @@ int main (int argc, char **argv)
     else if (!strcmp (op, "saml_auth_index")) ret = nm_gpclient_editor_saml_auth_index (v);
     else if (!strcmp (op, "save_saml_auth")) { nm_gpclient_editor_save_saml_auth (v, atoi (a[0])); have_ret = 0; }
     else if (!strcmp (op, "save_browser")) { nm_gpclient_editor_save_browser (v, a[0]); have_ret = 0; }
+    else if (!strcmp (op, "os_index")) ret = nm_gpclient_editor_os_index (v);
+    else if (!strcmp (op, "save_os")) { nm_gpclient_editor_save_os (v, atoi (a[0])); have_ret = 0; }
     else if (!strcmp (op, "constants")) { printf ("saml=%d\nauto=%s\nbrowsers=", SAML_TIMEOUT_DEFAULT, GATEWAY_AUTO_LABEL);
         for (i = 0; browser_values[i]; i++) { printf ("%s;", browser_values[i]); }
         printf ("\n"); have_ret = 0; }
@@ -165,6 +167,31 @@ def test_the_constants(program):
     assert "saml=360\n" in out
     assert "auto=First proposed by portal (automatic)\n" in out
     assert "browsers=edge;firefox;chrome;chromium;default;\n" in out
+
+
+@pytest.mark.parametrize("items, expected", [
+    ([], 0),
+    (["d:os=Linux"], 1),
+    (["d:os=Windows"], 2),
+    (["d:os=Mac"], 3),
+    (["d:os=Ubuntu"], 0),
+])
+def test_os_index(program, items, expected):
+    assert run(program, "os_index", *items)[0] == expected
+
+
+@pytest.mark.parametrize("index, expected", [
+    (0, {}),
+    (1, {"os": "Linux"}),
+    (2, {"os": "Windows"}),
+    (3, {"os": "Mac"}),
+    (4, {}),
+])
+def test_save_os(program, index, expected):
+    assert run(program, "save_os", *a(index), "d:os=Windows", "d:other=value")[1] == {
+        **expected,
+        "other": "value",
+    }
 
 
 # --- set_or_remove: add a non-empty value, remove for NULL or "" (old: str && *str)

@@ -287,6 +287,7 @@ PROMPT_DEBOUNCE_SECONDS = 0.5
 # lifetime for the SAML browser (scripts/browser-wrapper.sh).
 BROWSER_WRAPPER = "/usr/libexec/gpclient/browser-wrapper"
 LEGACY_EDGE_WRAPPER = "/usr/libexec/gpclient/edge-wrapper"
+GPCLIENT_OS_VALUES = ("Linux", "Windows", "Mac")
 
 # Friendly browser names accepted in vpn.data, normalised for the wrapper
 BROWSER_ALIASES = {
@@ -328,6 +329,16 @@ UNSAFE_USERNAME_RE = re.compile(r"[\x00-\x1f\x7f]")
 def is_unsafe_username(username: str) -> bool:
     """A username must not look like a gpclient option or hold control chars"""
     return username.startswith("-") or bool(UNSAFE_USERNAME_RE.search(username))
+
+
+def resolve_os_override(value: str) -> Optional[str]:
+    """Validate the optional OS override accepted by gpclient."""
+    value = value.strip()
+    if not value:
+        return None
+    if value not in GPCLIENT_OS_VALUES:
+        raise ValueError(f"must be one of: {', '.join(GPCLIENT_OS_VALUES)}")
+    return value
 
 
 def parse_auth_result(text: str) -> str:
@@ -1944,6 +1955,7 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
         # Legacy TLS renegotiation workaround (issue #2)
         self.fix_openssl_mode = "auto"  # auto | true | false
         self.fix_openssl = False  # pass --fix-openssl to gpclient
+        self.os_override = None
         self._openssl_error_seen = False
         self._openssl_retried = False
         self._gateway_not_found_seen = False
@@ -2242,6 +2254,14 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
             if self.gateway.startswith("-") or UNSAFE_GATEWAY_RE.search(self.gateway):
                 raise BadArgumentsError("Invalid gateway specified")
             logger.info(f"Server: {self.gateway}")
+
+            # gpclient defaults to the runtime OS; only pass an explicit enum
+            # value when the profile asks to impersonate another client OS.
+            try:
+                self.os_override = resolve_os_override(data_dict.get("os", ""))
+            except ValueError as e:
+                raise BadArgumentsError(f"Invalid os value: {e}") from e
+            logger.info(f"OS override: {self.os_override or 'automatic'}")
 
             # Legacy TLS renegotiation workaround (issue #2): auto retries once
             # after gpclient reports the error, true passes the flag from the
@@ -2606,6 +2626,7 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
         self.browser_target = None
         self.fix_openssl_mode = "auto"
         self.fix_openssl = False
+        self.os_override = None
         self._openssl_error_seen = False
         self._openssl_retried = False
         self._gateway_not_found_seen = False
@@ -3023,6 +3044,9 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
                 cmd.append("--fix-openssl")
 
             cmd.append("connect")
+
+            if self.os_override:
+                cmd.append(f"--os={self.os_override}")
 
             # Add --hip flag if enabled
             if self.hip_enabled:

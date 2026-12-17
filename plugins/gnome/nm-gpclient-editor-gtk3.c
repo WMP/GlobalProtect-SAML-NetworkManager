@@ -27,6 +27,7 @@ struct _NMGpclientEditor {
     gboolean is_new;  /* no vpn.data at load: first save adds the defaults */
     NMSettingSecretFlags password_menu_flags;  /* the storage menu at load */
     GtkComboBoxText *browser_combo;
+    GtkComboBoxText *os_combo;
     GtkSpinButton *timeout_spin;
     GtkSpinButton *mtu_spin;
     char *mtu_stored;  /* raw vpn.data mtu at load, NULL if none */
@@ -139,6 +140,12 @@ browser_combo_changed_cb (GtkComboBox *combo, gpointer user_data)
     }
 
     g_free ((gchar *)text);
+    g_signal_emit_by_name (G_OBJECT (user_data), "changed");
+}
+
+static void
+os_combo_changed_cb (GtkComboBox *combo, gpointer user_data)
+{
     g_signal_emit_by_name (G_OBJECT (user_data), "changed");
 }
 
@@ -415,6 +422,18 @@ build_ui (NMGpclientEditor *self)
     g_signal_connect (G_OBJECT (self->browser_combo), "changed", G_CALLBACK (browser_combo_changed_cb), self);
     gtk_grid_attach (GTK_GRID (widget), GTK_WIDGET (self->browser_combo), 1, row++, 1, 1);
 
+    label = gtk_label_new (_("Operating system:"));
+    gtk_widget_set_halign (label, GTK_ALIGN_START);
+    gtk_grid_attach (GTK_GRID (widget), label, 0, row, 1, 1);
+    self->os_combo = GTK_COMBO_BOX_TEXT (gtk_combo_box_text_new ());
+    gtk_widget_set_hexpand (GTK_WIDGET (self->os_combo), TRUE);
+    gtk_combo_box_text_append_text (self->os_combo, _("Automatic"));
+    for (int i = 0; os_values[i] != NULL; i++)
+        gtk_combo_box_text_append_text (self->os_combo, _(os_labels[i]));
+    gtk_combo_box_set_active (GTK_COMBO_BOX (self->os_combo), nm_gpclient_editor_os_index (s_vpn));
+    g_signal_connect (G_OBJECT (self->os_combo), "changed", G_CALLBACK (os_combo_changed_cb), self);
+    gtk_grid_attach (GTK_GRID (widget), GTK_WIDGET (self->os_combo), 1, row++, 1, 1);
+
     /* Where the SAML login runs (vpn.data saml-auth) */
     label = gtk_label_new (_("SAML login:"));
     gtk_widget_set_halign (label, GTK_ALIGN_START);
@@ -662,6 +681,7 @@ update_connection (NMVpnEditor *iface,
      * an error greys out Save */
     {
         char *browser = self->browser_combo ? gtk_combo_box_text_get_active_text (self->browser_combo) : NULL;
+        int os_index = self->os_combo ? gtk_combo_box_get_active (GTK_COMBO_BOX (self->os_combo)) : 0;
         const char *problem = nm_gpclient_validate_form (
             self->gateway_entry ? gtk_entry_get_text (self->gateway_entry) : NULL,
             self->username_entry ? gtk_entry_get_text (self->username_entry) : NULL,
@@ -670,7 +690,8 @@ update_connection (NMVpnEditor *iface,
             self->hip_check ? gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (self->hip_check)) : FALSE,
             self->hip_script_entry ? gtk_entry_get_text (self->hip_script_entry) : NULL,
             self->usercert_entry ? gtk_entry_get_text (self->usercert_entry) : NULL,
-            self->userkey_entry ? gtk_entry_get_text (self->userkey_entry) : NULL);
+            self->userkey_entry ? gtk_entry_get_text (self->userkey_entry) : NULL,
+            os_index > 0 ? os_values[os_index - 1] : NULL);
 
         g_free (browser);
         if (problem) {
@@ -738,6 +759,8 @@ update_connection (NMVpnEditor *iface,
         nm_gpclient_editor_save_browser (s_vpn, str);
         g_free ((char *)str);
     }
+    if (self->os_combo)
+        nm_gpclient_editor_save_os (s_vpn, gtk_combo_box_get_active (GTK_COMBO_BOX (self->os_combo)));
 
     if (self->timeout_spin) {
         /* NetworkManager's own vpn.timeout; read what the user sees */

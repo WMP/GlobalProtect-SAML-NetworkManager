@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: NetworkManager-gpclient\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-10-26 09:44+0000\n"
+"POT-Creation-Date: 2026-10-28 22:57+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Estonian\n"
@@ -29,10 +29,12 @@ msgstr "Aadress on lüüs (jäta portaal vahele)"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
 "Address of the GlobalProtect portal (e.g. vpn.company.com).\n"
-"If your organisation gave you a gateway address instead, also tick \"Address is a gateway\" below."
+"If your organisation gave you a gateway address instead, also tick \"Address "
+"is a gateway\" below."
 msgstr ""
 "GlobalProtecti portaali aadress (nt vpn.company.com).\n"
-"Kui teie organisatsioon andis teile hoopis lüüsi aadressi, märkige allpool ka „Aadress on lüüs“."
+"Kui teie organisatsioon andis teile hoopis lüüsi aadressi, märkige allpool "
+"ka „Aadress on lüüs“."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Always on"
@@ -53,6 +55,10 @@ msgid "Authentication:"
 msgstr "Autentimine:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Automatic"
+msgstr "Automaatne"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Automatic (enable when the portal needs it)"
 msgstr "Automaatne (lülita sisse, kui portaal seda nõuab)"
 
@@ -62,10 +68,12 @@ msgstr "Brauser (SAML, passkey, 2FA)"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Browser used for SAML/2FA authentication. \"edge\" is the best tested option; \"default\" uses your desktop's default browser.\n"
+"Browser used for SAML/2FA authentication. \"edge\" is the best tested "
+"option; \"default\" uses your desktop's default browser.\n"
 "Select 'Custom...' to give the full path to your own executable."
 msgstr ""
-"SAML/2FA-autentimiseks kasutatav brauser. „edge“ on kõige paremini testitud valik; „default“ kasutab teie töölaua vaikebrauserit.\n"
+"SAML/2FA-autentimiseks kasutatav brauser. „edge“ on kõige paremini testitud "
+"valik; „default“ kasutab teie töölaua vaikebrauserit.\n"
 "Valige „Kohandatud...“, et anda oma käivitatava faili täielik tee."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
@@ -75,10 +83,41 @@ msgstr "Brauser:"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
 "Browser: the portal opens a browser window for single sign-on (default).\n"
-"Username and password: the portal asks on the terminal - the credentials and any token are requested in a dialog instead."
+"Username and password: the portal asks on the terminal - the credentials and "
+"any token are requested in a dialog instead."
 msgstr ""
-"Brauser: portaal avab ühekordse sisselogimise jaoks brauseriakna (vaikimisi).\n"
-"Kasutajanimi ja parool: portaal küsib terminalis – mandaati ja võimalikku tunnust küsitakse selle asemel dialoogis."
+"Brauser: portaal avab ühekordse sisselogimise jaoks brauseriakna "
+"(vaikimisi).\n"
+"Kasutajanimi ja parool: portaal küsib terminalis – mandaati ja võimalikku "
+"tunnust küsitakse selle asemel dialoogis."
+
+#: auth-dialog/nm-gpclient-auth-dialog.py
+msgid "Certificate passphrase"
+msgstr "Sertifikaadi parooifraas"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Certificate passphrase:"
+msgstr "Sertifikaadi parooifraas:"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Choose a file"
+msgstr "Vali fail"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Choose the HIP script"
+msgstr "Vali HIP-skript"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Choose the client certificate"
+msgstr "Vali kliendisertifikaat"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Choose the private key"
+msgstr "Vali privaatvõti"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Client certificate:"
+msgstr "Kliendisertifikaat:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Connect timeout:"
@@ -89,7 +128,8 @@ msgstr "Ühendamise ajalimiit:"
 msgid "Credentials are required to connect to “%s”."
 msgstr "„%s“ ühendamiseks on vaja mandaati."
 
-#: plugins/gnome/nm-gpclient-editor-common.h plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+#: plugins/gnome/nm-gpclient-editor-common.h
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Custom..."
 msgstr "Kohandatud..."
 
@@ -102,11 +142,21 @@ msgid "Empty: built-in HIP report"
 msgstr "Tühi: sisseehitatud HIP-aruanne"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Empty: no client certificate"
+msgstr "Tühi: kliendisertifikaati pole"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Empty: the key is in the certificate file"
+msgstr "Tühi: võti on sertifikaadifailis"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Enable HIP (Host Integrity Protection) to send host information to the VPN gateway.\n"
+"Enable HIP (Host Integrity Protection) to send host information to the VPN "
+"gateway.\n"
 "This is required by some organizations for security compliance."
 msgstr ""
-"Lülitage sisse HIP (Host Integrity Protection), et saata hosti teavet VPN-lüüsile.\n"
+"Lülitage sisse HIP (Host Integrity Protection), et saata hosti teavet VPN-"
+"lüüsile.\n"
 "Mõned organisatsioonid nõuavad seda turvanõuetele vastavuse tõttu."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
@@ -116,10 +166,12 @@ msgstr "Luba Host Integrity Protection (HIP)"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
 "Enable when the address above is a gateway rather than a portal.\n"
-"Without this the portal workflow is tried first, which can make you authenticate twice."
+"Without this the portal workflow is tried first, which can make you "
+"authenticate twice."
 msgstr ""
 "Lülitage sisse, kui ülaltoodud aadress on lüüs, mitte portaal.\n"
-"Ilma selleta proovitakse esmalt portaali töövoogu, mistõttu võib tulla autentida kaks korda."
+"Ilma selleta proovitakse esmalt portaali töövoogu, mistõttu võib tulla "
+"autentida kaks korda."
 
 #: plugins/gnome/nm-gpclient-editor-common.h
 msgid "First proposed by portal (automatic)"
@@ -140,51 +192,129 @@ msgstr "HIP:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"How long NetworkManager waits for the VPN to connect, including the login in the browser (vpn.timeout).\n"
-"0 uses the NetworkManager default, usually 60 s - often too short for a SAML login with MFA. A new connection with browser authentication starts with 360 s. While a connection has no timeout of its own (0) and you have not changed this field, choosing browser authentication sets 360 s."
+"How long NetworkManager waits for the VPN to connect, including the login in "
+"the browser (vpn.timeout).\n"
+"0 uses the NetworkManager default, usually 60 s - often too short for a SAML "
+"login with MFA. A new connection with browser authentication starts with 360 "
+"s. While a connection has no timeout of its own (0) and you have not changed "
+"this field, choosing browser authentication sets 360 s."
 msgstr ""
-"Kui kaua NetworkManager ootab VPN-i ühendumist, sh brauseris sisselogimist (vpn.timeout).\n"
-"0 kasutab NetworkManageri vaikeväärtust, tavaliselt 60 s – sageli liiga lühike SAML-sisselogimiseks MFA-ga. Uus brauseriautentimisega ühendus algab väärtusega 360 s. Kuni ühendusel pole oma ajalimiiti (0) ja te pole seda välja muutnud, määrab brauseriautentimise valimine väärtuseks 360 s."
+"Kui kaua NetworkManager ootab VPN-i ühendumist, sh brauseris sisselogimist "
+"(vpn.timeout).\n"
+"0 kasutab NetworkManageri vaikeväärtust, tavaliselt 60 s – sageli liiga "
+"lühike SAML-sisselogimiseks MFA-ga. Uus brauseriautentimisega ühendus algab "
+"väärtusega 360 s. Kuni ühendusel pole oma ajalimiiti (0) ja te pole seda "
+"välja muutnud, määrab brauseriautentimise valimine väärtuseks 360 s."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "In the login dialog"
+msgstr "Sisselogimisdialoogis"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "In the service (default)"
+msgstr "Teenuses (vaikimisi)"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Legacy TLS renegotiation:"
 msgstr "Vana TLS-i uuesti läbirääkimine:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Let NetworkManager set the routes and DNS (experimental)"
+msgstr "Lase NetworkManageril määrata marsruudid ja DNS (katseline)"
+
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Linux"
+msgstr "Linux"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "MTU:"
 msgstr "MTU:"
+
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Mac"
+msgstr "Mac"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
 "Maximum size of a packet in the tunnel.\n"
-"0 = Automatic. Lowering it (for example to 1300-1400) may help when the tunnel falls back from ESP to HTTPS with \"Message too long\".\n"
-"It has an effect only when the gateway sends no MTU of its own. Values from 1 to 575 are saved as 576, the lowest value that is used."
+"0 = Automatic. Lowering it (for example to 1300-1400) may help when the "
+"tunnel falls back from ESP to HTTPS with \"Message too long\".\n"
+"It has an effect only when the gateway sends no MTU of its own. Values from "
+"1 to 575 are saved as 576, the lowest value that is used."
 msgstr ""
 "Paketi suurim suurus tunnelis.\n"
-"0 = automaatne. Selle vähendamine (näiteks 1300-1400-ni) võib aidata, kui tunnel langeb ESP-lt tagasi HTTPS-ile teatega „Message too long“.\n"
-"Sellel on mõju ainult siis, kui lüüs ei saada oma MTU-d. Väärtused 1 kuni 575 salvestatakse kui 576, väikseim kasutatav väärtus."
+"0 = automaatne. Selle vähendamine (näiteks 1300-1400-ni) võib aidata, kui "
+"tunnel langeb ESP-lt tagasi HTTPS-ile teatega „Message too long“.\n"
+"Sellel on mõju ainult siis, kui lüüs ei saada oma MTU-d. Väärtused 1 kuni "
+"575 salvestatakse kui 576, väikseim kasutatav väärtus."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid ""
+"NetworkManager configures the tunnel's routes, DNS and default route from "
+"what the gateway sends, instead of vpnc-script. Routes the gateway excludes "
+"from the tunnel are ignored."
+msgstr ""
+"NetworkManager seadistab tunneli marsruudid, DNS-i ja vaikemarsruudi lüüsi "
+"saadetud andmete põhjal vpnc-scripti asemel. Marsruute, mille lüüs tunnelist "
+"välja jätab, ignoreeritakse."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Never"
 msgstr "Mitte kunagi"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Operating system:"
+msgstr "Operatsioonisüsteem:"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Optional absolute path to a custom HIP executable, passed to gpclient as --hip=<path>.\n"
-"The service runs it as root: it must be a root-owned file that is not writable by group or others, in root-owned directories that are not writable by group or others. Otherwise the connection fails.\n"
+"Optional absolute path to a custom HIP executable, passed to gpclient as --"
+"hip=<path>.\n"
+"The service runs it as root: it must be a root-owned file that is not "
+"writable by group or others, in root-owned directories that are not writable "
+"by group or others. Otherwise the connection fails.\n"
 "Ignored when HIP is off."
 msgstr ""
-"Valikuline absoluutne tee kohandatud HIP-i käivitatavale failile, mis antakse gpclientile kui --hip=<path>.\n"
-"Teenus käivitab selle root-kasutajana: see peab olema root-kasutajale kuuluv fail, mida grupp ega teised ei saa kirjutada, root-kasutajale kuuluvates kataloogides, mida grupp ega teised ei saa kirjutada. Vastasel juhul ühendus ebaõnnestub.\n"
+"Valikuline absoluutne tee kohandatud HIP-i käivitatavale failile, mis "
+"antakse gpclientile kui --hip=<path>.\n"
+"Teenus käivitab selle root-kasutajana: see peab olema root-kasutajale kuuluv "
+"fail, mida grupp ega teised ei saa kirjutada, root-kasutajale kuuluvates "
+"kataloogides, mida grupp ega teised ei saa kirjutada. Vastasel juhul ühendus "
+"ebaõnnestub.\n"
 "Ignoreeritakse, kui HIP on välja lülitatud."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Optional. Use the icon in the field to choose where the password is kept: for this user only, for all users, or not at all (asked every time)."
-msgstr "Valikuline. Kasutage väljal olevat ikooni, et valida, kus parooli hoitakse: ainult selle kasutaja jaoks, kõigi kasutajate jaoks või üldse mitte (küsitakse iga kord)."
+msgid ""
+"Optional absolute path to the client certificate file (PEM or PKCS#12), "
+"owned by your desktop user."
+msgstr ""
+"Kliendisertifikaadi faili valikuline absoluutne tee (PEM või PKCS#12), mis "
+"peab kuuluma töölauakasutajale."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Optional. Used by portals that ask for credentials on the terminal, so you are not asked for the username every time."
-msgstr "Valikuline. Kasutavad portaalid, mis küsivad mandaati terminalis, et teilt ei küsitaks iga kord kasutajanime."
+msgid ""
+"Optional absolute path to the private key file (PEM), owned by your desktop "
+"user. Ignored without a client certificate."
+msgstr ""
+"Privaatvõtme faili valikuline absoluutne tee (PEM), mis peab kuuluma "
+"töölauakasutajale. Ilma kliendisertifikaadita eiratakse."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid ""
+"Optional. Use the icon in the field to choose where the password is kept: "
+"for this user only, for all users, or not at all (asked every time)."
+msgstr ""
+"Valikuline. Kasutage väljal olevat ikooni, et valida, kus parooli hoitakse: "
+"ainult selle kasutaja jaoks, kõigi kasutajate jaoks või üldse mitte "
+"(küsitakse iga kord)."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid ""
+"Optional. Used by portals that ask for credentials on the terminal, so you "
+"are not asked for the username every time."
+msgstr ""
+"Valikuline. Kasutavad portaalid, mis küsivad mandaati terminalis, et teilt "
+"ei küsitaks iga kord kasutajanime."
 
 #: auth-dialog/nm-gpclient-auth-dialog.py
 msgid "Password"
@@ -200,25 +330,49 @@ msgstr "Portaali või lüüsi aadress:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
+"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by "
+"default.\n"
+"Automatic: retry once with the workaround when the portal asks for it, and "
+"switch this setting to \"Always on\" afterwards, so the failed first attempt "
+"does not repeat."
 msgstr ""
-"Vana TLS-i virnaga portaalid vajavad uuesti läbirääkimist, mida OpenSSL 3 vaikimisi keeldub tegemast.\n"
-"Automaatne: proovi üks kord uuesti kõrvalehoidega, kui portaal seda küsib, ja lülita see säte seejärel olekusse „Alati sees“, et ebaõnnestunud esimest katset ei korrataks."
+"Vana TLS-i virnaga portaalid vajavad uuesti läbirääkimist, mida OpenSSL 3 "
+"vaikimisi keeldub tegemast.\n"
+"Automaatne: proovi üks kord uuesti kõrvalehoidega, kui portaal seda küsib, "
+"ja lülita see säte seejärel olekusse „Alati sees“, et ebaõnnestunud esimest "
+"katset ei korrataks."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Preferred gateway:"
 msgstr "Eelistatud lüüs:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Private key:"
+msgstr "Privaatvõti:"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Recommended: Leave empty to use DNS servers from VPN with automatic split DNS configuration.\n"
-"Split DNS allows resolving VPN-specific domains through VPN DNS while using local DNS for other domains.\n"
-"Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to use custom DNS instead."
+"Recommended: Leave empty to use DNS servers from VPN with automatic split "
+"DNS configuration.\n"
+"Split DNS allows resolving VPN-specific domains through VPN DNS while using "
+"local DNS for other domains.\n"
+"Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to "
+"use custom DNS instead."
 msgstr ""
-"Soovitatav: jätke tühjaks, et kasutada VPN-i DNS-servereid automaatse jagatud DNS-i (split DNS) seadistusega.\n"
-"Jagatud DNS võimaldab VPN-i-spetsiifilisi domeene lahendada VPN-i DNS-i kaudu ja kasutada muude domeenide jaoks kohalikku DNS-i.\n"
-"Ülekirjutamine: sisestage poolkoolonitega eraldatud DNS-serverid (nt 8.8.8.8;8.8.4.4), et kasutada selle asemel enda DNS-servereid."
+"Soovitatav: jätke tühjaks, et kasutada VPN-i DNS-servereid automaatse "
+"jagatud DNS-i (split DNS) seadistusega.\n"
+"Jagatud DNS võimaldab VPN-i-spetsiifilisi domeene lahendada VPN-i DNS-i "
+"kaudu ja kasutada muude domeenide jaoks kohalikku DNS-i.\n"
+"Ülekirjutamine: sisestage poolkoolonitega eraldatud DNS-serverid (nt "
+"8.8.8.8;8.8.4.4), et kasutada selle asemel enda DNS-servereid."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "SAML login:"
+msgstr "SAML-sisselogimine:"
+
+#: plugins/gnome/nm-gpclient-keyfile.h
+msgid "The file is not a GlobalProtect VPN connection"
+msgstr "Fail ei ole GlobalProtecti VPN-ühendus"
 
 #: auth-dialog/nm-gpclient-auth-dialog.py
 msgid "Token / one-time code"
@@ -243,11 +397,26 @@ msgstr "Kasutajanimi:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Which gateway to connect to. The list is filled in after the first successful connection.\n"
-"If the chosen gateway is not offered by the portal any more, the first proposal is used instead."
+"Where the browser login runs: in the service, or in the login dialog (in "
+"your session)."
+msgstr ""
+"Kus brauseriga sisselogimine töötab: teenuses või sisselogimisdialoogis "
+"(teie seansis)."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid ""
+"Which gateway to connect to. The list is filled in after the first "
+"successful connection.\n"
+"If the chosen gateway is not offered by the portal any more, the first "
+"proposal is used instead."
 msgstr ""
 "Millise lüüsiga ühenduda. Loend täidetakse pärast esimest edukat ühendust.\n"
-"Kui portaal enam valitud lüüsi ei paku, kasutatakse selle asemel esimest pakkumist."
+"Kui portaal enam valitud lüüsi ei paku, kasutatakse selle asemel esimest "
+"pakkumist."
+
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Windows"
+msgstr "Windows"
 
 #: auth-dialog/nm-gpclient-auth-dialog.py
 msgid "_Cancel"
@@ -258,7 +427,8 @@ msgid "_OK"
 msgstr "_OK"
 
 #: plugins/gnome/nm-gpclient-validate.h
-msgid "browser must be a name, a command name or an absolute path without spaces"
+msgid ""
+"browser must be a name, a command name or an absolute path without spaces"
 msgstr "browser peab olema nimi, käsu nimi või absoluutne tee ilma tühikuteta"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
@@ -266,8 +436,11 @@ msgid "bytes (0 = Automatic)"
 msgstr "baiti (0 = automaatne)"
 
 #: plugins/gnome/nm-gpclient-validate.h
-msgid "dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
-msgstr "dns peab olema komade, semikoolonite või tühikutega eraldatud IPv4- või IPv6-aadressid"
+msgid ""
+"dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
+msgstr ""
+"dns peab olema komade, semikoolonite või tühikutega eraldatud IPv4- või IPv6-"
+"aadressid"
 
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "gateway is required"
@@ -275,75 +448,20 @@ msgstr "gateway on kohustuslik"
 
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "gateway must not start with '-' or contain spaces or control characters"
-msgstr "gateway ei tohi algada märgiga „-“ ega sisaldada tühikuid ega juhtmärke"
+msgstr ""
+"gateway ei tohi algada märgiga „-“ ega sisaldada tühikuid ega juhtmärke"
 
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "hip-script must be an absolute path"
 msgstr "hip-script peab olema absoluutne tee"
 
+#: plugins/gnome/nm-gpclient-validate.h
+msgid "os must be Linux, Windows, or Mac"
+msgstr "os peab olema Linux, Windows või Mac"
+
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "seconds (0 = NetworkManager default)"
 msgstr "sekundit (0 = NetworkManageri vaikeväärtus)"
-
-#: plugins/gnome/nm-gpclient-validate.h
-msgid "username must not start with '-' or contain control characters"
-msgstr "username ei tohi algada märgiga „-“ ega sisaldada juhtmärke"
-
-#: plugins/gnome/nm-gpclient-keyfile.h
-msgid "The file is not a GlobalProtect VPN connection"
-msgstr "Fail ei ole GlobalProtecti VPN-ühendus"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "SAML login:"
-msgstr "SAML-sisselogimine:"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "In the service (default)"
-msgstr "Teenuses (vaikimisi)"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "In the login dialog"
-msgstr "Sisselogimisdialoogis"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Where the browser login runs: in the service, or in the login dialog (in your session)."
-msgstr "Kus brauseriga sisselogimine töötab: teenuses või sisselogimisdialoogis (teie seansis)."
-
-#: auth-dialog/nm-gpclient-auth-dialog.py
-msgid "Certificate passphrase"
-msgstr "Sertifikaadi parooifraas"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Certificate passphrase:"
-msgstr "Sertifikaadi parooifraas:"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Client certificate:"
-msgstr "Kliendisertifikaat:"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Empty: no client certificate"
-msgstr "Tühi: kliendisertifikaati pole"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Empty: the key is in the certificate file"
-msgstr "Tühi: võti on sertifikaadifailis"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid ""
-"Optional absolute path to the client certificate file (PEM or PKCS#12), "
-"owned by your desktop user."
-msgstr "Kliendisertifikaadi faili valikuline absoluutne tee (PEM või PKCS#12), mis peab kuuluma töölauakasutajale."
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid ""
-"Optional absolute path to the private key file (PEM), owned by your "
-"desktop user. Ignored without a client certificate."
-msgstr "Privaatvõtme faili valikuline absoluutne tee (PEM), mis peab kuuluma töölauakasutajale. Ilma kliendisertifikaadita eiratakse."
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Private key:"
-msgstr "Privaatvõti:"
 
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "usercert must be an absolute path"
@@ -353,26 +471,6 @@ msgstr "usercert peab olema absoluutne tee"
 msgid "userkey must be an absolute path"
 msgstr "userkey peab olema absoluutne tee"
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Choose a file"
-msgstr "Vali fail"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Choose the client certificate"
-msgstr "Vali kliendisertifikaat"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Choose the private key"
-msgstr "Vali privaatvõti"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Choose the HIP script"
-msgstr "Vali HIP-skript"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Let NetworkManager set the routes and DNS (experimental)"
-msgstr "Lase NetworkManageril määrata marsruudid ja DNS (katseline)"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "NetworkManager configures the tunnel's routes, DNS and default route from what the gateway sends, instead of vpnc-script. Routes the gateway excludes from the tunnel are ignored."
-msgstr "NetworkManager seadistab tunneli marsruudid, DNS-i ja vaikemarsruudi lüüsi saadetud andmete põhjal vpnc-scripti asemel. Marsruute, mille lüüs tunnelist välja jätab, ignoreeritakse."
+#: plugins/gnome/nm-gpclient-validate.h
+msgid "username must not start with '-' or contain control characters"
+msgstr "username ei tohi algada märgiga „-“ ega sisaldada juhtmärke"

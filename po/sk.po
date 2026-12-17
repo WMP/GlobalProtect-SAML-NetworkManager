@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: NetworkManager-gpclient\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-10-26 09:43+0000\n"
+"POT-Creation-Date: 2026-10-28 22:57+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Slovak\n"
@@ -29,10 +29,12 @@ msgstr "Adresa je brána (preskočiť portál)"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
 "Address of the GlobalProtect portal (e.g. vpn.company.com).\n"
-"If your organisation gave you a gateway address instead, also tick \"Address is a gateway\" below."
+"If your organisation gave you a gateway address instead, also tick \"Address "
+"is a gateway\" below."
 msgstr ""
 "Adresa portálu GlobalProtect (napr. vpn.company.com).\n"
-"Ak vám organizácia poskytla namiesto toho adresu brány, zaškrtnite nižšie aj „Adresa je brána“."
+"Ak vám organizácia poskytla namiesto toho adresu brány, zaškrtnite nižšie aj "
+"„Adresa je brána“."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Always on"
@@ -53,6 +55,10 @@ msgid "Authentication:"
 msgstr "Overenie:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Automatic"
+msgstr "Automaticky"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Automatic (enable when the portal needs it)"
 msgstr "Automaticky (zapnúť, keď to portál vyžaduje)"
 
@@ -62,10 +68,12 @@ msgstr "Prehliadač (SAML, passkey, 2FA)"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Browser used for SAML/2FA authentication. \"edge\" is the best tested option; \"default\" uses your desktop's default browser.\n"
+"Browser used for SAML/2FA authentication. \"edge\" is the best tested "
+"option; \"default\" uses your desktop's default browser.\n"
 "Select 'Custom...' to give the full path to your own executable."
 msgstr ""
-"Prehliadač používaný na overenie SAML/2FA. „edge“ je najlepšie otestovaná možnosť; „default“ používa predvolený prehliadač vášho prostredia.\n"
+"Prehliadač používaný na overenie SAML/2FA. „edge“ je najlepšie otestovaná "
+"možnosť; „default“ používa predvolený prehliadač vášho prostredia.\n"
 "Vyberte „Vlastný...“ a zadajte úplnú cestu k vlastnému spustiteľnému súboru."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
@@ -75,10 +83,41 @@ msgstr "Prehliadač:"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
 "Browser: the portal opens a browser window for single sign-on (default).\n"
-"Username and password: the portal asks on the terminal - the credentials and any token are requested in a dialog instead."
+"Username and password: the portal asks on the terminal - the credentials and "
+"any token are requested in a dialog instead."
 msgstr ""
-"Prehliadač: portál otvorí okno prehliadača na jednotné prihlásenie (predvolené).\n"
-"Meno používateľa a heslo: portál sa pýta v termináli - prihlasovacie údaje a prípadný token sa namiesto toho vyžiadajú v dialógovom okne."
+"Prehliadač: portál otvorí okno prehliadača na jednotné prihlásenie "
+"(predvolené).\n"
+"Meno používateľa a heslo: portál sa pýta v termináli - prihlasovacie údaje a "
+"prípadný token sa namiesto toho vyžiadajú v dialógovom okne."
+
+#: auth-dialog/nm-gpclient-auth-dialog.py
+msgid "Certificate passphrase"
+msgstr "Heslová fráza certifikátu"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Certificate passphrase:"
+msgstr "Heslová fráza certifikátu:"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Choose a file"
+msgstr "Vybrať súbor"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Choose the HIP script"
+msgstr "Vyberte skript HIP"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Choose the client certificate"
+msgstr "Vyberte klientsky certifikát"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Choose the private key"
+msgstr "Vyberte súkromný kľúč"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Client certificate:"
+msgstr "Klientsky certifikát:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Connect timeout:"
@@ -89,7 +128,8 @@ msgstr "Časový limit pripojenia:"
 msgid "Credentials are required to connect to “%s”."
 msgstr "Na pripojenie k „%s“ sú potrebné prihlasovacie údaje."
 
-#: plugins/gnome/nm-gpclient-editor-common.h plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+#: plugins/gnome/nm-gpclient-editor-common.h
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Custom..."
 msgstr "Vlastný..."
 
@@ -102,11 +142,21 @@ msgid "Empty: built-in HIP report"
 msgstr "Prázdne: vstavaná správa HIP"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Empty: no client certificate"
+msgstr "Prázdne: bez klientskeho certifikátu"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Empty: the key is in the certificate file"
+msgstr "Prázdne: kľúč je v súbore certifikátu"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Enable HIP (Host Integrity Protection) to send host information to the VPN gateway.\n"
+"Enable HIP (Host Integrity Protection) to send host information to the VPN "
+"gateway.\n"
 "This is required by some organizations for security compliance."
 msgstr ""
-"Zapnite HIP (Host Integrity Protection), aby sa bráne VPN odosielali informácie o hostiteľovi.\n"
+"Zapnite HIP (Host Integrity Protection), aby sa bráne VPN odosielali "
+"informácie o hostiteľovi.\n"
 "Niektoré organizácie to vyžadujú kvôli súladu s bezpečnostnými predpismi."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
@@ -116,10 +166,12 @@ msgstr "Zapnúť Host Integrity Protection (HIP)"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
 "Enable when the address above is a gateway rather than a portal.\n"
-"Without this the portal workflow is tried first, which can make you authenticate twice."
+"Without this the portal workflow is tried first, which can make you "
+"authenticate twice."
 msgstr ""
 "Zapnite, ak je adresa vyššie brána a nie portál.\n"
-"Bez tejto voľby sa najprv skúša postup cez portál, čo môže spôsobiť dvojité overenie."
+"Bez tejto voľby sa najprv skúša postup cez portál, čo môže spôsobiť dvojité "
+"overenie."
 
 #: plugins/gnome/nm-gpclient-editor-common.h
 msgid "First proposed by portal (automatic)"
@@ -140,51 +192,128 @@ msgstr "HIP:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"How long NetworkManager waits for the VPN to connect, including the login in the browser (vpn.timeout).\n"
-"0 uses the NetworkManager default, usually 60 s - often too short for a SAML login with MFA. A new connection with browser authentication starts with 360 s. While a connection has no timeout of its own (0) and you have not changed this field, choosing browser authentication sets 360 s."
+"How long NetworkManager waits for the VPN to connect, including the login in "
+"the browser (vpn.timeout).\n"
+"0 uses the NetworkManager default, usually 60 s - often too short for a SAML "
+"login with MFA. A new connection with browser authentication starts with 360 "
+"s. While a connection has no timeout of its own (0) and you have not changed "
+"this field, choosing browser authentication sets 360 s."
 msgstr ""
-"Ako dlho NetworkManager čaká na pripojenie VPN vrátane prihlásenia v prehliadači (vpn.timeout).\n"
-"0 použije predvolenú hodnotu NetworkManagera, zvyčajne 60 s - často príliš málo pre prihlásenie SAML s MFA. Nové pripojenie s overením cez prehliadač začína na 360 s. Kým pripojenie nemá vlastný časový limit (0) a toto pole ste nezmenili, výber overenia cez prehliadač nastaví 360 s."
+"Ako dlho NetworkManager čaká na pripojenie VPN vrátane prihlásenia v "
+"prehliadači (vpn.timeout).\n"
+"0 použije predvolenú hodnotu NetworkManagera, zvyčajne 60 s - často príliš "
+"málo pre prihlásenie SAML s MFA. Nové pripojenie s overením cez prehliadač "
+"začína na 360 s. Kým pripojenie nemá vlastný časový limit (0) a toto pole "
+"ste nezmenili, výber overenia cez prehliadač nastaví 360 s."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "In the login dialog"
+msgstr "V prihlasovacom dialógu"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "In the service (default)"
+msgstr "V službe (predvolené)"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Legacy TLS renegotiation:"
 msgstr "Staršia renegociácia TLS:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Let NetworkManager set the routes and DNS (experimental)"
+msgstr "Nechať NetworkManager nastaviť trasy a DNS (experimentálne)"
+
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Linux"
+msgstr "Linux"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "MTU:"
 msgstr "MTU:"
+
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Mac"
+msgstr "Mac"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
 "Maximum size of a packet in the tunnel.\n"
-"0 = Automatic. Lowering it (for example to 1300-1400) may help when the tunnel falls back from ESP to HTTPS with \"Message too long\".\n"
-"It has an effect only when the gateway sends no MTU of its own. Values from 1 to 575 are saved as 576, the lowest value that is used."
+"0 = Automatic. Lowering it (for example to 1300-1400) may help when the "
+"tunnel falls back from ESP to HTTPS with \"Message too long\".\n"
+"It has an effect only when the gateway sends no MTU of its own. Values from "
+"1 to 575 are saved as 576, the lowest value that is used."
 msgstr ""
 "Maximálna veľkosť paketu v tuneli.\n"
-"0 = automaticky. Zníženie (napríklad na 1300-1400) môže pomôcť, keď tunel prejde z ESP na HTTPS s chybou „Message too long“.\n"
-"Má účinok, len ak brána neposiela vlastné MTU. Hodnoty od 1 do 575 sa uložia ako 576, najnižšia použitá hodnota."
+"0 = automaticky. Zníženie (napríklad na 1300-1400) môže pomôcť, keď tunel "
+"prejde z ESP na HTTPS s chybou „Message too long“.\n"
+"Má účinok, len ak brána neposiela vlastné MTU. Hodnoty od 1 do 575 sa uložia "
+"ako 576, najnižšia použitá hodnota."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid ""
+"NetworkManager configures the tunnel's routes, DNS and default route from "
+"what the gateway sends, instead of vpnc-script. Routes the gateway excludes "
+"from the tunnel are ignored."
+msgstr ""
+"NetworkManager nastaví trasy, DNS a predvolenú trasu tunela podľa údajov z "
+"brány namiesto skriptu vpnc-script. Trasy, ktoré brána z tunela vylučuje, sa "
+"ignorujú."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Never"
 msgstr "Nikdy"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Operating system:"
+msgstr "Operačný systém:"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Optional absolute path to a custom HIP executable, passed to gpclient as --hip=<path>.\n"
-"The service runs it as root: it must be a root-owned file that is not writable by group or others, in root-owned directories that are not writable by group or others. Otherwise the connection fails.\n"
+"Optional absolute path to a custom HIP executable, passed to gpclient as --"
+"hip=<path>.\n"
+"The service runs it as root: it must be a root-owned file that is not "
+"writable by group or others, in root-owned directories that are not writable "
+"by group or others. Otherwise the connection fails.\n"
 "Ignored when HIP is off."
 msgstr ""
-"Voliteľná absolútna cesta k vlastnému spustiteľnému súboru HIP, odovzdaná gpclient ako --hip=<path>.\n"
-"Služba ho spúšťa ako root: musí to byť súbor vlastnený rootom, do ktorého nemôže zapisovať skupina ani ostatní, v adresároch vlastnených rootom, do ktorých nemôže zapisovať skupina ani ostatní. Inak pripojenie zlyhá.\n"
+"Voliteľná absolútna cesta k vlastnému spustiteľnému súboru HIP, odovzdaná "
+"gpclient ako --hip=<path>.\n"
+"Služba ho spúšťa ako root: musí to byť súbor vlastnený rootom, do ktorého "
+"nemôže zapisovať skupina ani ostatní, v adresároch vlastnených rootom, do "
+"ktorých nemôže zapisovať skupina ani ostatní. Inak pripojenie zlyhá.\n"
 "Ignoruje sa, keď je HIP vypnuté."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Optional. Use the icon in the field to choose where the password is kept: for this user only, for all users, or not at all (asked every time)."
-msgstr "Voliteľné. Pomocou ikony v poli vyberte, kde sa heslo uchová: iba pre tohto používateľa, pre všetkých používateľov alebo nikde (pýta sa vždy)."
+msgid ""
+"Optional absolute path to the client certificate file (PEM or PKCS#12), "
+"owned by your desktop user."
+msgstr ""
+"Voliteľná absolútna cesta k súboru klientskeho certifikátu (PEM alebo "
+"PKCS#12), ktorého vlastníkom musí byť používateľ pracovnej plochy."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Optional. Used by portals that ask for credentials on the terminal, so you are not asked for the username every time."
-msgstr "Voliteľné. Používa sa pri portáloch, ktoré pýtajú prihlasovacie údaje v termináli, aby ste nemuseli zakaždým zadávať meno používateľa."
+msgid ""
+"Optional absolute path to the private key file (PEM), owned by your desktop "
+"user. Ignored without a client certificate."
+msgstr ""
+"Voliteľná absolútna cesta k súboru súkromného kľúča (PEM), ktorého "
+"vlastníkom musí byť používateľ pracovnej plochy. Bez klientskeho certifikátu "
+"sa ignoruje."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid ""
+"Optional. Use the icon in the field to choose where the password is kept: "
+"for this user only, for all users, or not at all (asked every time)."
+msgstr ""
+"Voliteľné. Pomocou ikony v poli vyberte, kde sa heslo uchová: iba pre tohto "
+"používateľa, pre všetkých používateľov alebo nikde (pýta sa vždy)."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid ""
+"Optional. Used by portals that ask for credentials on the terminal, so you "
+"are not asked for the username every time."
+msgstr ""
+"Voliteľné. Používa sa pri portáloch, ktoré pýtajú prihlasovacie údaje v "
+"termináli, aby ste nemuseli zakaždým zadávať meno používateľa."
 
 #: auth-dialog/nm-gpclient-auth-dialog.py
 msgid "Password"
@@ -200,25 +329,48 @@ msgstr "Adresa portálu alebo brány:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
+"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by "
+"default.\n"
+"Automatic: retry once with the workaround when the portal asks for it, and "
+"switch this setting to \"Always on\" afterwards, so the failed first attempt "
+"does not repeat."
 msgstr ""
-"Portály so starým zásobníkom TLS vyžadujú renegociáciu, ktorú OpenSSL 3 predvolene odmieta.\n"
-"Automaticky: raz sa skúsi obchádzka, keď to portál vyžaduje, a potom sa toto nastavenie prepne na „Vždy zapnuté“, aby sa neúspešný prvý pokus neopakoval."
+"Portály so starým zásobníkom TLS vyžadujú renegociáciu, ktorú OpenSSL 3 "
+"predvolene odmieta.\n"
+"Automaticky: raz sa skúsi obchádzka, keď to portál vyžaduje, a potom sa toto "
+"nastavenie prepne na „Vždy zapnuté“, aby sa neúspešný prvý pokus neopakoval."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Preferred gateway:"
 msgstr "Preferovaná brána:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Private key:"
+msgstr "Súkromný kľúč:"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Recommended: Leave empty to use DNS servers from VPN with automatic split DNS configuration.\n"
-"Split DNS allows resolving VPN-specific domains through VPN DNS while using local DNS for other domains.\n"
-"Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to use custom DNS instead."
+"Recommended: Leave empty to use DNS servers from VPN with automatic split "
+"DNS configuration.\n"
+"Split DNS allows resolving VPN-specific domains through VPN DNS while using "
+"local DNS for other domains.\n"
+"Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to "
+"use custom DNS instead."
 msgstr ""
-"Odporúčané: ponechajte prázdne, aby sa použili servery DNS z VPN s automatickou konfiguráciou split DNS.\n"
-"Split DNS umožňuje preklad domén špecifických pre VPN cez DNS VPN, kým pre ostatné domény sa používa lokálny DNS.\n"
-"Prepísanie: zadajte servery DNS oddelené bodkočiarkou (napr. 8.8.8.8;8.8.4.4), aby sa namiesto toho použil vlastný DNS."
+"Odporúčané: ponechajte prázdne, aby sa použili servery DNS z VPN s "
+"automatickou konfiguráciou split DNS.\n"
+"Split DNS umožňuje preklad domén špecifických pre VPN cez DNS VPN, kým pre "
+"ostatné domény sa používa lokálny DNS.\n"
+"Prepísanie: zadajte servery DNS oddelené bodkočiarkou (napr. "
+"8.8.8.8;8.8.4.4), aby sa namiesto toho použil vlastný DNS."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "SAML login:"
+msgstr "Prihlásenie SAML:"
+
+#: plugins/gnome/nm-gpclient-keyfile.h
+msgid "The file is not a GlobalProtect VPN connection"
+msgstr "Súbor nie je pripojenie GlobalProtect VPN"
 
 #: auth-dialog/nm-gpclient-auth-dialog.py
 msgid "Token / one-time code"
@@ -243,11 +395,25 @@ msgstr "Meno používateľa:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
-"Which gateway to connect to. The list is filled in after the first successful connection.\n"
-"If the chosen gateway is not offered by the portal any more, the first proposal is used instead."
+"Where the browser login runs: in the service, or in the login dialog (in "
+"your session)."
+msgstr ""
+"Kde beží prihlásenie v prehliadači: v službe, alebo v prihlasovacom dialógu "
+"(vo vašej relácii)."
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid ""
+"Which gateway to connect to. The list is filled in after the first "
+"successful connection.\n"
+"If the chosen gateway is not offered by the portal any more, the first "
+"proposal is used instead."
 msgstr ""
 "Ku ktorej bráne sa pripojiť. Zoznam sa vyplní po prvom úspešnom pripojení.\n"
 "Ak portál zvolenú bránu už neponúka, použije sa namiesto nej prvý návrh."
+
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Windows"
+msgstr "Windows"
 
 #: auth-dialog/nm-gpclient-auth-dialog.py
 msgid "_Cancel"
@@ -258,16 +424,21 @@ msgid "_OK"
 msgstr "_OK"
 
 #: plugins/gnome/nm-gpclient-validate.h
-msgid "browser must be a name, a command name or an absolute path without spaces"
-msgstr "prehliadač musí byť názov, názov príkazu alebo absolútna cesta bez medzier"
+msgid ""
+"browser must be a name, a command name or an absolute path without spaces"
+msgstr ""
+"prehliadač musí byť názov, názov príkazu alebo absolútna cesta bez medzier"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "bytes (0 = Automatic)"
 msgstr "bajtov (0 = automaticky)"
 
 #: plugins/gnome/nm-gpclient-validate.h
-msgid "dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
-msgstr "dns musí byť adresy IPv4 alebo IPv6 oddelené čiarkami, bodkočiarkami alebo medzerami"
+msgid ""
+"dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
+msgstr ""
+"dns musí byť adresy IPv4 alebo IPv6 oddelené čiarkami, bodkočiarkami alebo "
+"medzerami"
 
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "gateway is required"
@@ -275,75 +446,20 @@ msgstr "brána je povinná"
 
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "gateway must not start with '-' or contain spaces or control characters"
-msgstr "brána nesmie začínať znakom „-“ ani obsahovať medzery alebo riadiace znaky"
+msgstr ""
+"brána nesmie začínať znakom „-“ ani obsahovať medzery alebo riadiace znaky"
 
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "hip-script must be an absolute path"
 msgstr "hip-script musí byť absolútna cesta"
 
+#: plugins/gnome/nm-gpclient-validate.h
+msgid "os must be Linux, Windows, or Mac"
+msgstr "os musí byť Linux, Windows alebo Mac"
+
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "seconds (0 = NetworkManager default)"
 msgstr "sekúnd (0 = predvolené v NetworkManageri)"
-
-#: plugins/gnome/nm-gpclient-validate.h
-msgid "username must not start with '-' or contain control characters"
-msgstr "meno používateľa nesmie začínať znakom „-“ ani obsahovať riadiace znaky"
-
-#: plugins/gnome/nm-gpclient-keyfile.h
-msgid "The file is not a GlobalProtect VPN connection"
-msgstr "Súbor nie je pripojenie GlobalProtect VPN"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "SAML login:"
-msgstr "Prihlásenie SAML:"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "In the service (default)"
-msgstr "V službe (predvolené)"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "In the login dialog"
-msgstr "V prihlasovacom dialógu"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Where the browser login runs: in the service, or in the login dialog (in your session)."
-msgstr "Kde beží prihlásenie v prehliadači: v službe, alebo v prihlasovacom dialógu (vo vašej relácii)."
-
-#: auth-dialog/nm-gpclient-auth-dialog.py
-msgid "Certificate passphrase"
-msgstr "Heslová fráza certifikátu"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Certificate passphrase:"
-msgstr "Heslová fráza certifikátu:"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Client certificate:"
-msgstr "Klientsky certifikát:"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Empty: no client certificate"
-msgstr "Prázdne: bez klientskeho certifikátu"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Empty: the key is in the certificate file"
-msgstr "Prázdne: kľúč je v súbore certifikátu"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid ""
-"Optional absolute path to the client certificate file (PEM or PKCS#12), "
-"owned by your desktop user."
-msgstr "Voliteľná absolútna cesta k súboru klientskeho certifikátu (PEM alebo PKCS#12), ktorého vlastníkom musí byť používateľ pracovnej plochy."
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid ""
-"Optional absolute path to the private key file (PEM), owned by your "
-"desktop user. Ignored without a client certificate."
-msgstr "Voliteľná absolútna cesta k súboru súkromného kľúča (PEM), ktorého vlastníkom musí byť používateľ pracovnej plochy. Bez klientskeho certifikátu sa ignoruje."
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Private key:"
-msgstr "Súkromný kľúč:"
 
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "usercert must be an absolute path"
@@ -353,26 +469,7 @@ msgstr "usercert musí byť absolútna cesta"
 msgid "userkey must be an absolute path"
 msgstr "userkey musí byť absolútna cesta"
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Choose a file"
-msgstr "Vybrať súbor"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Choose the client certificate"
-msgstr "Vyberte klientsky certifikát"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Choose the private key"
-msgstr "Vyberte súkromný kľúč"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Choose the HIP script"
-msgstr "Vyberte skript HIP"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Let NetworkManager set the routes and DNS (experimental)"
-msgstr "Nechať NetworkManager nastaviť trasy a DNS (experimentálne)"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "NetworkManager configures the tunnel's routes, DNS and default route from what the gateway sends, instead of vpnc-script. Routes the gateway excludes from the tunnel are ignored."
-msgstr "NetworkManager nastaví trasy, DNS a predvolenú trasu tunela podľa údajov z brány namiesto skriptu vpnc-script. Trasy, ktoré brána z tunela vylučuje, sa ignorujú."
+#: plugins/gnome/nm-gpclient-validate.h
+msgid "username must not start with '-' or contain control characters"
+msgstr ""
+"meno používateľa nesmie začínať znakom „-“ ani obsahovať riadiace znaky"
