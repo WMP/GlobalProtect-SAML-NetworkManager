@@ -79,25 +79,6 @@ nm_gpclient_editor_save_os (NMSettingVpn *s_vpn, int index)
         index > 0 && index <= 3 ? os_values[index - 1] : NULL);
 }
 
-static inline int
-nm_gpclient_editor_os_index (NMSettingVpn *s_vpn)
-{
-    const char *value = s_vpn ? nm_setting_vpn_get_data_item (s_vpn, "os") : NULL;
-    int i;
-
-    for (i = 0; os_values[i] != NULL; i++)
-        if (g_strcmp0 (value, os_values[i]) == 0)
-            return i + 1;
-    return 0;
-}
-
-static inline void
-nm_gpclient_editor_save_os (NMSettingVpn *s_vpn, int index)
-{
-    nm_gpclient_editor_set_or_remove (s_vpn, "os",
-        index > 0 && index <= 3 ? os_values[index - 1] : NULL);
-}
-
 /* TRUE when the vpn.data item is "true" (any case); a missing item is FALSE */
 static inline gboolean
 nm_gpclient_editor_data_is_true (NMSettingVpn *s_vpn, const char *key)
