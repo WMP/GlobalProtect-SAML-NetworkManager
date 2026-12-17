@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasmanetworkmanagement_gpclientui\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-12-17 15:59+0100\n"
+"POT-Creation-Date: 2026-12-17 16:13+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Lithuanian\n"
@@ -15,8 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && (n%100<11 || n%100>19) ? 0 : "
-"n%10>=2 && n%10<=9 && (n%100<11 || n%100>19) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && (n%100<11 || n%100>19) ? 0 : n%10>=2 && n%10<=9 && (n%100<11 || n%100>19) ? 1 : 2);\n"
 
 #: rc.cpp
 #, kde-format
@@ -41,8 +40,7 @@ msgid ""
 "is a gateway\" below."
 msgstr ""
 "GlobalProtect portalo adresas (pvz., vpn.company.com).\n"
-"Jei jūsų organizacija davė šliuzo adresą, taip pat pažymėkite „Adresas yra "
-"šliuzas“ žemiau."
+"Jei jūsų organizacija davė šliuzo adresą, taip pat pažymėkite „Adresas yra šliuzas“ žemiau."
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -54,7 +52,7 @@ msgstr "Visada įjungta"
 msgid "Authentication:"
 msgstr "Tapatybės patvirtinimas:"
 
-#: rc.cpp gpclientwidget.cpp
+#: rc.cpp
 #, kde-format
 msgid "Automatic"
 msgstr "Automatinis"
@@ -76,9 +74,7 @@ msgid ""
 "option; \"default\" uses your desktop's default browser.\n"
 "Select 'Custom...' to give the full path to your own executable."
 msgstr ""
-"Naršyklė, naudojama SAML/2FA tapatybei patvirtinti. „edge“ yra geriausiai "
-"išbandytas pasirinkimas; „default“ naudoja jūsų darbalaukio numatytąją "
-"naršyklę.\n"
+"Naršyklė, naudojama SAML/2FA tapatybei patvirtinti. „edge“ yra geriausiai išbandytas pasirinkimas; „default“ naudoja jūsų darbalaukio numatytąją naršyklę.\n"
 "Pasirinkite „Kita...“, jei norite nurodyti visą savo vykdomojo failo kelią."
 
 #: rc.cpp
@@ -93,55 +89,8 @@ msgid ""
 "Username and password: the portal asks on the terminal - the credentials and "
 "any token are requested in a dialog instead."
 msgstr ""
-"Naršyklė: portalas atveria naršyklės langą vienkartiniam prisijungimui "
-"(numatytasis).\n"
-"Naudotojo vardas ir slaptažodis: portalas klausia terminale - vietoj to "
-"prisijungimo duomenys ir bet koks raktas prašomi dialogo lange."
-
-#: gpclientui.cpp
-#, kde-format
-msgid "Cannot export the connection: %1"
-msgstr "Nepavyko eksportuoti ryšio: %1"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "Cannot import the connection: %1"
-msgstr "Nepavyko importuoti ryšio: %1"
-
-#: gpclientauthwidget.cpp
-#, kde-format
-msgid "Certificate passphrase"
-msgstr "Sertifikato slaptafrazė"
-
-#: rc.cpp
-#, kde-format
-msgid "Certificate passphrase:"
-msgstr "Sertifikato slaptafrazė:"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose a file"
-msgstr "Pasirinkti failą"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the HIP script"
-msgstr "Pasirinkite HIP scenarijų"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the client certificate"
-msgstr "Pasirinkite kliento sertifikatą"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the private key"
-msgstr "Pasirinkite privatųjį raktą"
-
-#: rc.cpp
-#, kde-format
-msgid "Client certificate:"
-msgstr "Kliento sertifikatas:"
+"Naršyklė: portalas atveria naršyklės langą vienkartiniam prisijungimui (numatytasis).\n"
+"Naudotojo vardas ir slaptažodis: portalas klausia terminale - vietoj to prisijungimo duomenys ir bet koks raktas prašomi dialogo lange."
 
 #: rc.cpp
 #, kde-format
@@ -165,23 +114,10 @@ msgstr "Tuščia: įtaisytoji HIP ataskaita"
 
 #: rc.cpp
 #, kde-format
-msgid "Empty: no client certificate"
-msgstr "Tuščia: be kliento sertifikato"
-
-#: rc.cpp
-#, kde-format
-msgid "Empty: the key is in the certificate file"
-msgstr "Tuščia: raktas yra sertifikato faile"
-
-#: rc.cpp
-#, kde-format
 msgid ""
 "Enable HIP (Host Integrity Protection) to send host information to the VPN "
 "gateway. This is required by some organizations for security compliance."
-msgstr ""
-"Įjunkite HIP (Host Integrity Protection), kad VPN šliuzui būtų siunčiama "
-"informacija apie kompiuterį. To reikalauja kai kurios organizacijos saugumo "
-"atitikčiai užtikrinti."
+msgstr "Įjunkite HIP (Host Integrity Protection), kad VPN šliuzui būtų siunčiama informacija apie kompiuterį. To reikalauja kai kurios organizacijos saugumo atitikčiai užtikrinti."
 
 #: rc.cpp
 #, kde-format
@@ -196,8 +132,7 @@ msgid ""
 "authenticate twice."
 msgstr ""
 "Įjunkite, kai aukščiau esantis adresas yra šliuzas, o ne portalas.\n"
-"Kitaip pirmiausia bandoma portalo eiga, todėl tapatybę gali tekti "
-"patvirtinti du kartus."
+"Kitaip pirmiausia bandoma portalo eiga, todėl tapatybę gali tekti patvirtinti du kartus."
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -229,23 +164,8 @@ msgid ""
 "s. While a connection has no timeout of its own (0) and you have not changed "
 "this field, choosing browser authentication sets 360 s."
 msgstr ""
-"Kiek laiko NetworkManager laukia, kol prisijungs prie VPN, įskaitant "
-"prisijungimą naršyklėje (vpn.timeout).\n"
-"0 naudoja numatytąją NetworkManager reikšmę, paprastai 60 s - dažnai per "
-"trumpą SAML prisijungimui su MFA. Nauja ryšio sąranka su naršyklės tapatybės "
-"patvirtinimu prasideda nuo 360 s. Kol ryšys neturi savo skirtojo laiko (0), "
-"o jūs šio lauko nepakeitėte, pasirinkus naršyklės tapatybės patvirtinimą "
-"nustatoma 360 s."
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "In the login dialog"
-msgstr "Prisijungimo dialogo lange"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "In the service (default)"
-msgstr "Tarnyboje (numatytasis)"
+"Kiek laiko NetworkManager laukia, kol prisijungs prie VPN, įskaitant prisijungimą naršyklėje (vpn.timeout).\n"
+"0 naudoja numatytąją NetworkManager reikšmę, paprastai 60 s - dažnai per trumpą SAML prisijungimui su MFA. Nauja ryšio sąranka su naršyklės tapatybės patvirtinimu prasideda nuo 360 s. Kol ryšys neturi savo skirtojo laiko (0), o jūs šio lauko nepakeitėte, pasirinkus naršyklės tapatybės patvirtinimą nustatoma 360 s."
 
 #: rc.cpp
 #, kde-format
@@ -256,11 +176,6 @@ msgstr "Palikite tuščią automatiniam VPN DNS (rekomenduojama)"
 #, kde-format
 msgid "Legacy TLS renegotiation:"
 msgstr "Senasis TLS pakartotinis derinimas:"
-
-#: rc.cpp
-#, kde-format
-msgid "Let NetworkManager set the routes and DNS (experimental)"
-msgstr "Leisti NetworkManager nustatyti maršrutus ir DNS (eksperimentinis)"
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -288,22 +203,8 @@ msgid ""
 "1 to 575 are saved as 576, the lowest value that is used."
 msgstr ""
 "Didžiausias paketo dydis tunelyje.\n"
-"Automatinis (0): reikšmę parenka openconnect. Jį sumažinus (pvz., iki "
-"1300-1400), gali padėti, kai tunelis iš ESP pereina į HTTPS su pranešimu "
-"„Message too long“.\n"
-"Veikia tik tada, kai šliuzas nesiunčia savo MTU. Reikšmės nuo 1 iki 575 "
-"įrašomos kaip 576 - mažiausia naudojama reikšmė."
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"NetworkManager configures the tunnel's routes, DNS and default route from "
-"what the gateway sends, instead of vpnc-script. Routes the gateway excludes "
-"from the tunnel are ignored."
-msgstr ""
-"NetworkManager sukonfigūruoja tunelio maršrutus, DNS ir numatytąjį maršrutą "
-"pagal šliuzo siunčiamus duomenis, o ne pagal vpnc-script. Maršrutai, kuriuos "
-"šliuzas išskiria iš tunelio, ignoruojami."
+"Automatinis (0): reikšmę parenka openconnect. Jį sumažinus (pvz., iki 1300-1400), gali padėti, kai tunelis iš ESP pereina į HTTPS su pranešimu „Message too long“.\n"
+"Veikia tik tada, kai šliuzas nesiunčia savo MTU. Reikšmės nuo 1 iki 575 įrašomos kaip 576 - mažiausia naudojama reikšmė."
 
 #: rc.cpp
 #, kde-format
@@ -335,46 +236,21 @@ msgid ""
 "by group or others. Otherwise the connection fails.\n"
 "Ignored when HIP is off."
 msgstr ""
-"Neprivalomas absoliutusis kelias iki kito HIP vykdomojo failo, perduodamas "
-"gpclient kaip --hip=<path>.\n"
-"Paslauga jį vykdo kaip root: tai turi būti root savininko failas, kurio "
-"negali keisti grupė ar kiti, root savininko aplankuose, kurių negali keisti "
-"grupė ar kiti. Kitaip ryšys nepavyks.\n"
+"Neprivalomas absoliutusis kelias iki kito HIP vykdomojo failo, perduodamas gpclient kaip --hip=<path>.\n"
+"Paslauga jį vykdo kaip root: tai turi būti root savininko failas, kurio negali keisti grupė ar kiti, root savininko aplankuose, kurių negali keisti grupė ar kiti. Kitaip ryšys nepavyks.\n"
 "Nepaisoma, kai HIP išjungtas."
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Optional absolute path to the client certificate file (PEM or PKCS#12), "
-"owned by your desktop user."
-msgstr ""
-"Pasirinktinis absoliutus kliento sertifikato failo kelias (PEM arba "
-"PKCS#12), kuris turi priklausyti darbalaukio naudotojui."
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Optional absolute path to the private key file (PEM), owned by your desktop "
-"user. Ignored without a client certificate."
-msgstr ""
-"Pasirinktinis absoliutus privataus rakto failo kelias (PEM), kuris turi "
-"priklausyti darbalaukio naudotojui. Be kliento sertifikato ignoruojamas."
 
 #: rc.cpp
 #, kde-format
 msgid ""
 "Optional. Used by portals that ask for credentials on the terminal, so you "
 "are not asked for the username every time."
-msgstr ""
-"Neprivaloma. Naudoja portalai, kurie prisijungimo duomenų klausia terminale, "
-"kad naudotojo vardo nebūtų klausiama kaskart."
+msgstr "Neprivaloma. Naudoja portalai, kurie prisijungimo duomenų klausia terminale, kad naudotojo vardo nebūtų klausiama kaskart."
 
 #: rc.cpp
 #, kde-format
 msgid "Optional. Used by the \"Username and password\" authentication."
-msgstr ""
-"Neprivaloma. Naudojama „Naudotojo vardas ir slaptažodis“ tapatybės "
-"patvirtinimui."
+msgstr "Neprivaloma. Naudojama „Naudotojo vardas ir slaptažodis“ tapatybės patvirtinimui."
 
 #: gpclientauthwidget.cpp
 #, kde-format
@@ -400,21 +276,13 @@ msgid ""
 "switch this setting to \"Always on\" afterwards, so the failed first attempt "
 "does not repeat."
 msgstr ""
-"Portalams su sena TLS krūva reikia pakartotinio derinimo, kurio OpenSSL 3 "
-"pagal numatytuosius nustatymus neleidžia.\n"
-"Automatinis: kartą bandyti dar kartą naudojant apėjimo būdą, kai to prašo "
-"portalas, o paskui perjungti šį nustatymą į „Visada įjungta“, kad nepavykęs "
-"pirmas bandymas nebesikartotų."
+"Portalams su sena TLS krūva reikia pakartotinio derinimo, kurio OpenSSL 3 pagal numatytuosius nustatymus neleidžia.\n"
+"Automatinis: kartą bandyti dar kartą naudojant apėjimo būdą, kai to prašo portalas, o paskui perjungti šį nustatymą į „Visada įjungta“, kad nepavykęs pirmas bandymas nebesikartotų."
 
 #: rc.cpp
 #, kde-format
 msgid "Preferred gateway:"
 msgstr "Pageidaujamas šliuzas:"
-
-#: rc.cpp
-#, kde-format
-msgid "Private key:"
-msgstr "Privatusis raktas:"
 
 #: rc.cpp
 #, kde-format
@@ -426,32 +294,9 @@ msgid ""
 "Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to "
 "use custom DNS instead."
 msgstr ""
-"Rekomenduojama: palikite tuščią, kad būtų naudojami VPN DNS serveriai su "
-"automatine suskaidyto DNS konfigūracija.\n"
-"Suskaidytas DNS leidžia VPN domenus išspręsti per VPN DNS, o kitus domenus - "
-"per vietinį DNS.\n"
-"Nepaisyti: įveskite kabliataškiais atskirtus DNS serverius (pvz., "
-"8.8.8.8;8.8.4.4), kad vietoj to būtų naudojamas jūsų DNS."
-
-#: rc.cpp
-#, kde-format
-msgid "SAML login:"
-msgstr "SAML prisijungimas:"
-
-#: gpclientauthwidget.cpp
-#, kde-format
-msgid "Signing in…"
-msgstr "Prisijungiama…"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "The connection \"%1\" is not saved in NetworkManager"
-msgstr "Ryšys \"%1\" neišsaugotas NetworkManager"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "The file is not a GlobalProtect VPN connection"
-msgstr "Failas nėra „GlobalProtect“ VPN ryšys"
+"Rekomenduojama: palikite tuščią, kad būtų naudojami VPN DNS serveriai su automatine suskaidyto DNS konfigūracija.\n"
+"Suskaidytas DNS leidžia VPN domenus išspręsti per VPN DNS, o kitus domenus - per vietinį DNS.\n"
+"Nepaisyti: įveskite kabliataškiais atskirtus DNS serverius (pvz., 8.8.8.8;8.8.4.4), kad vietoj to būtų naudojamas jūsų DNS."
 
 #: gpclientauthwidget.cpp
 #, kde-format
@@ -476,24 +321,13 @@ msgstr "Naudotojo vardas:"
 #: rc.cpp
 #, kde-format
 msgid ""
-"Where the browser login runs: in the service, or in the login dialog (in "
-"your session)."
-msgstr ""
-"Kur vykdomas prisijungimas naršykle: tarnyboje arba prisijungimo dialogo "
-"lange (jūsų sesijoje)."
-
-#: rc.cpp
-#, kde-format
-msgid ""
 "Which gateway to connect to. The list is filled in after the first "
 "successful connection.\n"
 "If the chosen gateway is not offered by the portal any more, the first "
 "proposal is used instead."
 msgstr ""
-"Prie kurio šliuzo jungtis. Sąrašas užpildomas po pirmo sėkmingo "
-"prisijungimo.\n"
-"Jei pasirinkto šliuzo portalas nebesiūlo, vietoj jo naudojamas pirmasis "
-"pasiūlymas."
+"Prie kurio šliuzo jungtis. Sąrašas užpildomas po pirmo sėkmingo prisijungimo.\n"
+"Jei pasirinkto šliuzo portalas nebesiūlo, vietoj jo naudojamas pirmasis pasiūlymas."
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -502,19 +336,33 @@ msgstr "Windows"
 
 #: gpclientui.cpp
 #, kde-format
-msgid ""
-"browser must be a name, a command name or an absolute path without spaces"
-msgstr ""
-"naršyklė turi būti pavadinimas, komandos pavadinimas arba absoliutusis "
-"kelias be tarpų"
+msgid "os must be Linux, Windows, or Mac"
+msgstr "os turi būti Linux, Windows arba Mac"
+
+#: rc.cpp
+#, kde-format
+msgid "vpn.company.com"
+msgstr "vpn.company.com"
 
 #: gpclientui.cpp
 #, kde-format
-msgid ""
-"dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
-msgstr ""
-"dns turi būti kableliais, kabliataškiais ar tarpais atskirti IPv4 arba IPv6 "
-"adresai"
+msgid "Cannot export the connection: %1"
+msgstr "Nepavyko eksportuoti ryšio: %1"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "Cannot import the connection: %1"
+msgstr "Nepavyko importuoti ryšio: %1"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "The connection \"%1\" is not saved in NetworkManager"
+msgstr "Ryšys \"%1\" neišsaugotas NetworkManager"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "The file is not a GlobalProtect VPN connection"
+msgstr "Failas nėra „GlobalProtect“ VPN ryšys"
 
 #: gpclientui.cpp
 #, kde-format
@@ -528,13 +376,92 @@ msgstr "šliuzas negali prasidėti „-“ ar turėti tarpų arba valdymo simbol
 
 #: gpclientui.cpp
 #, kde-format
-msgid "hip-script must be an absolute path"
-msgstr "hip-script turi būti absoliutusis kelias"
+msgid "username must not start with '-' or contain control characters"
+msgstr "naudotojo vardas negali prasidėti „-“ ar turėti valdymo simbolių"
 
 #: gpclientui.cpp
 #, kde-format
-msgid "os must be Linux, Windows, or Mac"
-msgstr "os turi būti Linux, Windows arba Mac"
+msgid "browser must be a name, a command name or an absolute path without spaces"
+msgstr "naršyklė turi būti pavadinimas, komandos pavadinimas arba absoliutusis kelias be tarpų"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
+msgstr "dns turi būti kableliais, kabliataškiais ar tarpais atskirti IPv4 arba IPv6 adresai"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "hip-script must be an absolute path"
+msgstr "hip-script turi būti absoliutusis kelias"
+
+#: rc.cpp
+#, kde-format
+msgid "SAML login:"
+msgstr "SAML prisijungimas:"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "In the service (default)"
+msgstr "Tarnyboje (numatytasis)"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "In the login dialog"
+msgstr "Prisijungimo dialogo lange"
+
+#: rc.cpp
+#, kde-format
+msgid "Where the browser login runs: in the service, or in the login dialog (in your session)."
+msgstr "Kur vykdomas prisijungimas naršykle: tarnyboje arba prisijungimo dialogo lange (jūsų sesijoje)."
+
+#: gpclientauthwidget.cpp
+#, kde-format
+msgid "Signing in…"
+msgstr "Prisijungiama…"
+
+#: gpclientauthwidget.cpp
+#, kde-format
+msgid "Certificate passphrase"
+msgstr "Sertifikato slaptafrazė"
+
+#: rc.cpp
+#, kde-format
+msgid "Certificate passphrase:"
+msgstr "Sertifikato slaptafrazė:"
+
+#: rc.cpp
+#, kde-format
+msgid "Client certificate:"
+msgstr "Kliento sertifikatas:"
+
+#: rc.cpp
+#, kde-format
+msgid "Empty: no client certificate"
+msgstr "Tuščia: be kliento sertifikato"
+
+#: rc.cpp
+#, kde-format
+msgid "Empty: the key is in the certificate file"
+msgstr "Tuščia: raktas yra sertifikato faile"
+
+#: rc.cpp
+#, kde-format
+msgid ""
+"Optional absolute path to the client certificate file (PEM or PKCS#12), "
+"owned by your desktop user."
+msgstr "Pasirinktinis absoliutus kliento sertifikato failo kelias (PEM arba PKCS#12), kuris turi priklausyti darbalaukio naudotojui."
+
+#: rc.cpp
+#, kde-format
+msgid ""
+"Optional absolute path to the private key file (PEM), owned by your "
+"desktop user. Ignored without a client certificate."
+msgstr "Pasirinktinis absoliutus privataus rakto failo kelias (PEM), kuris turi priklausyti darbalaukio naudotojui. Be kliento sertifikato ignoruojamas."
+
+#: rc.cpp
+#, kde-format
+msgid "Private key:"
+msgstr "Privatusis raktas:"
 
 #: gpclientui.cpp
 #, kde-format
@@ -546,12 +473,32 @@ msgstr "usercert turi būti absoliutusis kelias"
 msgid "userkey must be an absolute path"
 msgstr "userkey turi būti absoliutusis kelias"
 
-#: gpclientui.cpp
+#: gpclientwidget.cpp
 #, kde-format
-msgid "username must not start with '-' or contain control characters"
-msgstr "naudotojo vardas negali prasidėti „-“ ar turėti valdymo simbolių"
+msgid "Choose a file"
+msgstr "Pasirinkti failą"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the client certificate"
+msgstr "Pasirinkite kliento sertifikatą"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the private key"
+msgstr "Pasirinkite privatųjį raktą"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the HIP script"
+msgstr "Pasirinkite HIP scenarijų"
 
 #: rc.cpp
 #, kde-format
-msgid "vpn.company.com"
-msgstr "vpn.company.com"
+msgid "Let NetworkManager set the routes and DNS (experimental)"
+msgstr "Leisti NetworkManager nustatyti maršrutus ir DNS (eksperimentinis)"
+
+#: rc.cpp
+#, kde-format
+msgid "NetworkManager configures the tunnel's routes, DNS and default route from what the gateway sends, instead of vpnc-script. Routes the gateway excludes from the tunnel are ignored."
+msgstr "NetworkManager sukonfigūruoja tunelio maršrutus, DNS ir numatytąjį maršrutą pagal šliuzo siunčiamus duomenis, o ne pagal vpnc-script. Maršrutai, kuriuos šliuzas išskiria iš tunelio, ignoruojami."

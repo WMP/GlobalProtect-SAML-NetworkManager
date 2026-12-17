@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasmanetworkmanagement_gpclientui\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-12-17 15:59+0100\n"
+"POT-Creation-Date: 2026-12-17 16:13+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Chinese (Simplified)\n"
@@ -36,8 +36,7 @@ msgstr "地址是网关（跳过门户）"
 #, kde-format
 msgid ""
 "Address of the GlobalProtect portal (e.g. vpn.company.com).\n"
-"If your organisation gave you a gateway address instead, also tick \"Address "
-"is a gateway\" below."
+"If your organisation gave you a gateway address instead, also tick \"Address is a gateway\" below."
 msgstr ""
 "GlobalProtect 门户的地址（例如 vpn.company.com）。\n"
 "如果您的组织给您的是网关地址，请同时勾选下面的“地址是网关”。"
@@ -52,7 +51,7 @@ msgstr "始终开启"
 msgid "Authentication:"
 msgstr "验证："
 
-#: rc.cpp gpclientwidget.cpp
+#: rc.cpp
 #, kde-format
 msgid "Automatic"
 msgstr "自动"
@@ -70,12 +69,10 @@ msgstr "浏览器（SAML、通行密钥、2FA）"
 #: rc.cpp
 #, kde-format
 msgid ""
-"Browser used for SAML/2FA authentication. \"edge\" is the best tested "
-"option; \"default\" uses your desktop's default browser.\n"
+"Browser used for SAML/2FA authentication. \"edge\" is the best tested option; \"default\" uses your desktop's default browser.\n"
 "Select 'Custom...' to give the full path to your own executable."
 msgstr ""
-"用于 SAML/2FA 验证的浏览器。“edge”是测试最充分的选项；“default”使用您桌面的默"
-"认浏览器。\n"
+"用于 SAML/2FA 验证的浏览器。“edge”是测试最充分的选项；“default”使用您桌面的默认浏览器。\n"
 "选择“自定义...”可给出您自己的可执行文件的完整路径。"
 
 #: rc.cpp
@@ -87,56 +84,10 @@ msgstr "浏览器："
 #, kde-format
 msgid ""
 "Browser: the portal opens a browser window for single sign-on (default).\n"
-"Username and password: the portal asks on the terminal - the credentials and "
-"any token are requested in a dialog instead."
+"Username and password: the portal asks on the terminal - the credentials and any token are requested in a dialog instead."
 msgstr ""
 "浏览器：门户会打开浏览器窗口进行单点登录（默认）。\n"
 "用户名和密码：门户在终端中询问 - 凭据和令牌（如有）改为在对话框中请求。"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "Cannot export the connection: %1"
-msgstr "无法导出连接：%1"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "Cannot import the connection: %1"
-msgstr "无法导入连接：%1"
-
-#: gpclientauthwidget.cpp
-#, kde-format
-msgid "Certificate passphrase"
-msgstr "证书口令"
-
-#: rc.cpp
-#, kde-format
-msgid "Certificate passphrase:"
-msgstr "证书口令："
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose a file"
-msgstr "选择文件"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the HIP script"
-msgstr "选择 HIP 脚本"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the client certificate"
-msgstr "选择客户端证书"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the private key"
-msgstr "选择私钥"
-
-#: rc.cpp
-#, kde-format
-msgid "Client certificate:"
-msgstr "客户端证书："
 
 #: rc.cpp
 #, kde-format
@@ -160,22 +111,8 @@ msgstr "留空：使用内置 HIP 报告"
 
 #: rc.cpp
 #, kde-format
-msgid "Empty: no client certificate"
-msgstr "留空：没有客户端证书"
-
-#: rc.cpp
-#, kde-format
-msgid "Empty: the key is in the certificate file"
-msgstr "留空：密钥在证书文件中"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Enable HIP (Host Integrity Protection) to send host information to the VPN "
-"gateway. This is required by some organizations for security compliance."
-msgstr ""
-"启用 HIP（Host Integrity Protection），将主机信息发送到 VPN 网关。某些组织要"
-"求这样做以符合安全合规性。"
+msgid "Enable HIP (Host Integrity Protection) to send host information to the VPN gateway. This is required by some organizations for security compliance."
+msgstr "启用 HIP（Host Integrity Protection），将主机信息发送到 VPN 网关。某些组织要求这样做以符合安全合规性。"
 
 #: rc.cpp
 #, kde-format
@@ -186,8 +123,7 @@ msgstr "启用 Host Integrity Protection (HIP)"
 #, kde-format
 msgid ""
 "Enable when the address above is a gateway rather than a portal.\n"
-"Without this the portal workflow is tried first, which can make you "
-"authenticate twice."
+"Without this the portal workflow is tried first, which can make you authenticate twice."
 msgstr ""
 "当上面的地址是网关而不是门户时启用。\n"
 "不启用时会先尝试门户流程，这可能导致您验证两次。"
@@ -215,28 +151,11 @@ msgstr "HIP："
 #: rc.cpp
 #, kde-format
 msgid ""
-"How long NetworkManager waits for the VPN to connect, including the login in "
-"the browser (vpn.timeout).\n"
-"0 uses the NetworkManager default, usually 60 s - often too short for a SAML "
-"login with MFA. A new connection with browser authentication starts with 360 "
-"s. While a connection has no timeout of its own (0) and you have not changed "
-"this field, choosing browser authentication sets 360 s."
+"How long NetworkManager waits for the VPN to connect, including the login in the browser (vpn.timeout).\n"
+"0 uses the NetworkManager default, usually 60 s - often too short for a SAML login with MFA. A new connection with browser authentication starts with 360 s. While a connection has no timeout of its own (0) and you have not changed this field, choosing browser authentication sets 360 s."
 msgstr ""
-"NetworkManager 等待 VPN 连接的时间，包括在浏览器中登录的时间 "
-"(vpn.timeout)。\n"
-"0 使用 NetworkManager 的默认值，通常为 60 秒 - 对于带 MFA 的 SAML 登录往往太"
-"短。使用浏览器验证的新连接从 360 秒开始。当连接没有自己的超时 (0) 且您没有更"
-"改此字段时，选择浏览器验证会将其设为 360 秒。"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "In the login dialog"
-msgstr "在登录对话框中"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "In the service (default)"
-msgstr "在服务中(默认)"
+"NetworkManager 等待 VPN 连接的时间，包括在浏览器中登录的时间 (vpn.timeout)。\n"
+"0 使用 NetworkManager 的默认值，通常为 60 秒 - 对于带 MFA 的 SAML 登录往往太短。使用浏览器验证的新连接从 360 秒开始。当连接没有自己的超时 (0) 且您没有更改此字段时，选择浏览器验证会将其设为 360 秒。"
 
 #: rc.cpp
 #, kde-format
@@ -247,11 +166,6 @@ msgstr "留空以使用自动 VPN DNS（推荐）"
 #, kde-format
 msgid "Legacy TLS renegotiation:"
 msgstr "旧版 TLS 重新协商："
-
-#: rc.cpp
-#, kde-format
-msgid "Let NetworkManager set the routes and DNS (experimental)"
-msgstr "让 NetworkManager 设置路由和 DNS(实验性)"
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -272,27 +186,12 @@ msgstr "Mac"
 #, kde-format
 msgid ""
 "Maximum size of a packet in the tunnel.\n"
-"Automatic (0): openconnect picks the value. Lowering it (for example to "
-"1300-1400) may help when the tunnel falls back from ESP to HTTPS with "
-"\"Message too long\".\n"
-"It has an effect only when the gateway sends no MTU of its own. Values from "
-"1 to 575 are saved as 576, the lowest value that is used."
+"Automatic (0): openconnect picks the value. Lowering it (for example to 1300-1400) may help when the tunnel falls back from ESP to HTTPS with \"Message too long\".\n"
+"It has an effect only when the gateway sends no MTU of its own. Values from 1 to 575 are saved as 576, the lowest value that is used."
 msgstr ""
 "隧道中数据包的最大大小。\n"
-"自动 (0)：由 openconnect 选择该值。降低该值（例如降到 1300-1400）可能有助于隧"
-"道从 ESP 回退到 HTTPS 并出现“Message too long”时的情况。\n"
-"仅当网关不发送自己的 MTU 时才有效。1 到 575 的值会保存为 576，即使用的最小"
-"值。"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"NetworkManager configures the tunnel's routes, DNS and default route from "
-"what the gateway sends, instead of vpnc-script. Routes the gateway excludes "
-"from the tunnel are ignored."
-msgstr ""
-"NetworkManager 根据网关发送的信息配置隧道的路由、DNS 和默认路由,而不是使用 "
-"vpnc-script。网关从隧道中排除的路由会被忽略。"
+"自动 (0)：由 openconnect 选择该值。降低该值（例如降到 1300-1400）可能有助于隧道从 ESP 回退到 HTTPS 并出现“Message too long”时的情况。\n"
+"仅当网关不发送自己的 MTU 时才有效。1 到 575 的值会保存为 576，即使用的最小值。"
 
 #: rc.cpp
 #, kde-format
@@ -317,38 +216,17 @@ msgstr "可选"
 #: rc.cpp
 #, kde-format
 msgid ""
-"Optional absolute path to a custom HIP executable, passed to gpclient as --"
-"hip=<path>.\n"
-"The service runs it as root: it must be a root-owned file that is not "
-"writable by group or others, in root-owned directories that are not writable "
-"by group or others. Otherwise the connection fails.\n"
+"Optional absolute path to a custom HIP executable, passed to gpclient as --hip=<path>.\n"
+"The service runs it as root: it must be a root-owned file that is not writable by group or others, in root-owned directories that are not writable by group or others. Otherwise the connection fails.\n"
 "Ignored when HIP is off."
 msgstr ""
 "自定义 HIP 可执行文件的可选绝对路径，以 --hip=<path> 传递给 gpclient。\n"
-"服务以 root 身份运行它：它必须是属于 root 且组和其他用户不可写的文件，位于属"
-"于 root 且组和其他用户不可写的目录中。否则连接失败。\n"
+"服务以 root 身份运行它：它必须是属于 root 且组和其他用户不可写的文件，位于属于 root 且组和其他用户不可写的目录中。否则连接失败。\n"
 "HIP 关闭时忽略。"
 
 #: rc.cpp
 #, kde-format
-msgid ""
-"Optional absolute path to the client certificate file (PEM or PKCS#12), "
-"owned by your desktop user."
-msgstr "客户端证书文件(PEM 或 PKCS#12)的可选绝对路径，必须归桌面用户所有。"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Optional absolute path to the private key file (PEM), owned by your desktop "
-"user. Ignored without a client certificate."
-msgstr ""
-"私钥文件(PEM)的可选绝对路径，必须归桌面用户所有。没有客户端证书时忽略。"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Optional. Used by portals that ask for credentials on the terminal, so you "
-"are not asked for the username every time."
+msgid "Optional. Used by portals that ask for credentials on the terminal, so you are not asked for the username every time."
 msgstr "可选。供在终端中询问凭据的门户使用，这样就不必每次都询问用户名。"
 
 #: rc.cpp
@@ -374,15 +252,11 @@ msgstr "门户或网关地址："
 #: rc.cpp
 #, kde-format
 msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by "
-"default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and "
-"switch this setting to \"Always on\" afterwards, so the failed first attempt "
-"does not repeat."
+"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
+"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
 msgstr ""
 "使用旧 TLS 栈的门户需要重新协商，而 OpenSSL 3 默认拒绝这样做。\n"
-"自动：当门户要求时，使用变通方法重试一次，之后将此设置切换为“始终开启”，这样"
-"失败的第一次尝试就不会重复。"
+"自动：当门户要求时，使用变通方法重试一次，之后将此设置切换为“始终开启”，这样失败的第一次尝试就不会重复。"
 
 #: rc.cpp
 #, kde-format
@@ -391,42 +265,14 @@ msgstr "首选网关："
 
 #: rc.cpp
 #, kde-format
-msgid "Private key:"
-msgstr "私钥："
-
-#: rc.cpp
-#, kde-format
 msgid ""
-"Recommended: Leave empty to use DNS servers from VPN with automatic split "
-"DNS configuration.\n"
-"Split DNS allows resolving VPN-specific domains through VPN DNS while using "
-"local DNS for other domains.\n"
-"Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to "
-"use custom DNS instead."
+"Recommended: Leave empty to use DNS servers from VPN with automatic split DNS configuration.\n"
+"Split DNS allows resolving VPN-specific domains through VPN DNS while using local DNS for other domains.\n"
+"Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to use custom DNS instead."
 msgstr ""
 "推荐：留空以使用来自 VPN 的 DNS 服务器和自动 split DNS 配置。\n"
 "Split DNS 允许通过 VPN DNS 解析 VPN 专用域名，同时对其他域名使用本地 DNS。\n"
 "覆盖：输入以分号分隔的 DNS 服务器（例如 8.8.8.8;8.8.4.4）以改用自定义 DNS。"
-
-#: rc.cpp
-#, kde-format
-msgid "SAML login:"
-msgstr "SAML 登录:"
-
-#: gpclientauthwidget.cpp
-#, kde-format
-msgid "Signing in…"
-msgstr "正在登录…"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "The connection \"%1\" is not saved in NetworkManager"
-msgstr "连接 \"%1\" 未保存在 NetworkManager 中"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "The file is not a GlobalProtect VPN connection"
-msgstr "该文件不是 GlobalProtect VPN 连接"
 
 #: gpclientauthwidget.cpp
 #, kde-format
@@ -451,17 +297,8 @@ msgstr "用户名："
 #: rc.cpp
 #, kde-format
 msgid ""
-"Where the browser login runs: in the service, or in the login dialog (in "
-"your session)."
-msgstr "浏览器登录的运行位置:在服务中,或在登录对话框中(在您的会话内)。"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Which gateway to connect to. The list is filled in after the first "
-"successful connection.\n"
-"If the chosen gateway is not offered by the portal any more, the first "
-"proposal is used instead."
+"Which gateway to connect to. The list is filled in after the first successful connection.\n"
+"If the chosen gateway is not offered by the portal any more, the first proposal is used instead."
 msgstr ""
 "要连接到哪个网关。该列表在首次成功连接后填充。\n"
 "如果门户不再提供所选网关，则改用第一个提议。"
@@ -473,15 +310,33 @@ msgstr "Windows"
 
 #: gpclientui.cpp
 #, kde-format
-msgid ""
-"browser must be a name, a command name or an absolute path without spaces"
-msgstr "浏览器必须是名称、命令名称或不含空格的绝对路径"
+msgid "os must be Linux, Windows, or Mac"
+msgstr "os 必须为 Linux、Windows 或 Mac"
+
+#: rc.cpp
+#, kde-format
+msgid "vpn.company.com"
+msgstr "vpn.company.com"
 
 #: gpclientui.cpp
 #, kde-format
-msgid ""
-"dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
-msgstr "dns 必须是以逗号、分号或空格分隔的 IPv4 或 IPv6 地址"
+msgid "Cannot export the connection: %1"
+msgstr "无法导出连接：%1"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "Cannot import the connection: %1"
+msgstr "无法导入连接：%1"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "The connection \"%1\" is not saved in NetworkManager"
+msgstr "连接 \"%1\" 未保存在 NetworkManager 中"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "The file is not a GlobalProtect VPN connection"
+msgstr "该文件不是 GlobalProtect VPN 连接"
 
 #: gpclientui.cpp
 #, kde-format
@@ -495,13 +350,92 @@ msgstr "网关不能以“-”开头，也不能包含空格或控制字符"
 
 #: gpclientui.cpp
 #, kde-format
-msgid "hip-script must be an absolute path"
-msgstr "hip-script 必须是绝对路径"
+msgid "username must not start with '-' or contain control characters"
+msgstr "用户名不能以“-”开头，也不能包含控制字符"
 
 #: gpclientui.cpp
 #, kde-format
-msgid "os must be Linux, Windows, or Mac"
-msgstr "os 必须为 Linux、Windows 或 Mac"
+msgid "browser must be a name, a command name or an absolute path without spaces"
+msgstr "浏览器必须是名称、命令名称或不含空格的绝对路径"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
+msgstr "dns 必须是以逗号、分号或空格分隔的 IPv4 或 IPv6 地址"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "hip-script must be an absolute path"
+msgstr "hip-script 必须是绝对路径"
+
+#: rc.cpp
+#, kde-format
+msgid "SAML login:"
+msgstr "SAML 登录:"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "In the service (default)"
+msgstr "在服务中(默认)"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "In the login dialog"
+msgstr "在登录对话框中"
+
+#: rc.cpp
+#, kde-format
+msgid "Where the browser login runs: in the service, or in the login dialog (in your session)."
+msgstr "浏览器登录的运行位置:在服务中,或在登录对话框中(在您的会话内)。"
+
+#: gpclientauthwidget.cpp
+#, kde-format
+msgid "Signing in…"
+msgstr "正在登录…"
+
+#: gpclientauthwidget.cpp
+#, kde-format
+msgid "Certificate passphrase"
+msgstr "证书口令"
+
+#: rc.cpp
+#, kde-format
+msgid "Certificate passphrase:"
+msgstr "证书口令："
+
+#: rc.cpp
+#, kde-format
+msgid "Client certificate:"
+msgstr "客户端证书："
+
+#: rc.cpp
+#, kde-format
+msgid "Empty: no client certificate"
+msgstr "留空：没有客户端证书"
+
+#: rc.cpp
+#, kde-format
+msgid "Empty: the key is in the certificate file"
+msgstr "留空：密钥在证书文件中"
+
+#: rc.cpp
+#, kde-format
+msgid ""
+"Optional absolute path to the client certificate file (PEM or PKCS#12), "
+"owned by your desktop user."
+msgstr "客户端证书文件(PEM 或 PKCS#12)的可选绝对路径，必须归桌面用户所有。"
+
+#: rc.cpp
+#, kde-format
+msgid ""
+"Optional absolute path to the private key file (PEM), owned by your "
+"desktop user. Ignored without a client certificate."
+msgstr "私钥文件(PEM)的可选绝对路径，必须归桌面用户所有。没有客户端证书时忽略。"
+
+#: rc.cpp
+#, kde-format
+msgid "Private key:"
+msgstr "私钥："
 
 #: gpclientui.cpp
 #, kde-format
@@ -513,12 +447,32 @@ msgstr "usercert 必须是绝对路径"
 msgid "userkey must be an absolute path"
 msgstr "userkey 必须是绝对路径"
 
-#: gpclientui.cpp
+#: gpclientwidget.cpp
 #, kde-format
-msgid "username must not start with '-' or contain control characters"
-msgstr "用户名不能以“-”开头，也不能包含控制字符"
+msgid "Choose a file"
+msgstr "选择文件"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the client certificate"
+msgstr "选择客户端证书"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the private key"
+msgstr "选择私钥"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the HIP script"
+msgstr "选择 HIP 脚本"
 
 #: rc.cpp
 #, kde-format
-msgid "vpn.company.com"
-msgstr "vpn.company.com"
+msgid "Let NetworkManager set the routes and DNS (experimental)"
+msgstr "让 NetworkManager 设置路由和 DNS(实验性)"
+
+#: rc.cpp
+#, kde-format
+msgid "NetworkManager configures the tunnel's routes, DNS and default route from what the gateway sends, instead of vpnc-script. Routes the gateway excludes from the tunnel are ignored."
+msgstr "NetworkManager 根据网关发送的信息配置隧道的路由、DNS 和默认路由,而不是使用 vpnc-script。网关从隧道中排除的路由会被忽略。"

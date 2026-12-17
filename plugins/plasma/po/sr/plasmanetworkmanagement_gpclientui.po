@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasmanetworkmanagement_gpclientui\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-12-17 15:59+0100\n"
+"POT-Creation-Date: 2026-12-17 16:13+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Serbian\n"
@@ -15,8 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: rc.cpp
 #, kde-format
@@ -37,12 +36,10 @@ msgstr "Адреса је мрежни пролаз (прескочи порта
 #, kde-format
 msgid ""
 "Address of the GlobalProtect portal (e.g. vpn.company.com).\n"
-"If your organisation gave you a gateway address instead, also tick \"Address "
-"is a gateway\" below."
+"If your organisation gave you a gateway address instead, also tick \"Address is a gateway\" below."
 msgstr ""
 "Адреса GlobalProtect портала (нпр. vpn.company.com).\n"
-"Ако вам је организација дала адресу мрежног пролаза, означите доле и „Адреса "
-"је мрежни пролаз“."
+"Ако вам је организација дала адресу мрежног пролаза, означите доле и „Адреса је мрежни пролаз“."
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -54,7 +51,7 @@ msgstr "Увек укључено"
 msgid "Authentication:"
 msgstr "Потврда идентитета:"
 
-#: rc.cpp gpclientwidget.cpp
+#: rc.cpp
 #, kde-format
 msgid "Automatic"
 msgstr "Аутоматски"
@@ -72,15 +69,11 @@ msgstr "Прегледач (SAML, passkey, 2FA)"
 #: rc.cpp
 #, kde-format
 msgid ""
-"Browser used for SAML/2FA authentication. \"edge\" is the best tested "
-"option; \"default\" uses your desktop's default browser.\n"
+"Browser used for SAML/2FA authentication. \"edge\" is the best tested option; \"default\" uses your desktop's default browser.\n"
 "Select 'Custom...' to give the full path to your own executable."
 msgstr ""
-"Прегледач који се користи за SAML/2FA потврду идентитета. „edge“ је најбоље "
-"испробана опција; „default“ користи подразумевани прегледач вашег радног "
-"окружења.\n"
-"Изаберите „Прилагођено...“ да унесете пуну путању до сопствене извршне "
-"датотеке."
+"Прегледач који се користи за SAML/2FA потврду идентитета. „edge“ је најбоље испробана опција; „default“ користи подразумевани прегледач вашег радног окружења.\n"
+"Изаберите „Прилагођено...“ да унесете пуну путању до сопствене извршне датотеке."
 
 #: rc.cpp
 #, kde-format
@@ -91,58 +84,10 @@ msgstr "Прегледач:"
 #, kde-format
 msgid ""
 "Browser: the portal opens a browser window for single sign-on (default).\n"
-"Username and password: the portal asks on the terminal - the credentials and "
-"any token are requested in a dialog instead."
+"Username and password: the portal asks on the terminal - the credentials and any token are requested in a dialog instead."
 msgstr ""
-"Прегледач: портал отвара прозор прегледача за једнократну пријаву "
-"(подразумевано).\n"
-"Корисничко име и лозинка: портал пита у терминалу - акредитиви и евентуални "
-"жетон се уместо тога траже у дијалогу."
-
-#: gpclientui.cpp
-#, kde-format
-msgid "Cannot export the connection: %1"
-msgstr "Није могуће извести везу: %1"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "Cannot import the connection: %1"
-msgstr "Није могуће увести везу: %1"
-
-#: gpclientauthwidget.cpp
-#, kde-format
-msgid "Certificate passphrase"
-msgstr "Лозинка сертификата"
-
-#: rc.cpp
-#, kde-format
-msgid "Certificate passphrase:"
-msgstr "Лозинка сертификата:"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose a file"
-msgstr "Изабери датотеку"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the HIP script"
-msgstr "Изабери HIP скрипту"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the client certificate"
-msgstr "Изабери сертификат клијента"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the private key"
-msgstr "Изабери приватни кључ"
-
-#: rc.cpp
-#, kde-format
-msgid "Client certificate:"
-msgstr "Клијентски сертификат:"
+"Прегледач: портал отвара прозор прегледача за једнократну пријаву (подразумевано).\n"
+"Корисничко име и лозинка: портал пита у терминалу - акредитиви и евентуални жетон се уместо тога траже у дијалогу."
 
 #: rc.cpp
 #, kde-format
@@ -166,23 +111,8 @@ msgstr "Празно: уграђени HIP извештај"
 
 #: rc.cpp
 #, kde-format
-msgid "Empty: no client certificate"
-msgstr "Празно: без клијентског сертификата"
-
-#: rc.cpp
-#, kde-format
-msgid "Empty: the key is in the certificate file"
-msgstr "Празно: кључ је у датотеци сертификата"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Enable HIP (Host Integrity Protection) to send host information to the VPN "
-"gateway. This is required by some organizations for security compliance."
-msgstr ""
-"Укључите HIP (Host Integrity Protection) да се подаци о домаћину шаљу VPN "
-"мрежном пролазу. Неке организације то захтевају ради усклађености са "
-"безбедносним правилима."
+msgid "Enable HIP (Host Integrity Protection) to send host information to the VPN gateway. This is required by some organizations for security compliance."
+msgstr "Укључите HIP (Host Integrity Protection) да се подаци о домаћину шаљу VPN мрежном пролазу. Неке организације то захтевају ради усклађености са безбедносним правилима."
 
 #: rc.cpp
 #, kde-format
@@ -193,12 +123,10 @@ msgstr "Укључи Host Integrity Protection (HIP)"
 #, kde-format
 msgid ""
 "Enable when the address above is a gateway rather than a portal.\n"
-"Without this the portal workflow is tried first, which can make you "
-"authenticate twice."
+"Without this the portal workflow is tried first, which can make you authenticate twice."
 msgstr ""
 "Укључите када је адреса изнад мрежни пролаз, а не портал.\n"
-"Без овога се прво покушава радни ток преко портала, што може довести до "
-"двоструке потврде идентитета."
+"Без овога се прво покушава радни ток преко портала, што може довести до двоструке потврде идентитета."
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -223,29 +151,11 @@ msgstr "HIP:"
 #: rc.cpp
 #, kde-format
 msgid ""
-"How long NetworkManager waits for the VPN to connect, including the login in "
-"the browser (vpn.timeout).\n"
-"0 uses the NetworkManager default, usually 60 s - often too short for a SAML "
-"login with MFA. A new connection with browser authentication starts with 360 "
-"s. While a connection has no timeout of its own (0) and you have not changed "
-"this field, choosing browser authentication sets 360 s."
+"How long NetworkManager waits for the VPN to connect, including the login in the browser (vpn.timeout).\n"
+"0 uses the NetworkManager default, usually 60 s - often too short for a SAML login with MFA. A new connection with browser authentication starts with 360 s. While a connection has no timeout of its own (0) and you have not changed this field, choosing browser authentication sets 360 s."
 msgstr ""
-"Колико дуго NetworkManager чека да се VPN повеже, укључујући пријаву у "
-"прегледачу (vpn.timeout).\n"
-"0 користи подразумевану вредност NetworkManager-а, обично 60 s - често "
-"прекратко за SAML пријаву са MFA. Нова веза са потврдом идентитета у "
-"прегледачу почиње са 360 s. Док веза нема сопствено време истека (0) а ово "
-"поље нисте мењали, избор потврде идентитета у прегледачу поставља 360 s."
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "In the login dialog"
-msgstr "У дијалогу за пријаву"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "In the service (default)"
-msgstr "У услузи (подразумевано)"
+"Колико дуго NetworkManager чека да се VPN повеже, укључујући пријаву у прегледачу (vpn.timeout).\n"
+"0 користи подразумевану вредност NetworkManager-а, обично 60 s - често прекратко за SAML пријаву са MFA. Нова веза са потврдом идентитета у прегледачу почиње са 360 s. Док веза нема сопствено време истека (0) а ово поље нисте мењали, избор потврде идентитета у прегледачу поставља 360 s."
 
 #: rc.cpp
 #, kde-format
@@ -256,11 +166,6 @@ msgstr "Оставите празно за аутоматски DNS из VPN-а 
 #, kde-format
 msgid "Legacy TLS renegotiation:"
 msgstr "Старо поновно преговарање TLS-а:"
-
-#: rc.cpp
-#, kde-format
-msgid "Let NetworkManager set the routes and DNS (experimental)"
-msgstr "Нека NetworkManager подеси руте и DNS (експериментално)"
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -281,29 +186,12 @@ msgstr "Mac"
 #, kde-format
 msgid ""
 "Maximum size of a packet in the tunnel.\n"
-"Automatic (0): openconnect picks the value. Lowering it (for example to "
-"1300-1400) may help when the tunnel falls back from ESP to HTTPS with "
-"\"Message too long\".\n"
-"It has an effect only when the gateway sends no MTU of its own. Values from "
-"1 to 575 are saved as 576, the lowest value that is used."
+"Automatic (0): openconnect picks the value. Lowering it (for example to 1300-1400) may help when the tunnel falls back from ESP to HTTPS with \"Message too long\".\n"
+"It has an effect only when the gateway sends no MTU of its own. Values from 1 to 575 are saved as 576, the lowest value that is used."
 msgstr ""
 "Највећа величина пакета у тунелу.\n"
-"Аутоматски (0): вредност бира openconnect. Смањивање (на пример на "
-"1300-1400) може помоћи када тунел пређе са ESP на HTTPS уз грешку „Message "
-"too long“.\n"
-"Има ефекта само када мрежни пролаз не шаље сопствени MTU. Вредности од 1 до "
-"575 чувају се као 576, најнижа вредност која се користи."
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"NetworkManager configures the tunnel's routes, DNS and default route from "
-"what the gateway sends, instead of vpnc-script. Routes the gateway excludes "
-"from the tunnel are ignored."
-msgstr ""
-"NetworkManager подешава руте, DNS и подразумевану руту тунела на основу "
-"онога што шаље мрежни пролаз, уместо vpnc-script. Руте које мрежни пролаз "
-"изузима из тунела се занемарују."
+"Аутоматски (0): вредност бира openconnect. Смањивање (на пример на 1300-1400) може помоћи када тунел пређе са ESP на HTTPS уз грешку „Message too long“.\n"
+"Има ефекта само када мрежни пролаз не шаље сопствени MTU. Вредности од 1 до 575 чувају се као 576, најнижа вредност која се користи."
 
 #: rc.cpp
 #, kde-format
@@ -328,52 +216,23 @@ msgstr "Необавезно"
 #: rc.cpp
 #, kde-format
 msgid ""
-"Optional absolute path to a custom HIP executable, passed to gpclient as --"
-"hip=<path>.\n"
-"The service runs it as root: it must be a root-owned file that is not "
-"writable by group or others, in root-owned directories that are not writable "
-"by group or others. Otherwise the connection fails.\n"
+"Optional absolute path to a custom HIP executable, passed to gpclient as --hip=<path>.\n"
+"The service runs it as root: it must be a root-owned file that is not writable by group or others, in root-owned directories that are not writable by group or others. Otherwise the connection fails.\n"
 "Ignored when HIP is off."
 msgstr ""
-"Необавезна апсолутна путања до сопствене HIP извршне датотеке, која се "
-"прослеђује gpclient-у као --hip=<path>.\n"
-"Услуга је покреће као root: мора бити датотека у власништву root-а, у коју "
-"група и остали не могу писати, у директоријумима у власништву root-а, у које "
-"група и остали не могу писати. У супротном повезивање не успева.\n"
+"Необавезна апсолутна путања до сопствене HIP извршне датотеке, која се прослеђује gpclient-у као --hip=<path>.\n"
+"Услуга је покреће као root: мора бити датотека у власништву root-а, у коју група и остали не могу писати, у директоријумима у власништву root-а, у које група и остали не могу писати. У супротном повезивање не успева.\n"
 "Игнорише се када је HIP искључен."
 
 #: rc.cpp
 #, kde-format
-msgid ""
-"Optional absolute path to the client certificate file (PEM or PKCS#12), "
-"owned by your desktop user."
-msgstr ""
-"Необавезна апсолутна путања до датотеке клијентског сертификата (PEM или "
-"PKCS#12), чији власник мора бити корисник радне површи."
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Optional absolute path to the private key file (PEM), owned by your desktop "
-"user. Ignored without a client certificate."
-msgstr ""
-"Необавезна апсолутна путања до датотеке приватног кључа (PEM), чији власник "
-"мора бити корисник радне површи. Занемарује се без клијентског сертификата."
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Optional. Used by portals that ask for credentials on the terminal, so you "
-"are not asked for the username every time."
-msgstr ""
-"Необавезно. Користе га портали који траже акредитиве у терминалу, да вас не "
-"питају за корисничко име сваки пут."
+msgid "Optional. Used by portals that ask for credentials on the terminal, so you are not asked for the username every time."
+msgstr "Необавезно. Користе га портали који траже акредитиве у терминалу, да вас не питају за корисничко име сваки пут."
 
 #: rc.cpp
 #, kde-format
 msgid "Optional. Used by the \"Username and password\" authentication."
-msgstr ""
-"Необавезно. Користи се за потврду идентитета „Корисничко име и лозинка“."
+msgstr "Необавезно. Користи се за потврду идентитета „Корисничко име и лозинка“."
 
 #: gpclientauthwidget.cpp
 #, kde-format
@@ -393,17 +252,11 @@ msgstr "Адреса портала или мрежног пролаза:"
 #: rc.cpp
 #, kde-format
 msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by "
-"default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and "
-"switch this setting to \"Always on\" afterwards, so the failed first attempt "
-"does not repeat."
+"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
+"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
 msgstr ""
-"Портали са старим TLS стеком захтевају поновно преговарање које OpenSSL 3 "
-"подразумевано одбија.\n"
-"Аутоматски: једном покушај поново са заобилазним решењем када портал то "
-"захтева, а затим пребаци ово подешавање на „Увек укључено“, да се неуспели "
-"први покушај не понавља."
+"Портали са старим TLS стеком захтевају поновно преговарање које OpenSSL 3 подразумевано одбија.\n"
+"Аутоматски: једном покушај поново са заобилазним решењем када портал то захтева, а затим пребаци ово подешавање на „Увек укључено“, да се неуспели први покушај не понавља."
 
 #: rc.cpp
 #, kde-format
@@ -412,45 +265,14 @@ msgstr "Жељени мрежни пролаз:"
 
 #: rc.cpp
 #, kde-format
-msgid "Private key:"
-msgstr "Приватни кључ:"
-
-#: rc.cpp
-#, kde-format
 msgid ""
-"Recommended: Leave empty to use DNS servers from VPN with automatic split "
-"DNS configuration.\n"
-"Split DNS allows resolving VPN-specific domains through VPN DNS while using "
-"local DNS for other domains.\n"
-"Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to "
-"use custom DNS instead."
+"Recommended: Leave empty to use DNS servers from VPN with automatic split DNS configuration.\n"
+"Split DNS allows resolving VPN-specific domains through VPN DNS while using local DNS for other domains.\n"
+"Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to use custom DNS instead."
 msgstr ""
-"Препоручено: оставите празно да се користе DNS сервери из VPN-а са "
-"аутоматском split DNS подешавањем.\n"
-"Split DNS омогућава разрешавање домена специфичних за VPN преко VPN DNS-а, "
-"док се за остале домене користи локални DNS.\n"
-"Преписивање: унесите DNS сервере раздвојене тачком и зарезом (нпр. "
-"8.8.8.8;8.8.4.4) да се уместо тога користи сопствени DNS."
-
-#: rc.cpp
-#, kde-format
-msgid "SAML login:"
-msgstr "SAML пријава:"
-
-#: gpclientauthwidget.cpp
-#, kde-format
-msgid "Signing in…"
-msgstr "Пријављивање…"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "The connection \"%1\" is not saved in NetworkManager"
-msgstr "Веза \"%1\" није сачувана у NetworkManager-у"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "The file is not a GlobalProtect VPN connection"
-msgstr "Датотека није GlobalProtect VPN веза"
+"Препоручено: оставите празно да се користе DNS сервери из VPN-а са аутоматском split DNS подешавањем.\n"
+"Split DNS омогућава разрешавање домена специфичних за VPN преко VPN DNS-а, док се за остале домене користи локални DNS.\n"
+"Преписивање: унесите DNS сервере раздвојене тачком и зарезом (нпр. 8.8.8.8;8.8.4.4) да се уместо тога користи сопствени DNS."
 
 #: gpclientauthwidget.cpp
 #, kde-format
@@ -475,24 +297,11 @@ msgstr "Корисничко име:"
 #: rc.cpp
 #, kde-format
 msgid ""
-"Where the browser login runs: in the service, or in the login dialog (in "
-"your session)."
+"Which gateway to connect to. The list is filled in after the first successful connection.\n"
+"If the chosen gateway is not offered by the portal any more, the first proposal is used instead."
 msgstr ""
-"Где се извршава пријава преко прегледача: у услузи или у дијалогу за пријаву "
-"(у вашој сесији)."
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Which gateway to connect to. The list is filled in after the first "
-"successful connection.\n"
-"If the chosen gateway is not offered by the portal any more, the first "
-"proposal is used instead."
-msgstr ""
-"Са којим мрежним пролазом се повезати. Списак се попуњава након првог "
-"успешног повезивања.\n"
-"Ако изабрани мрежни пролаз портал више не нуди, уместо њега се користи први "
-"предлог."
+"Са којим мрежним пролазом се повезати. Списак се попуњава након првог успешног повезивања.\n"
+"Ако изабрани мрежни пролаз портал више не нуди, уместо њега се користи први предлог."
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -501,17 +310,33 @@ msgstr "Windows"
 
 #: gpclientui.cpp
 #, kde-format
-msgid ""
-"browser must be a name, a command name or an absolute path without spaces"
-msgstr "прегледач мора бити име, име наредбе или апсолутна путања без размака"
+msgid "os must be Linux, Windows, or Mac"
+msgstr "os мора бити Linux, Windows или Mac"
+
+#: rc.cpp
+#, kde-format
+msgid "vpn.company.com"
+msgstr "vpn.company.com"
 
 #: gpclientui.cpp
 #, kde-format
-msgid ""
-"dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
-msgstr ""
-"dns мора бити IPv4 или IPv6 адресе раздвојене зарезима, тачкама и зарезима "
-"или размацима"
+msgid "Cannot export the connection: %1"
+msgstr "Није могуће извести везу: %1"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "Cannot import the connection: %1"
+msgstr "Није могуће увести везу: %1"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "The connection \"%1\" is not saved in NetworkManager"
+msgstr "Веза \"%1\" није сачувана у NetworkManager-у"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "The file is not a GlobalProtect VPN connection"
+msgstr "Датотека није GlobalProtect VPN веза"
 
 #: gpclientui.cpp
 #, kde-format
@@ -521,19 +346,96 @@ msgstr "мрежни пролаз је обавезан"
 #: gpclientui.cpp
 #, kde-format
 msgid "gateway must not start with '-' or contain spaces or control characters"
-msgstr ""
-"мрежни пролаз не сме почињати са „-“ нити садржати размаке или контролне "
-"знакове"
+msgstr "мрежни пролаз не сме почињати са „-“ нити садржати размаке или контролне знакове"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "username must not start with '-' or contain control characters"
+msgstr "корисничко име не сме почињати са „-“ нити садржати контролне знакове"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "browser must be a name, a command name or an absolute path without spaces"
+msgstr "прегледач мора бити име, име наредбе или апсолутна путања без размака"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
+msgstr "dns мора бити IPv4 или IPv6 адресе раздвојене зарезима, тачкама и зарезима или размацима"
 
 #: gpclientui.cpp
 #, kde-format
 msgid "hip-script must be an absolute path"
 msgstr "hip-script мора бити апсолутна путања"
 
-#: gpclientui.cpp
+#: rc.cpp
 #, kde-format
-msgid "os must be Linux, Windows, or Mac"
-msgstr "os мора бити Linux, Windows или Mac"
+msgid "SAML login:"
+msgstr "SAML пријава:"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "In the service (default)"
+msgstr "У услузи (подразумевано)"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "In the login dialog"
+msgstr "У дијалогу за пријаву"
+
+#: rc.cpp
+#, kde-format
+msgid "Where the browser login runs: in the service, or in the login dialog (in your session)."
+msgstr "Где се извршава пријава преко прегледача: у услузи или у дијалогу за пријаву (у вашој сесији)."
+
+#: gpclientauthwidget.cpp
+#, kde-format
+msgid "Signing in…"
+msgstr "Пријављивање…"
+
+#: gpclientauthwidget.cpp
+#, kde-format
+msgid "Certificate passphrase"
+msgstr "Лозинка сертификата"
+
+#: rc.cpp
+#, kde-format
+msgid "Certificate passphrase:"
+msgstr "Лозинка сертификата:"
+
+#: rc.cpp
+#, kde-format
+msgid "Client certificate:"
+msgstr "Клијентски сертификат:"
+
+#: rc.cpp
+#, kde-format
+msgid "Empty: no client certificate"
+msgstr "Празно: без клијентског сертификата"
+
+#: rc.cpp
+#, kde-format
+msgid "Empty: the key is in the certificate file"
+msgstr "Празно: кључ је у датотеци сертификата"
+
+#: rc.cpp
+#, kde-format
+msgid ""
+"Optional absolute path to the client certificate file (PEM or PKCS#12), "
+"owned by your desktop user."
+msgstr "Необавезна апсолутна путања до датотеке клијентског сертификата (PEM или PKCS#12), чији власник мора бити корисник радне површи."
+
+#: rc.cpp
+#, kde-format
+msgid ""
+"Optional absolute path to the private key file (PEM), owned by your "
+"desktop user. Ignored without a client certificate."
+msgstr "Необавезна апсолутна путања до датотеке приватног кључа (PEM), чији власник мора бити корисник радне површи. Занемарује се без клијентског сертификата."
+
+#: rc.cpp
+#, kde-format
+msgid "Private key:"
+msgstr "Приватни кључ:"
 
 #: gpclientui.cpp
 #, kde-format
@@ -545,12 +447,32 @@ msgstr "usercert мора бити апсолутна путања"
 msgid "userkey must be an absolute path"
 msgstr "userkey мора бити апсолутна путања"
 
-#: gpclientui.cpp
+#: gpclientwidget.cpp
 #, kde-format
-msgid "username must not start with '-' or contain control characters"
-msgstr "корисничко име не сме почињати са „-“ нити садржати контролне знакове"
+msgid "Choose a file"
+msgstr "Изабери датотеку"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the client certificate"
+msgstr "Изабери сертификат клијента"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the private key"
+msgstr "Изабери приватни кључ"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the HIP script"
+msgstr "Изабери HIP скрипту"
 
 #: rc.cpp
 #, kde-format
-msgid "vpn.company.com"
-msgstr "vpn.company.com"
+msgid "Let NetworkManager set the routes and DNS (experimental)"
+msgstr "Нека NetworkManager подеси руте и DNS (експериментално)"
+
+#: rc.cpp
+#, kde-format
+msgid "NetworkManager configures the tunnel's routes, DNS and default route from what the gateway sends, instead of vpnc-script. Routes the gateway excludes from the tunnel are ignored."
+msgstr "NetworkManager подешава руте, DNS и подразумевану руту тунела на основу онога што шаље мрежни пролаз, уместо vpnc-script. Руте које мрежни пролаз изузима из тунела се занемарују."

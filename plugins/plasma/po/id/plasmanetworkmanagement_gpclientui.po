@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasmanetworkmanagement_gpclientui\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-12-17 15:59+0100\n"
+"POT-Creation-Date: 2026-12-17 16:13+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Indonesian\n"
@@ -36,12 +36,10 @@ msgstr "Alamat adalah gateway (lewati portal)"
 #, kde-format
 msgid ""
 "Address of the GlobalProtect portal (e.g. vpn.company.com).\n"
-"If your organisation gave you a gateway address instead, also tick \"Address "
-"is a gateway\" below."
+"If your organisation gave you a gateway address instead, also tick \"Address is a gateway\" below."
 msgstr ""
 "Alamat portal GlobalProtect (mis. vpn.company.com).\n"
-"Jika organisasi Anda memberi alamat gateway, centang juga “Alamat adalah "
-"gateway” di bawah."
+"Jika organisasi Anda memberi alamat gateway, centang juga “Alamat adalah gateway” di bawah."
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -53,7 +51,7 @@ msgstr "Selalu aktif"
 msgid "Authentication:"
 msgstr "Autentikasi:"
 
-#: rc.cpp gpclientwidget.cpp
+#: rc.cpp
 #, kde-format
 msgid "Automatic"
 msgstr "Otomatis"
@@ -71,12 +69,10 @@ msgstr "Peramban (SAML, passkey, 2FA)"
 #: rc.cpp
 #, kde-format
 msgid ""
-"Browser used for SAML/2FA authentication. \"edge\" is the best tested "
-"option; \"default\" uses your desktop's default browser.\n"
+"Browser used for SAML/2FA authentication. \"edge\" is the best tested option; \"default\" uses your desktop's default browser.\n"
 "Select 'Custom...' to give the full path to your own executable."
 msgstr ""
-"Peramban yang dipakai untuk autentikasi SAML/2FA. “edge” adalah opsi yang "
-"paling banyak diuji; “default” memakai peramban bawaan desktop Anda.\n"
+"Peramban yang dipakai untuk autentikasi SAML/2FA. “edge” adalah opsi yang paling banyak diuji; “default” memakai peramban bawaan desktop Anda.\n"
 "Pilih “Khusus...” untuk memberi path lengkap ke executable Anda sendiri."
 
 #: rc.cpp
@@ -88,57 +84,10 @@ msgstr "Peramban:"
 #, kde-format
 msgid ""
 "Browser: the portal opens a browser window for single sign-on (default).\n"
-"Username and password: the portal asks on the terminal - the credentials and "
-"any token are requested in a dialog instead."
+"Username and password: the portal asks on the terminal - the credentials and any token are requested in a dialog instead."
 msgstr ""
 "Peramban: portal membuka jendela peramban untuk single sign-on (bawaan).\n"
-"Nama pengguna dan kata sandi: portal bertanya di terminal - sebagai "
-"gantinya, kredensial dan token apa pun diminta dalam dialog."
-
-#: gpclientui.cpp
-#, kde-format
-msgid "Cannot export the connection: %1"
-msgstr "Tidak dapat mengekspor koneksi: %1"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "Cannot import the connection: %1"
-msgstr "Tidak dapat mengimpor koneksi: %1"
-
-#: gpclientauthwidget.cpp
-#, kde-format
-msgid "Certificate passphrase"
-msgstr "Frasa sandi sertifikat"
-
-#: rc.cpp
-#, kde-format
-msgid "Certificate passphrase:"
-msgstr "Frasa sandi sertifikat:"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose a file"
-msgstr "Pilih berkas"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the HIP script"
-msgstr "Pilih skrip HIP"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the client certificate"
-msgstr "Pilih sertifikat klien"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the private key"
-msgstr "Pilih kunci pribadi"
-
-#: rc.cpp
-#, kde-format
-msgid "Client certificate:"
-msgstr "Sertifikat klien:"
+"Nama pengguna dan kata sandi: portal bertanya di terminal - sebagai gantinya, kredensial dan token apa pun diminta dalam dialog."
 
 #: rc.cpp
 #, kde-format
@@ -162,23 +111,8 @@ msgstr "Kosong: laporan HIP bawaan"
 
 #: rc.cpp
 #, kde-format
-msgid "Empty: no client certificate"
-msgstr "Kosong: tanpa sertifikat klien"
-
-#: rc.cpp
-#, kde-format
-msgid "Empty: the key is in the certificate file"
-msgstr "Kosong: kunci ada di berkas sertifikat"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Enable HIP (Host Integrity Protection) to send host information to the VPN "
-"gateway. This is required by some organizations for security compliance."
-msgstr ""
-"Aktifkan HIP (Host Integrity Protection) untuk mengirim informasi host ke "
-"gateway VPN. Ini diwajibkan oleh sebagian organisasi untuk kepatuhan "
-"keamanan."
+msgid "Enable HIP (Host Integrity Protection) to send host information to the VPN gateway. This is required by some organizations for security compliance."
+msgstr "Aktifkan HIP (Host Integrity Protection) untuk mengirim informasi host ke gateway VPN. Ini diwajibkan oleh sebagian organisasi untuk kepatuhan keamanan."
 
 #: rc.cpp
 #, kde-format
@@ -189,12 +123,10 @@ msgstr "Aktifkan Host Integrity Protection (HIP)"
 #, kde-format
 msgid ""
 "Enable when the address above is a gateway rather than a portal.\n"
-"Without this the portal workflow is tried first, which can make you "
-"authenticate twice."
+"Without this the portal workflow is tried first, which can make you authenticate twice."
 msgstr ""
 "Aktifkan jika alamat di atas adalah gateway, bukan portal.\n"
-"Tanpa ini alur portal dicoba lebih dulu, sehingga Anda mungkin harus "
-"mengautentikasi dua kali."
+"Tanpa ini alur portal dicoba lebih dulu, sehingga Anda mungkin harus mengautentikasi dua kali."
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -219,29 +151,11 @@ msgstr "HIP:"
 #: rc.cpp
 #, kde-format
 msgid ""
-"How long NetworkManager waits for the VPN to connect, including the login in "
-"the browser (vpn.timeout).\n"
-"0 uses the NetworkManager default, usually 60 s - often too short for a SAML "
-"login with MFA. A new connection with browser authentication starts with 360 "
-"s. While a connection has no timeout of its own (0) and you have not changed "
-"this field, choosing browser authentication sets 360 s."
+"How long NetworkManager waits for the VPN to connect, including the login in the browser (vpn.timeout).\n"
+"0 uses the NetworkManager default, usually 60 s - often too short for a SAML login with MFA. A new connection with browser authentication starts with 360 s. While a connection has no timeout of its own (0) and you have not changed this field, choosing browser authentication sets 360 s."
 msgstr ""
-"Berapa lama NetworkManager menunggu VPN terhubung, termasuk login di "
-"peramban (vpn.timeout).\n"
-"0 memakai bawaan NetworkManager, biasanya 60 s - sering terlalu singkat "
-"untuk login SAML dengan MFA. Koneksi baru dengan autentikasi peramban "
-"dimulai dengan 360 s. Selama koneksi tidak punya batas waktu sendiri (0) dan "
-"Anda belum mengubah kolom ini, memilih autentikasi peramban menetapkan 360 s."
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "In the login dialog"
-msgstr "Di dialog login"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "In the service (default)"
-msgstr "Di layanan (default)"
+"Berapa lama NetworkManager menunggu VPN terhubung, termasuk login di peramban (vpn.timeout).\n"
+"0 memakai bawaan NetworkManager, biasanya 60 s - sering terlalu singkat untuk login SAML dengan MFA. Koneksi baru dengan autentikasi peramban dimulai dengan 360 s. Selama koneksi tidak punya batas waktu sendiri (0) dan Anda belum mengubah kolom ini, memilih autentikasi peramban menetapkan 360 s."
 
 #: rc.cpp
 #, kde-format
@@ -252,11 +166,6 @@ msgstr "Kosongkan untuk DNS VPN otomatis (disarankan)"
 #, kde-format
 msgid "Legacy TLS renegotiation:"
 msgstr "Renegosiasi TLS lama:"
-
-#: rc.cpp
-#, kde-format
-msgid "Let NetworkManager set the routes and DNS (experimental)"
-msgstr "Biarkan NetworkManager mengatur rute dan DNS (eksperimental)"
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -277,29 +186,12 @@ msgstr "Mac"
 #, kde-format
 msgid ""
 "Maximum size of a packet in the tunnel.\n"
-"Automatic (0): openconnect picks the value. Lowering it (for example to "
-"1300-1400) may help when the tunnel falls back from ESP to HTTPS with "
-"\"Message too long\".\n"
-"It has an effect only when the gateway sends no MTU of its own. Values from "
-"1 to 575 are saved as 576, the lowest value that is used."
+"Automatic (0): openconnect picks the value. Lowering it (for example to 1300-1400) may help when the tunnel falls back from ESP to HTTPS with \"Message too long\".\n"
+"It has an effect only when the gateway sends no MTU of its own. Values from 1 to 575 are saved as 576, the lowest value that is used."
 msgstr ""
 "Ukuran maksimum paket di dalam tunnel.\n"
-"Otomatis (0): openconnect memilih nilainya. Menurunkannya (misalnya ke "
-"1300-1400) dapat membantu saat tunnel beralih dari ESP ke HTTPS dengan "
-"“Message too long”.\n"
-"Hanya berpengaruh jika gateway tidak mengirim MTU sendiri. Nilai 1 sampai "
-"575 disimpan sebagai 576, nilai terendah yang dipakai."
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"NetworkManager configures the tunnel's routes, DNS and default route from "
-"what the gateway sends, instead of vpnc-script. Routes the gateway excludes "
-"from the tunnel are ignored."
-msgstr ""
-"NetworkManager mengonfigurasi rute, DNS, dan rute bawaan terowongan dari "
-"data yang dikirim gateway, sebagai ganti vpnc-script. Rute yang dikecualikan "
-"gateway dari terowongan diabaikan."
+"Otomatis (0): openconnect memilih nilainya. Menurunkannya (misalnya ke 1300-1400) dapat membantu saat tunnel beralih dari ESP ke HTTPS dengan “Message too long”.\n"
+"Hanya berpengaruh jika gateway tidak mengirim MTU sendiri. Nilai 1 sampai 575 disimpan sebagai 576, nilai terendah yang dipakai."
 
 #: rc.cpp
 #, kde-format
@@ -324,53 +216,23 @@ msgstr "Opsional"
 #: rc.cpp
 #, kde-format
 msgid ""
-"Optional absolute path to a custom HIP executable, passed to gpclient as --"
-"hip=<path>.\n"
-"The service runs it as root: it must be a root-owned file that is not "
-"writable by group or others, in root-owned directories that are not writable "
-"by group or others. Otherwise the connection fails.\n"
+"Optional absolute path to a custom HIP executable, passed to gpclient as --hip=<path>.\n"
+"The service runs it as root: it must be a root-owned file that is not writable by group or others, in root-owned directories that are not writable by group or others. Otherwise the connection fails.\n"
 "Ignored when HIP is off."
 msgstr ""
-"Opsional. Path absolut ke executable HIP khusus, diteruskan ke gpclient "
-"sebagai --hip=<path>.\n"
-"Layanan menjalankannya sebagai root: harus berupa berkas milik root yang "
-"tidak dapat ditulis oleh grup atau pihak lain, di direktori milik root yang "
-"tidak dapat ditulis oleh grup atau pihak lain. Jika tidak, koneksi gagal.\n"
+"Opsional. Path absolut ke executable HIP khusus, diteruskan ke gpclient sebagai --hip=<path>.\n"
+"Layanan menjalankannya sebagai root: harus berupa berkas milik root yang tidak dapat ditulis oleh grup atau pihak lain, di direktori milik root yang tidak dapat ditulis oleh grup atau pihak lain. Jika tidak, koneksi gagal.\n"
 "Diabaikan saat HIP nonaktif."
 
 #: rc.cpp
 #, kde-format
-msgid ""
-"Optional absolute path to the client certificate file (PEM or PKCS#12), "
-"owned by your desktop user."
-msgstr ""
-"Path absolut opsional ke berkas sertifikat klien (PEM atau PKCS#12), yang "
-"harus dimiliki oleh pengguna desktop."
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Optional absolute path to the private key file (PEM), owned by your desktop "
-"user. Ignored without a client certificate."
-msgstr ""
-"Path absolut opsional ke berkas kunci privat (PEM), yang harus dimiliki oleh "
-"pengguna desktop. Diabaikan tanpa sertifikat klien."
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Optional. Used by portals that ask for credentials on the terminal, so you "
-"are not asked for the username every time."
-msgstr ""
-"Opsional. Dipakai oleh portal yang meminta kredensial di terminal, agar Anda "
-"tidak ditanya nama pengguna setiap kali."
+msgid "Optional. Used by portals that ask for credentials on the terminal, so you are not asked for the username every time."
+msgstr "Opsional. Dipakai oleh portal yang meminta kredensial di terminal, agar Anda tidak ditanya nama pengguna setiap kali."
 
 #: rc.cpp
 #, kde-format
 msgid "Optional. Used by the \"Username and password\" authentication."
-msgstr ""
-"Opsional. Dipakai oleh autentikasi “Nama pengguna dan kata sandi (token "
-"RSA)”."
+msgstr "Opsional. Dipakai oleh autentikasi “Nama pengguna dan kata sandi (token RSA)”."
 
 #: gpclientauthwidget.cpp
 #, kde-format
@@ -390,17 +252,11 @@ msgstr "Alamat portal atau gateway:"
 #: rc.cpp
 #, kde-format
 msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by "
-"default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and "
-"switch this setting to \"Always on\" afterwards, so the failed first attempt "
-"does not repeat."
+"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
+"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
 msgstr ""
-"Portal dengan stack TLS lama memerlukan renegosiasi yang ditolak OpenSSL 3 "
-"secara bawaan.\n"
-"Otomatis: coba lagi sekali dengan solusi sementara saat portal memintanya, "
-"lalu ubah pengaturan ini ke “Selalu aktif”, agar percobaan pertama yang "
-"gagal tidak berulang."
+"Portal dengan stack TLS lama memerlukan renegosiasi yang ditolak OpenSSL 3 secara bawaan.\n"
+"Otomatis: coba lagi sekali dengan solusi sementara saat portal memintanya, lalu ubah pengaturan ini ke “Selalu aktif”, agar percobaan pertama yang gagal tidak berulang."
 
 #: rc.cpp
 #, kde-format
@@ -409,45 +265,14 @@ msgstr "Gateway pilihan:"
 
 #: rc.cpp
 #, kde-format
-msgid "Private key:"
-msgstr "Kunci privat:"
-
-#: rc.cpp
-#, kde-format
 msgid ""
-"Recommended: Leave empty to use DNS servers from VPN with automatic split "
-"DNS configuration.\n"
-"Split DNS allows resolving VPN-specific domains through VPN DNS while using "
-"local DNS for other domains.\n"
-"Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to "
-"use custom DNS instead."
+"Recommended: Leave empty to use DNS servers from VPN with automatic split DNS configuration.\n"
+"Split DNS allows resolving VPN-specific domains through VPN DNS while using local DNS for other domains.\n"
+"Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to use custom DNS instead."
 msgstr ""
-"Disarankan: kosongkan untuk memakai server DNS dari VPN dengan konfigurasi "
-"split DNS otomatis.\n"
-"Split DNS memungkinkan domain khusus VPN diselesaikan lewat DNS VPN, "
-"sementara domain lain memakai DNS lokal.\n"
-"Timpa: masukkan server DNS yang dipisahkan titik koma (mis. 8.8.8.8;8.8.4.4) "
-"untuk memakai DNS khusus."
-
-#: rc.cpp
-#, kde-format
-msgid "SAML login:"
-msgstr "Login SAML:"
-
-#: gpclientauthwidget.cpp
-#, kde-format
-msgid "Signing in…"
-msgstr "Sedang masuk…"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "The connection \"%1\" is not saved in NetworkManager"
-msgstr "Koneksi \"%1\" tidak disimpan di NetworkManager"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "The file is not a GlobalProtect VPN connection"
-msgstr "Berkas ini bukan koneksi VPN GlobalProtect"
+"Disarankan: kosongkan untuk memakai server DNS dari VPN dengan konfigurasi split DNS otomatis.\n"
+"Split DNS memungkinkan domain khusus VPN diselesaikan lewat DNS VPN, sementara domain lain memakai DNS lokal.\n"
+"Timpa: masukkan server DNS yang dipisahkan titik koma (mis. 8.8.8.8;8.8.4.4) untuk memakai DNS khusus."
 
 #: gpclientauthwidget.cpp
 #, kde-format
@@ -472,24 +297,11 @@ msgstr "Nama pengguna:"
 #: rc.cpp
 #, kde-format
 msgid ""
-"Where the browser login runs: in the service, or in the login dialog (in "
-"your session)."
+"Which gateway to connect to. The list is filled in after the first successful connection.\n"
+"If the chosen gateway is not offered by the portal any more, the first proposal is used instead."
 msgstr ""
-"Tempat login browser berjalan: di layanan atau di dialog login (di sesi "
-"Anda)."
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Which gateway to connect to. The list is filled in after the first "
-"successful connection.\n"
-"If the chosen gateway is not offered by the portal any more, the first "
-"proposal is used instead."
-msgstr ""
-"Gateway yang akan dihubungi. Daftar terisi setelah koneksi pertama yang "
-"berhasil.\n"
-"Jika gateway yang dipilih tidak lagi ditawarkan portal, usulan pertama "
-"dipakai."
+"Gateway yang akan dihubungi. Daftar terisi setelah koneksi pertama yang berhasil.\n"
+"Jika gateway yang dipilih tidak lagi ditawarkan portal, usulan pertama dipakai."
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -498,18 +310,33 @@ msgstr "Windows"
 
 #: gpclientui.cpp
 #, kde-format
-msgid ""
-"browser must be a name, a command name or an absolute path without spaces"
-msgstr ""
-"browser harus berupa nama, nama perintah, atau path absolut tanpa spasi"
+msgid "os must be Linux, Windows, or Mac"
+msgstr "os harus berupa Linux, Windows, atau Mac"
+
+#: rc.cpp
+#, kde-format
+msgid "vpn.company.com"
+msgstr "vpn.company.com"
 
 #: gpclientui.cpp
 #, kde-format
-msgid ""
-"dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
-msgstr ""
-"dns harus berupa alamat IPv4 atau IPv6 yang dipisahkan koma, titik koma, "
-"atau spasi"
+msgid "Cannot export the connection: %1"
+msgstr "Tidak dapat mengekspor koneksi: %1"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "Cannot import the connection: %1"
+msgstr "Tidak dapat mengimpor koneksi: %1"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "The connection \"%1\" is not saved in NetworkManager"
+msgstr "Koneksi \"%1\" tidak disimpan di NetworkManager"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "The file is not a GlobalProtect VPN connection"
+msgstr "Berkas ini bukan koneksi VPN GlobalProtect"
 
 #: gpclientui.cpp
 #, kde-format
@@ -519,18 +346,96 @@ msgstr "gateway wajib diisi"
 #: gpclientui.cpp
 #, kde-format
 msgid "gateway must not start with '-' or contain spaces or control characters"
-msgstr ""
-"gateway tidak boleh diawali '-' atau berisi spasi atau karakter kontrol"
+msgstr "gateway tidak boleh diawali '-' atau berisi spasi atau karakter kontrol"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "username must not start with '-' or contain control characters"
+msgstr "username tidak boleh diawali '-' atau berisi karakter kontrol"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "browser must be a name, a command name or an absolute path without spaces"
+msgstr "browser harus berupa nama, nama perintah, atau path absolut tanpa spasi"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
+msgstr "dns harus berupa alamat IPv4 atau IPv6 yang dipisahkan koma, titik koma, atau spasi"
 
 #: gpclientui.cpp
 #, kde-format
 msgid "hip-script must be an absolute path"
 msgstr "hip-script harus berupa path absolut"
 
-#: gpclientui.cpp
+#: rc.cpp
 #, kde-format
-msgid "os must be Linux, Windows, or Mac"
-msgstr "os harus berupa Linux, Windows, atau Mac"
+msgid "SAML login:"
+msgstr "Login SAML:"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "In the service (default)"
+msgstr "Di layanan (default)"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "In the login dialog"
+msgstr "Di dialog login"
+
+#: rc.cpp
+#, kde-format
+msgid "Where the browser login runs: in the service, or in the login dialog (in your session)."
+msgstr "Tempat login browser berjalan: di layanan atau di dialog login (di sesi Anda)."
+
+#: gpclientauthwidget.cpp
+#, kde-format
+msgid "Signing in…"
+msgstr "Sedang masuk…"
+
+#: gpclientauthwidget.cpp
+#, kde-format
+msgid "Certificate passphrase"
+msgstr "Frasa sandi sertifikat"
+
+#: rc.cpp
+#, kde-format
+msgid "Certificate passphrase:"
+msgstr "Frasa sandi sertifikat:"
+
+#: rc.cpp
+#, kde-format
+msgid "Client certificate:"
+msgstr "Sertifikat klien:"
+
+#: rc.cpp
+#, kde-format
+msgid "Empty: no client certificate"
+msgstr "Kosong: tanpa sertifikat klien"
+
+#: rc.cpp
+#, kde-format
+msgid "Empty: the key is in the certificate file"
+msgstr "Kosong: kunci ada di berkas sertifikat"
+
+#: rc.cpp
+#, kde-format
+msgid ""
+"Optional absolute path to the client certificate file (PEM or PKCS#12), "
+"owned by your desktop user."
+msgstr "Path absolut opsional ke berkas sertifikat klien (PEM atau PKCS#12), yang harus dimiliki oleh pengguna desktop."
+
+#: rc.cpp
+#, kde-format
+msgid ""
+"Optional absolute path to the private key file (PEM), owned by your "
+"desktop user. Ignored without a client certificate."
+msgstr "Path absolut opsional ke berkas kunci privat (PEM), yang harus dimiliki oleh pengguna desktop. Diabaikan tanpa sertifikat klien."
+
+#: rc.cpp
+#, kde-format
+msgid "Private key:"
+msgstr "Kunci privat:"
 
 #: gpclientui.cpp
 #, kde-format
@@ -542,12 +447,32 @@ msgstr "usercert harus berupa path absolut"
 msgid "userkey must be an absolute path"
 msgstr "userkey harus berupa path absolut"
 
-#: gpclientui.cpp
+#: gpclientwidget.cpp
 #, kde-format
-msgid "username must not start with '-' or contain control characters"
-msgstr "username tidak boleh diawali '-' atau berisi karakter kontrol"
+msgid "Choose a file"
+msgstr "Pilih berkas"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the client certificate"
+msgstr "Pilih sertifikat klien"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the private key"
+msgstr "Pilih kunci pribadi"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the HIP script"
+msgstr "Pilih skrip HIP"
 
 #: rc.cpp
 #, kde-format
-msgid "vpn.company.com"
-msgstr "vpn.company.com"
+msgid "Let NetworkManager set the routes and DNS (experimental)"
+msgstr "Biarkan NetworkManager mengatur rute dan DNS (eksperimental)"
+
+#: rc.cpp
+#, kde-format
+msgid "NetworkManager configures the tunnel's routes, DNS and default route from what the gateway sends, instead of vpnc-script. Routes the gateway excludes from the tunnel are ignored."
+msgstr "NetworkManager mengonfigurasi rute, DNS, dan rute bawaan terowongan dari data yang dikirim gateway, sebagai ganti vpnc-script. Rute yang dikecualikan gateway dari terowongan diabaikan."

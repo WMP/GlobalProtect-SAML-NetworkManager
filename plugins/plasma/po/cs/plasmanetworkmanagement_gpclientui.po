@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasmanetworkmanagement_gpclientui\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-12-17 15:59+0100\n"
+"POT-Creation-Date: 2026-12-17 16:13+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Czech\n"
@@ -36,12 +36,10 @@ msgstr "Adresa je brána (přeskočit portál)"
 #, kde-format
 msgid ""
 "Address of the GlobalProtect portal (e.g. vpn.company.com).\n"
-"If your organisation gave you a gateway address instead, also tick \"Address "
-"is a gateway\" below."
+"If your organisation gave you a gateway address instead, also tick \"Address is a gateway\" below."
 msgstr ""
 "Adresa portálu GlobalProtect (např. vpn.company.com).\n"
-"Pokud vám organizace dala místo toho adresu brány, zaškrtněte níže také "
-"„Adresa je brána“."
+"Pokud vám organizace dala místo toho adresu brány, zaškrtněte níže také „Adresa je brána“."
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -53,7 +51,7 @@ msgstr "Vždy zapnuto"
 msgid "Authentication:"
 msgstr "Ověření:"
 
-#: rc.cpp gpclientwidget.cpp
+#: rc.cpp
 #, kde-format
 msgid "Automatic"
 msgstr "Automaticky"
@@ -71,14 +69,11 @@ msgstr "Prohlížeč (SAML, passkey, 2FA)"
 #: rc.cpp
 #, kde-format
 msgid ""
-"Browser used for SAML/2FA authentication. \"edge\" is the best tested "
-"option; \"default\" uses your desktop's default browser.\n"
+"Browser used for SAML/2FA authentication. \"edge\" is the best tested option; \"default\" uses your desktop's default browser.\n"
 "Select 'Custom...' to give the full path to your own executable."
 msgstr ""
-"Prohlížeč používaný pro ověření SAML/2FA. „edge“ je nejlépe otestovaná "
-"možnost; „default“ používá výchozí prohlížeč vašeho prostředí.\n"
-"Vyberte „Vlastní...“ a zadejte úplnou cestu ke svému vlastnímu spustitelnému "
-"souboru."
+"Prohlížeč používaný pro ověření SAML/2FA. „edge“ je nejlépe otestovaná možnost; „default“ používá výchozí prohlížeč vašeho prostředí.\n"
+"Vyberte „Vlastní...“ a zadejte úplnou cestu ke svému vlastnímu spustitelnému souboru."
 
 #: rc.cpp
 #, kde-format
@@ -89,57 +84,10 @@ msgstr "Prohlížeč:"
 #, kde-format
 msgid ""
 "Browser: the portal opens a browser window for single sign-on (default).\n"
-"Username and password: the portal asks on the terminal - the credentials and "
-"any token are requested in a dialog instead."
+"Username and password: the portal asks on the terminal - the credentials and any token are requested in a dialog instead."
 msgstr ""
 "Prohlížeč: portál otevře okno prohlížeče pro jednotné přihlášení (výchozí).\n"
-"Uživatelské jméno a heslo: portál se ptá v terminálu – přihlašovací údaje a "
-"případný token se místo toho vyžádají v dialogu."
-
-#: gpclientui.cpp
-#, kde-format
-msgid "Cannot export the connection: %1"
-msgstr "Připojení nelze exportovat: %1"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "Cannot import the connection: %1"
-msgstr "Připojení nelze importovat: %1"
-
-#: gpclientauthwidget.cpp
-#, kde-format
-msgid "Certificate passphrase"
-msgstr "Heslo certifikátu"
-
-#: rc.cpp
-#, kde-format
-msgid "Certificate passphrase:"
-msgstr "Heslo certifikátu:"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose a file"
-msgstr "Vybrat soubor"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the HIP script"
-msgstr "Vyberte skript HIP"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the client certificate"
-msgstr "Vyberte klientský certifikát"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the private key"
-msgstr "Vyberte soukromý klíč"
-
-#: rc.cpp
-#, kde-format
-msgid "Client certificate:"
-msgstr "Klientský certifikát:"
+"Uživatelské jméno a heslo: portál se ptá v terminálu – přihlašovací údaje a případný token se místo toho vyžádají v dialogu."
 
 #: rc.cpp
 #, kde-format
@@ -163,23 +111,8 @@ msgstr "Prázdné: vestavěná zpráva HIP"
 
 #: rc.cpp
 #, kde-format
-msgid "Empty: no client certificate"
-msgstr "Prázdné: bez klientského certifikátu"
-
-#: rc.cpp
-#, kde-format
-msgid "Empty: the key is in the certificate file"
-msgstr "Prázdné: klíč je v souboru certifikátu"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Enable HIP (Host Integrity Protection) to send host information to the VPN "
-"gateway. This is required by some organizations for security compliance."
-msgstr ""
-"Zapněte HIP (Host Integrity Protection), aby se informace o hostiteli "
-"odesílaly bráně VPN. Některé organizace to vyžadují pro soulad s "
-"bezpečnostními pravidly."
+msgid "Enable HIP (Host Integrity Protection) to send host information to the VPN gateway. This is required by some organizations for security compliance."
+msgstr "Zapněte HIP (Host Integrity Protection), aby se informace o hostiteli odesílaly bráně VPN. Některé organizace to vyžadují pro soulad s bezpečnostními pravidly."
 
 #: rc.cpp
 #, kde-format
@@ -190,12 +123,10 @@ msgstr "Zapnout Host Integrity Protection (HIP)"
 #, kde-format
 msgid ""
 "Enable when the address above is a gateway rather than a portal.\n"
-"Without this the portal workflow is tried first, which can make you "
-"authenticate twice."
+"Without this the portal workflow is tried first, which can make you authenticate twice."
 msgstr ""
 "Zapněte, pokud je adresa výše brána, a ne portál.\n"
-"Bez toho se nejprve zkusí postup přes portál, kvůli čemuž se můžete muset "
-"ověřit dvakrát."
+"Bez toho se nejprve zkusí postup přes portál, kvůli čemuž se můžete muset ověřit dvakrát."
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -220,29 +151,11 @@ msgstr "HIP:"
 #: rc.cpp
 #, kde-format
 msgid ""
-"How long NetworkManager waits for the VPN to connect, including the login in "
-"the browser (vpn.timeout).\n"
-"0 uses the NetworkManager default, usually 60 s - often too short for a SAML "
-"login with MFA. A new connection with browser authentication starts with 360 "
-"s. While a connection has no timeout of its own (0) and you have not changed "
-"this field, choosing browser authentication sets 360 s."
+"How long NetworkManager waits for the VPN to connect, including the login in the browser (vpn.timeout).\n"
+"0 uses the NetworkManager default, usually 60 s - often too short for a SAML login with MFA. A new connection with browser authentication starts with 360 s. While a connection has no timeout of its own (0) and you have not changed this field, choosing browser authentication sets 360 s."
 msgstr ""
-"Jak dlouho NetworkManager čeká na připojení VPN včetně přihlášení v "
-"prohlížeči (vpn.timeout).\n"
-"0 použije výchozí hodnotu NetworkManageru, obvykle 60 s – to je často příliš "
-"krátké pro přihlášení SAML s MFA. Nové připojení s ověřením v prohlížeči "
-"začíná na 360 s. Dokud připojení nemá vlastní časový limit (0) a toto pole "
-"jste neměnili, volba ověření v prohlížeči nastaví 360 s."
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "In the login dialog"
-msgstr "V přihlašovacím dialogu"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "In the service (default)"
-msgstr "Ve službě (výchozí)"
+"Jak dlouho NetworkManager čeká na připojení VPN včetně přihlášení v prohlížeči (vpn.timeout).\n"
+"0 použije výchozí hodnotu NetworkManageru, obvykle 60 s – to je často příliš krátké pro přihlášení SAML s MFA. Nové připojení s ověřením v prohlížeči začíná na 360 s. Dokud připojení nemá vlastní časový limit (0) a toto pole jste neměnili, volba ověření v prohlížeči nastaví 360 s."
 
 #: rc.cpp
 #, kde-format
@@ -253,11 +166,6 @@ msgstr "Nechte prázdné pro automatické DNS z VPN (doporučeno)"
 #, kde-format
 msgid "Legacy TLS renegotiation:"
 msgstr "Starší opětovné vyjednání TLS:"
-
-#: rc.cpp
-#, kde-format
-msgid "Let NetworkManager set the routes and DNS (experimental)"
-msgstr "Nechat NetworkManager nastavit trasy a DNS (experimentální)"
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -278,28 +186,12 @@ msgstr "Mac"
 #, kde-format
 msgid ""
 "Maximum size of a packet in the tunnel.\n"
-"Automatic (0): openconnect picks the value. Lowering it (for example to "
-"1300-1400) may help when the tunnel falls back from ESP to HTTPS with "
-"\"Message too long\".\n"
-"It has an effect only when the gateway sends no MTU of its own. Values from "
-"1 to 575 are saved as 576, the lowest value that is used."
+"Automatic (0): openconnect picks the value. Lowering it (for example to 1300-1400) may help when the tunnel falls back from ESP to HTTPS with \"Message too long\".\n"
+"It has an effect only when the gateway sends no MTU of its own. Values from 1 to 575 are saved as 576, the lowest value that is used."
 msgstr ""
 "Maximální velikost paketu v tunelu.\n"
-"Automaticky (0): hodnotu zvolí openconnect. Snížení (například na 1300-1400) "
-"může pomoci, když tunel přejde z ESP na HTTPS se zprávou „Message too "
-"long“.\n"
-"Má účinek jen tehdy, když brána neposílá vlastní MTU. Hodnoty od 1 do 575 se "
-"uloží jako 576, nejnižší použitá hodnota."
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"NetworkManager configures the tunnel's routes, DNS and default route from "
-"what the gateway sends, instead of vpnc-script. Routes the gateway excludes "
-"from the tunnel are ignored."
-msgstr ""
-"NetworkManager nastaví trasy, DNS a výchozí trasu tunelu podle údajů z brány "
-"místo skriptu vpnc-script. Trasy, které brána z tunelu vylučuje, se ignorují."
+"Automaticky (0): hodnotu zvolí openconnect. Snížení (například na 1300-1400) může pomoci, když tunel přejde z ESP na HTTPS se zprávou „Message too long“.\n"
+"Má účinek jen tehdy, když brána neposílá vlastní MTU. Hodnoty od 1 do 575 se uloží jako 576, nejnižší použitá hodnota."
 
 #: rc.cpp
 #, kde-format
@@ -324,47 +216,18 @@ msgstr "Volitelné"
 #: rc.cpp
 #, kde-format
 msgid ""
-"Optional absolute path to a custom HIP executable, passed to gpclient as --"
-"hip=<path>.\n"
-"The service runs it as root: it must be a root-owned file that is not "
-"writable by group or others, in root-owned directories that are not writable "
-"by group or others. Otherwise the connection fails.\n"
+"Optional absolute path to a custom HIP executable, passed to gpclient as --hip=<path>.\n"
+"The service runs it as root: it must be a root-owned file that is not writable by group or others, in root-owned directories that are not writable by group or others. Otherwise the connection fails.\n"
 "Ignored when HIP is off."
 msgstr ""
-"Volitelná absolutní cesta k vlastnímu spustitelnému souboru HIP, který se "
-"předá programu gpclient jako --hip=<path>.\n"
-"Služba jej spouští jako root: musí to být soubor vlastněný uživatelem root, "
-"do kterého nemůže zapisovat skupina ani ostatní, v adresářích vlastněných "
-"uživatelem root, do kterých nemůže zapisovat skupina ani ostatní. Jinak "
-"připojení selže.\n"
+"Volitelná absolutní cesta k vlastnímu spustitelnému souboru HIP, který se předá programu gpclient jako --hip=<path>.\n"
+"Služba jej spouští jako root: musí to být soubor vlastněný uživatelem root, do kterého nemůže zapisovat skupina ani ostatní, v adresářích vlastněných uživatelem root, do kterých nemůže zapisovat skupina ani ostatní. Jinak připojení selže.\n"
 "Ignoruje se, když je HIP vypnuté."
 
 #: rc.cpp
 #, kde-format
-msgid ""
-"Optional absolute path to the client certificate file (PEM or PKCS#12), "
-"owned by your desktop user."
-msgstr ""
-"Volitelná absolutní cesta k souboru klientského certifikátu (PEM nebo "
-"PKCS#12), který vlastní uživatel plochy."
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Optional absolute path to the private key file (PEM), owned by your desktop "
-"user. Ignored without a client certificate."
-msgstr ""
-"Volitelná absolutní cesta k souboru soukromého klíče (PEM), který vlastní "
-"uživatel plochy. Bez klientského certifikátu se ignoruje."
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Optional. Used by portals that ask for credentials on the terminal, so you "
-"are not asked for the username every time."
-msgstr ""
-"Volitelné. Používají portály, které se ptají na přihlašovací údaje v "
-"terminálu, abyste nemuseli pokaždé zadávat uživatelské jméno."
+msgid "Optional. Used by portals that ask for credentials on the terminal, so you are not asked for the username every time."
+msgstr "Volitelné. Používají portály, které se ptají na přihlašovací údaje v terminálu, abyste nemuseli pokaždé zadávat uživatelské jméno."
 
 #: rc.cpp
 #, kde-format
@@ -389,17 +252,11 @@ msgstr "Adresa portálu nebo brány:"
 #: rc.cpp
 #, kde-format
 msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by "
-"default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and "
-"switch this setting to \"Always on\" afterwards, so the failed first attempt "
-"does not repeat."
+"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
+"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
 msgstr ""
-"Portály se starým zásobníkem TLS potřebují opětovné vyjednání, které OpenSSL "
-"3 ve výchozím stavu odmítá.\n"
-"Automaticky: když o to portál požádá, zkusí se to jednou znovu s obejitím a "
-"poté se toto nastavení přepne na „Vždy zapnuto“, aby se neúspěšný první "
-"pokus neopakoval."
+"Portály se starým zásobníkem TLS potřebují opětovné vyjednání, které OpenSSL 3 ve výchozím stavu odmítá.\n"
+"Automaticky: když o to portál požádá, zkusí se to jednou znovu s obejitím a poté se toto nastavení přepne na „Vždy zapnuto“, aby se neúspěšný první pokus neopakoval."
 
 #: rc.cpp
 #, kde-format
@@ -408,45 +265,14 @@ msgstr "Upřednostňovaná brána:"
 
 #: rc.cpp
 #, kde-format
-msgid "Private key:"
-msgstr "Soukromý klíč:"
-
-#: rc.cpp
-#, kde-format
 msgid ""
-"Recommended: Leave empty to use DNS servers from VPN with automatic split "
-"DNS configuration.\n"
-"Split DNS allows resolving VPN-specific domains through VPN DNS while using "
-"local DNS for other domains.\n"
-"Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to "
-"use custom DNS instead."
+"Recommended: Leave empty to use DNS servers from VPN with automatic split DNS configuration.\n"
+"Split DNS allows resolving VPN-specific domains through VPN DNS while using local DNS for other domains.\n"
+"Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to use custom DNS instead."
 msgstr ""
-"Doporučeno: nechte prázdné, aby se použily servery DNS z VPN s automatickou "
-"konfigurací split DNS.\n"
-"Split DNS umožňuje překládat domény specifické pro VPN přes DNS VPN a pro "
-"ostatní domény používat místní DNS.\n"
-"Přepsat: zadejte servery DNS oddělené středníkem (např. 8.8.8.8;8.8.4.4), "
-"aby se místo toho použily vlastní servery DNS."
-
-#: rc.cpp
-#, kde-format
-msgid "SAML login:"
-msgstr "Přihlášení SAML:"
-
-#: gpclientauthwidget.cpp
-#, kde-format
-msgid "Signing in…"
-msgstr "Probíhá přihlášení…"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "The connection \"%1\" is not saved in NetworkManager"
-msgstr "Připojení \"%1\" není uloženo v NetworkManageru"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "The file is not a GlobalProtect VPN connection"
-msgstr "Soubor není připojení GlobalProtect VPN"
+"Doporučeno: nechte prázdné, aby se použily servery DNS z VPN s automatickou konfigurací split DNS.\n"
+"Split DNS umožňuje překládat domény specifické pro VPN přes DNS VPN a pro ostatní domény používat místní DNS.\n"
+"Přepsat: zadejte servery DNS oddělené středníkem (např. 8.8.8.8;8.8.4.4), aby se místo toho použily vlastní servery DNS."
 
 #: gpclientauthwidget.cpp
 #, kde-format
@@ -471,19 +297,8 @@ msgstr "Uživatelské jméno:"
 #: rc.cpp
 #, kde-format
 msgid ""
-"Where the browser login runs: in the service, or in the login dialog (in "
-"your session)."
-msgstr ""
-"Kde běží přihlášení v prohlížeči: ve službě, nebo v přihlašovacím dialogu "
-"(ve vaší relaci)."
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Which gateway to connect to. The list is filled in after the first "
-"successful connection.\n"
-"If the chosen gateway is not offered by the portal any more, the first "
-"proposal is used instead."
+"Which gateway to connect to. The list is filled in after the first successful connection.\n"
+"If the chosen gateway is not offered by the portal any more, the first proposal is used instead."
 msgstr ""
 "K jaké bráně se připojit. Seznam se vyplní po prvním úspěšném připojení.\n"
 "Pokud portál zvolenou bránu už nenabízí, použije se první návrh."
@@ -495,16 +310,33 @@ msgstr "Windows"
 
 #: gpclientui.cpp
 #, kde-format
-msgid ""
-"browser must be a name, a command name or an absolute path without spaces"
-msgstr "browser musí být název, název příkazu nebo absolutní cesta bez mezer"
+msgid "os must be Linux, Windows, or Mac"
+msgstr "os musí být Linux, Windows nebo Mac"
+
+#: rc.cpp
+#, kde-format
+msgid "vpn.company.com"
+msgstr "vpn.company.com"
 
 #: gpclientui.cpp
 #, kde-format
-msgid ""
-"dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
-msgstr ""
-"dns musí být adresy IPv4 nebo IPv6 oddělené čárkami, středníky nebo mezerami"
+msgid "Cannot export the connection: %1"
+msgstr "Připojení nelze exportovat: %1"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "Cannot import the connection: %1"
+msgstr "Připojení nelze importovat: %1"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "The connection \"%1\" is not saved in NetworkManager"
+msgstr "Připojení \"%1\" není uloženo v NetworkManageru"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "The file is not a GlobalProtect VPN connection"
+msgstr "Soubor není připojení GlobalProtect VPN"
 
 #: gpclientui.cpp
 #, kde-format
@@ -518,13 +350,92 @@ msgstr "gateway nesmí začínat znakem „-“ ani obsahovat mezery či řídic
 
 #: gpclientui.cpp
 #, kde-format
-msgid "hip-script must be an absolute path"
-msgstr "hip-script musí být absolutní cesta"
+msgid "username must not start with '-' or contain control characters"
+msgstr "username nesmí začínat znakem „-“ ani obsahovat řídicí znaky"
 
 #: gpclientui.cpp
 #, kde-format
-msgid "os must be Linux, Windows, or Mac"
-msgstr "os musí být Linux, Windows nebo Mac"
+msgid "browser must be a name, a command name or an absolute path without spaces"
+msgstr "browser musí být název, název příkazu nebo absolutní cesta bez mezer"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
+msgstr "dns musí být adresy IPv4 nebo IPv6 oddělené čárkami, středníky nebo mezerami"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "hip-script must be an absolute path"
+msgstr "hip-script musí být absolutní cesta"
+
+#: rc.cpp
+#, kde-format
+msgid "SAML login:"
+msgstr "Přihlášení SAML:"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "In the service (default)"
+msgstr "Ve službě (výchozí)"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "In the login dialog"
+msgstr "V přihlašovacím dialogu"
+
+#: rc.cpp
+#, kde-format
+msgid "Where the browser login runs: in the service, or in the login dialog (in your session)."
+msgstr "Kde běží přihlášení v prohlížeči: ve službě, nebo v přihlašovacím dialogu (ve vaší relaci)."
+
+#: gpclientauthwidget.cpp
+#, kde-format
+msgid "Signing in…"
+msgstr "Probíhá přihlášení…"
+
+#: gpclientauthwidget.cpp
+#, kde-format
+msgid "Certificate passphrase"
+msgstr "Heslo certifikátu"
+
+#: rc.cpp
+#, kde-format
+msgid "Certificate passphrase:"
+msgstr "Heslo certifikátu:"
+
+#: rc.cpp
+#, kde-format
+msgid "Client certificate:"
+msgstr "Klientský certifikát:"
+
+#: rc.cpp
+#, kde-format
+msgid "Empty: no client certificate"
+msgstr "Prázdné: bez klientského certifikátu"
+
+#: rc.cpp
+#, kde-format
+msgid "Empty: the key is in the certificate file"
+msgstr "Prázdné: klíč je v souboru certifikátu"
+
+#: rc.cpp
+#, kde-format
+msgid ""
+"Optional absolute path to the client certificate file (PEM or PKCS#12), "
+"owned by your desktop user."
+msgstr "Volitelná absolutní cesta k souboru klientského certifikátu (PEM nebo PKCS#12), který vlastní uživatel plochy."
+
+#: rc.cpp
+#, kde-format
+msgid ""
+"Optional absolute path to the private key file (PEM), owned by your "
+"desktop user. Ignored without a client certificate."
+msgstr "Volitelná absolutní cesta k souboru soukromého klíče (PEM), který vlastní uživatel plochy. Bez klientského certifikátu se ignoruje."
+
+#: rc.cpp
+#, kde-format
+msgid "Private key:"
+msgstr "Soukromý klíč:"
 
 #: gpclientui.cpp
 #, kde-format
@@ -536,12 +447,32 @@ msgstr "usercert musí být absolutní cesta"
 msgid "userkey must be an absolute path"
 msgstr "userkey musí být absolutní cesta"
 
-#: gpclientui.cpp
+#: gpclientwidget.cpp
 #, kde-format
-msgid "username must not start with '-' or contain control characters"
-msgstr "username nesmí začínat znakem „-“ ani obsahovat řídicí znaky"
+msgid "Choose a file"
+msgstr "Vybrat soubor"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the client certificate"
+msgstr "Vyberte klientský certifikát"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the private key"
+msgstr "Vyberte soukromý klíč"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the HIP script"
+msgstr "Vyberte skript HIP"
 
 #: rc.cpp
 #, kde-format
-msgid "vpn.company.com"
-msgstr "vpn.company.com"
+msgid "Let NetworkManager set the routes and DNS (experimental)"
+msgstr "Nechat NetworkManager nastavit trasy a DNS (experimentální)"
+
+#: rc.cpp
+#, kde-format
+msgid "NetworkManager configures the tunnel's routes, DNS and default route from what the gateway sends, instead of vpnc-script. Routes the gateway excludes from the tunnel are ignored."
+msgstr "NetworkManager nastaví trasy, DNS a výchozí trasu tunelu podle údajů z brány místo skriptu vpnc-script. Trasy, které brána z tunelu vylučuje, se ignorují."

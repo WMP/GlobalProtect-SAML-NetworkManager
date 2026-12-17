@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasmanetworkmanagement_gpclientui\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-12-17 15:59+0100\n"
+"POT-Creation-Date: 2026-12-17 16:13+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Hungarian\n"
@@ -36,12 +36,10 @@ msgstr "A cím egy átjáró (a portál kihagyása)"
 #, kde-format
 msgid ""
 "Address of the GlobalProtect portal (e.g. vpn.company.com).\n"
-"If your organisation gave you a gateway address instead, also tick \"Address "
-"is a gateway\" below."
+"If your organisation gave you a gateway address instead, also tick \"Address is a gateway\" below."
 msgstr ""
 "A GlobalProtect-portál címe (pl. vpn.company.com).\n"
-"Ha a szervezete egy átjáró címét adta meg, jelölje be alább az „A cím egy "
-"átjáró” lehetőséget is."
+"Ha a szervezete egy átjáró címét adta meg, jelölje be alább az „A cím egy átjáró” lehetőséget is."
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -53,7 +51,7 @@ msgstr "Mindig bekapcsolva"
 msgid "Authentication:"
 msgstr "Hitelesítés:"
 
-#: rc.cpp gpclientwidget.cpp
+#: rc.cpp
 #, kde-format
 msgid "Automatic"
 msgstr "Automatikus"
@@ -71,15 +69,11 @@ msgstr "Böngésző (SAML, passkey, 2FA)"
 #: rc.cpp
 #, kde-format
 msgid ""
-"Browser used for SAML/2FA authentication. \"edge\" is the best tested "
-"option; \"default\" uses your desktop's default browser.\n"
+"Browser used for SAML/2FA authentication. \"edge\" is the best tested option; \"default\" uses your desktop's default browser.\n"
 "Select 'Custom...' to give the full path to your own executable."
 msgstr ""
-"Az SAML/2FA hitelesítéshez használt böngésző. Az „edge” a legjobban tesztelt "
-"lehetőség; a „default” az asztali környezet alapértelmezett böngészőjét "
-"használja.\n"
-"Válassza az „Egyéni...” lehetőséget a saját végrehajtható fájl teljes "
-"elérési útjának megadásához."
+"Az SAML/2FA hitelesítéshez használt böngésző. Az „edge” a legjobban tesztelt lehetőség; a „default” az asztali környezet alapértelmezett böngészőjét használja.\n"
+"Válassza az „Egyéni...” lehetőséget a saját végrehajtható fájl teljes elérési útjának megadásához."
 
 #: rc.cpp
 #, kde-format
@@ -90,58 +84,10 @@ msgstr "Böngésző:"
 #, kde-format
 msgid ""
 "Browser: the portal opens a browser window for single sign-on (default).\n"
-"Username and password: the portal asks on the terminal - the credentials and "
-"any token are requested in a dialog instead."
+"Username and password: the portal asks on the terminal - the credentials and any token are requested in a dialog instead."
 msgstr ""
-"Böngésző: a portál böngészőablakot nyit az egyszeri bejelentkezéshez "
-"(alapértelmezett).\n"
-"Felhasználónév és jelszó: a portál a terminálon kérdez - ehelyett a "
-"hitelesítő adatokat és az esetleges tokent egy párbeszédablakban kéri."
-
-#: gpclientui.cpp
-#, kde-format
-msgid "Cannot export the connection: %1"
-msgstr "A kapcsolat nem exportálható: %1"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "Cannot import the connection: %1"
-msgstr "A kapcsolat nem importálható: %1"
-
-#: gpclientauthwidget.cpp
-#, kde-format
-msgid "Certificate passphrase"
-msgstr "Tanúsítvány jelmondata"
-
-#: rc.cpp
-#, kde-format
-msgid "Certificate passphrase:"
-msgstr "Tanúsítvány jelmondata:"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose a file"
-msgstr "Fájl kiválasztása"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the HIP script"
-msgstr "Válassza ki a HIP-szkriptet"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the client certificate"
-msgstr "Válassza ki a kliens tanúsítványt"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Choose the private key"
-msgstr "Válassza ki a privát kulcsot"
-
-#: rc.cpp
-#, kde-format
-msgid "Client certificate:"
-msgstr "Ügyféltanúsítvány:"
+"Böngésző: a portál böngészőablakot nyit az egyszeri bejelentkezéshez (alapértelmezett).\n"
+"Felhasználónév és jelszó: a portál a terminálon kérdez - ehelyett a hitelesítő adatokat és az esetleges tokent egy párbeszédablakban kéri."
 
 #: rc.cpp
 #, kde-format
@@ -165,23 +111,8 @@ msgstr "Üres: beépített HIP-jelentés"
 
 #: rc.cpp
 #, kde-format
-msgid "Empty: no client certificate"
-msgstr "Üres: nincs ügyféltanúsítvány"
-
-#: rc.cpp
-#, kde-format
-msgid "Empty: the key is in the certificate file"
-msgstr "Üres: a kulcs a tanúsítványfájlban van"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Enable HIP (Host Integrity Protection) to send host information to the VPN "
-"gateway. This is required by some organizations for security compliance."
-msgstr ""
-"A HIP (Host Integrity Protection) engedélyezése a gép adatainak a VPN-"
-"átjárónak való elküldéséhez. Egyes szervezetek ezt a biztonsági megfelelőség "
-"miatt megkövetelik."
+msgid "Enable HIP (Host Integrity Protection) to send host information to the VPN gateway. This is required by some organizations for security compliance."
+msgstr "A HIP (Host Integrity Protection) engedélyezése a gép adatainak a VPN-átjárónak való elküldéséhez. Egyes szervezetek ezt a biztonsági megfelelőség miatt megkövetelik."
 
 #: rc.cpp
 #, kde-format
@@ -192,12 +123,10 @@ msgstr "Gépintegritás-védelem (HIP) engedélyezése"
 #, kde-format
 msgid ""
 "Enable when the address above is a gateway rather than a portal.\n"
-"Without this the portal workflow is tried first, which can make you "
-"authenticate twice."
+"Without this the portal workflow is tried first, which can make you authenticate twice."
 msgstr ""
 "Engedélyezze, ha a fenti cím átjáró, nem portál.\n"
-"Ennek hiányában először a portál munkafolyamatát próbálja, ami miatt "
-"előfordulhat, hogy kétszer kell hitelesítenie."
+"Ennek hiányában először a portál munkafolyamatát próbálja, ami miatt előfordulhat, hogy kétszer kell hitelesítenie."
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -222,30 +151,11 @@ msgstr "HIP:"
 #: rc.cpp
 #, kde-format
 msgid ""
-"How long NetworkManager waits for the VPN to connect, including the login in "
-"the browser (vpn.timeout).\n"
-"0 uses the NetworkManager default, usually 60 s - often too short for a SAML "
-"login with MFA. A new connection with browser authentication starts with 360 "
-"s. While a connection has no timeout of its own (0) and you have not changed "
-"this field, choosing browser authentication sets 360 s."
+"How long NetworkManager waits for the VPN to connect, including the login in the browser (vpn.timeout).\n"
+"0 uses the NetworkManager default, usually 60 s - often too short for a SAML login with MFA. A new connection with browser authentication starts with 360 s. While a connection has no timeout of its own (0) and you have not changed this field, choosing browser authentication sets 360 s."
 msgstr ""
-"Mennyi ideig vár a NetworkManager a VPN kapcsolódására, a böngészőben "
-"történő bejelentkezést is beleértve (vpn.timeout).\n"
-"A 0 a NetworkManager alapértelmezését használja, általában 60 s - ez gyakran "
-"túl rövid MFA-s SAML-bejelentkezéshez. A böngészős hitelesítésű új kapcsolat "
-"360 s-sel indul. Amíg a kapcsolatnak nincs saját időkorlátja (0), és Ön nem "
-"módosította ezt a mezőt, a böngészős hitelesítés kiválasztása 360 s-ot állít "
-"be."
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "In the login dialog"
-msgstr "A bejelentkezési párbeszédablakban"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "In the service (default)"
-msgstr "A szolgáltatásban (alapértelmezett)"
+"Mennyi ideig vár a NetworkManager a VPN kapcsolódására, a böngészőben történő bejelentkezést is beleértve (vpn.timeout).\n"
+"A 0 a NetworkManager alapértelmezését használja, általában 60 s - ez gyakran túl rövid MFA-s SAML-bejelentkezéshez. A böngészős hitelesítésű új kapcsolat 360 s-sel indul. Amíg a kapcsolatnak nincs saját időkorlátja (0), és Ön nem módosította ezt a mezőt, a böngészős hitelesítés kiválasztása 360 s-ot állít be."
 
 #: rc.cpp
 #, kde-format
@@ -256,11 +166,6 @@ msgstr "Hagyja üresen az automatikus VPN DNS-hez (ajánlott)"
 #, kde-format
 msgid "Legacy TLS renegotiation:"
 msgstr "Régi TLS-újratárgyalás:"
-
-#: rc.cpp
-#, kde-format
-msgid "Let NetworkManager set the routes and DNS (experimental)"
-msgstr "A NetworkManager állítsa be az útvonalakat és a DNS-t (kísérleti)"
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -281,30 +186,12 @@ msgstr "Mac"
 #, kde-format
 msgid ""
 "Maximum size of a packet in the tunnel.\n"
-"Automatic (0): openconnect picks the value. Lowering it (for example to "
-"1300-1400) may help when the tunnel falls back from ESP to HTTPS with "
-"\"Message too long\".\n"
-"It has an effect only when the gateway sends no MTU of its own. Values from "
-"1 to 575 are saved as 576, the lowest value that is used."
+"Automatic (0): openconnect picks the value. Lowering it (for example to 1300-1400) may help when the tunnel falls back from ESP to HTTPS with \"Message too long\".\n"
+"It has an effect only when the gateway sends no MTU of its own. Values from 1 to 575 are saved as 576, the lowest value that is used."
 msgstr ""
 "Egy csomag legnagyobb mérete az alagútban.\n"
-"Automatikus (0): az openconnect választja ki az értéket. Csökkentése "
-"(például 1300-1400-ra) segíthet, ha az alagút ESP-ről HTTPS-re vált „Message "
-"too long” hibával.\n"
-"Csak akkor van hatása, ha az átjáró nem küld saját MTU-t. Az 1 és 575 "
-"közötti értékek 576-ként kerülnek mentésre, ez a legalacsonyabb használt "
-"érték."
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"NetworkManager configures the tunnel's routes, DNS and default route from "
-"what the gateway sends, instead of vpnc-script. Routes the gateway excludes "
-"from the tunnel are ignored."
-msgstr ""
-"A NetworkManager az átjáró által küldött adatok alapján állítja be az alagút "
-"útvonalait, DNS-ét és alapértelmezett útvonalát a vpnc-script helyett. Az "
-"átjáró által az alagútból kizárt útvonalakat figyelmen kívül hagyja."
+"Automatikus (0): az openconnect választja ki az értéket. Csökkentése (például 1300-1400-ra) segíthet, ha az alagút ESP-ről HTTPS-re vált „Message too long” hibával.\n"
+"Csak akkor van hatása, ha az átjáró nem küld saját MTU-t. Az 1 és 575 közötti értékek 576-ként kerülnek mentésre, ez a legalacsonyabb használt érték."
 
 #: rc.cpp
 #, kde-format
@@ -329,55 +216,23 @@ msgstr "Nem kötelező"
 #: rc.cpp
 #, kde-format
 msgid ""
-"Optional absolute path to a custom HIP executable, passed to gpclient as --"
-"hip=<path>.\n"
-"The service runs it as root: it must be a root-owned file that is not "
-"writable by group or others, in root-owned directories that are not writable "
-"by group or others. Otherwise the connection fails.\n"
+"Optional absolute path to a custom HIP executable, passed to gpclient as --hip=<path>.\n"
+"The service runs it as root: it must be a root-owned file that is not writable by group or others, in root-owned directories that are not writable by group or others. Otherwise the connection fails.\n"
 "Ignored when HIP is off."
 msgstr ""
-"Nem kötelező. Egyéni HIP végrehajtható fájl abszolút elérési útja, amelyet a "
-"gpclient --hip=<path> formában kap meg.\n"
-"A szolgáltatás rootként futtatja: root tulajdonában lévő fájlnak kell "
-"lennie, amelyet csoport vagy mások nem írhatnak, root tulajdonában lévő "
-"könyvtárakban, amelyeket csoport vagy mások nem írhatnak. Ellenkező esetben "
-"a kapcsolat sikertelen.\n"
+"Nem kötelező. Egyéni HIP végrehajtható fájl abszolút elérési útja, amelyet a gpclient --hip=<path> formában kap meg.\n"
+"A szolgáltatás rootként futtatja: root tulajdonában lévő fájlnak kell lennie, amelyet csoport vagy mások nem írhatnak, root tulajdonában lévő könyvtárakban, amelyeket csoport vagy mások nem írhatnak. Ellenkező esetben a kapcsolat sikertelen.\n"
 "Figyelmen kívül marad, ha a HIP ki van kapcsolva."
 
 #: rc.cpp
 #, kde-format
-msgid ""
-"Optional absolute path to the client certificate file (PEM or PKCS#12), "
-"owned by your desktop user."
-msgstr ""
-"Az ügyféltanúsítvány fájljának választható abszolút elérési útja (PEM vagy "
-"PKCS#12), amelynek az asztali felhasználó a tulajdonosa."
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Optional absolute path to the private key file (PEM), owned by your desktop "
-"user. Ignored without a client certificate."
-msgstr ""
-"A privát kulcs fájljának választható abszolút elérési útja (PEM), amelynek "
-"az asztali felhasználó a tulajdonosa. Ügyféltanúsítvány nélkül figyelmen "
-"kívül marad."
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Optional. Used by portals that ask for credentials on the terminal, so you "
-"are not asked for the username every time."
-msgstr ""
-"Nem kötelező. Azok a portálok használják, amelyek a terminálon kérik a "
-"hitelesítő adatokat, hogy ne kelljen minden alkalommal megadni a "
-"felhasználónevet."
+msgid "Optional. Used by portals that ask for credentials on the terminal, so you are not asked for the username every time."
+msgstr "Nem kötelező. Azok a portálok használják, amelyek a terminálon kérik a hitelesítő adatokat, hogy ne kelljen minden alkalommal megadni a felhasználónevet."
 
 #: rc.cpp
 #, kde-format
 msgid "Optional. Used by the \"Username and password\" authentication."
-msgstr ""
-"Nem kötelező. A „Felhasználónév és jelszó (RSA-token)” hitelesítés használja."
+msgstr "Nem kötelező. A „Felhasználónév és jelszó (RSA-token)” hitelesítés használja."
 
 #: gpclientauthwidget.cpp
 #, kde-format
@@ -397,17 +252,11 @@ msgstr "A portál vagy az átjáró címe:"
 #: rc.cpp
 #, kde-format
 msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by "
-"default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and "
-"switch this setting to \"Always on\" afterwards, so the failed first attempt "
-"does not repeat."
+"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
+"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
 msgstr ""
-"A régi TLS-veremmel rendelkező portáloknak olyan újratárgyalás kell, amelyet "
-"az OpenSSL 3 alapértelmezetten elutasít.\n"
-"Automatikus: egyszeri újrapróbálás a kerülő megoldással, ha a portál kéri, "
-"majd ennek a beállításnak az átállítása „Mindig bekapcsolva” értékre, hogy a "
-"sikertelen első kísérlet ne ismétlődjön."
+"A régi TLS-veremmel rendelkező portáloknak olyan újratárgyalás kell, amelyet az OpenSSL 3 alapértelmezetten elutasít.\n"
+"Automatikus: egyszeri újrapróbálás a kerülő megoldással, ha a portál kéri, majd ennek a beállításnak az átállítása „Mindig bekapcsolva” értékre, hogy a sikertelen első kísérlet ne ismétlődjön."
 
 #: rc.cpp
 #, kde-format
@@ -416,45 +265,14 @@ msgstr "Előnyben részesített átjáró:"
 
 #: rc.cpp
 #, kde-format
-msgid "Private key:"
-msgstr "Privát kulcs:"
-
-#: rc.cpp
-#, kde-format
 msgid ""
-"Recommended: Leave empty to use DNS servers from VPN with automatic split "
-"DNS configuration.\n"
-"Split DNS allows resolving VPN-specific domains through VPN DNS while using "
-"local DNS for other domains.\n"
-"Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to "
-"use custom DNS instead."
+"Recommended: Leave empty to use DNS servers from VPN with automatic split DNS configuration.\n"
+"Split DNS allows resolving VPN-specific domains through VPN DNS while using local DNS for other domains.\n"
+"Override: Enter semicolon-separated DNS servers (e.g., 8.8.8.8;8.8.4.4) to use custom DNS instead."
 msgstr ""
-"Ajánlott: hagyja üresen, hogy a VPN DNS-kiszolgálóit használja automatikus "
-"split DNS beállítással.\n"
-"A split DNS lehetővé teszi, hogy a VPN-specifikus tartományokat a VPN DNS-e "
-"oldja fel, a többi tartományhoz pedig a helyi DNS-t használja.\n"
-"Felülbírálás: adjon meg pontosvesszővel elválasztott DNS-kiszolgálókat (pl. "
-"8.8.8.8;8.8.4.4) egyéni DNS használatához."
-
-#: rc.cpp
-#, kde-format
-msgid "SAML login:"
-msgstr "SAML-bejelentkezés:"
-
-#: gpclientauthwidget.cpp
-#, kde-format
-msgid "Signing in…"
-msgstr "Bejelentkezés…"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "The connection \"%1\" is not saved in NetworkManager"
-msgstr "A(z) \"%1\" kapcsolat nincs elmentve a NetworkManagerben"
-
-#: gpclientui.cpp
-#, kde-format
-msgid "The file is not a GlobalProtect VPN connection"
-msgstr "A fájl nem GlobalProtect VPN-kapcsolat"
+"Ajánlott: hagyja üresen, hogy a VPN DNS-kiszolgálóit használja automatikus split DNS beállítással.\n"
+"A split DNS lehetővé teszi, hogy a VPN-specifikus tartományokat a VPN DNS-e oldja fel, a többi tartományhoz pedig a helyi DNS-t használja.\n"
+"Felülbírálás: adjon meg pontosvesszővel elválasztott DNS-kiszolgálókat (pl. 8.8.8.8;8.8.4.4) egyéni DNS használatához."
 
 #: gpclientauthwidget.cpp
 #, kde-format
@@ -479,24 +297,11 @@ msgstr "Felhasználónév:"
 #: rc.cpp
 #, kde-format
 msgid ""
-"Where the browser login runs: in the service, or in the login dialog (in "
-"your session)."
+"Which gateway to connect to. The list is filled in after the first successful connection.\n"
+"If the chosen gateway is not offered by the portal any more, the first proposal is used instead."
 msgstr ""
-"Hol fut a böngészős bejelentkezés: a szolgáltatásban vagy a bejelentkezési "
-"párbeszédablakban (a saját munkamenetében)."
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Which gateway to connect to. The list is filled in after the first "
-"successful connection.\n"
-"If the chosen gateway is not offered by the portal any more, the first "
-"proposal is used instead."
-msgstr ""
-"Melyik átjáróhoz kapcsolódjon. A lista az első sikeres kapcsolódás után "
-"töltődik fel.\n"
-"Ha a kiválasztott átjárót a portál már nem kínálja, az első javaslat lesz "
-"használva."
+"Melyik átjáróhoz kapcsolódjon. A lista az első sikeres kapcsolódás után töltődik fel.\n"
+"Ha a kiválasztott átjárót a portál már nem kínálja, az első javaslat lesz használva."
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -505,19 +310,33 @@ msgstr "Windows"
 
 #: gpclientui.cpp
 #, kde-format
-msgid ""
-"browser must be a name, a command name or an absolute path without spaces"
-msgstr ""
-"a böngészőnek névnek, parancsnévnek vagy szóközök nélküli abszolút elérési "
-"útnak kell lennie"
+msgid "os must be Linux, Windows, or Mac"
+msgstr "az os értéke Linux, Windows vagy Mac lehet"
+
+#: rc.cpp
+#, kde-format
+msgid "vpn.company.com"
+msgstr "vpn.company.com"
 
 #: gpclientui.cpp
 #, kde-format
-msgid ""
-"dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
-msgstr ""
-"a dns-nek vesszővel, pontosvesszővel vagy szóközzel elválasztott IPv4- vagy "
-"IPv6-címeknek kell lennie"
+msgid "Cannot export the connection: %1"
+msgstr "A kapcsolat nem exportálható: %1"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "Cannot import the connection: %1"
+msgstr "A kapcsolat nem importálható: %1"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "The connection \"%1\" is not saved in NetworkManager"
+msgstr "A(z) \"%1\" kapcsolat nincs elmentve a NetworkManagerben"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "The file is not a GlobalProtect VPN connection"
+msgstr "A fájl nem GlobalProtect VPN-kapcsolat"
 
 #: gpclientui.cpp
 #, kde-format
@@ -527,19 +346,96 @@ msgstr "az átjáró megadása kötelező"
 #: gpclientui.cpp
 #, kde-format
 msgid "gateway must not start with '-' or contain spaces or control characters"
-msgstr ""
-"az átjáró nem kezdődhet „-” karakterrel, és nem tartalmazhat szóközt vagy "
-"vezérlőkaraktert"
+msgstr "az átjáró nem kezdődhet „-” karakterrel, és nem tartalmazhat szóközt vagy vezérlőkaraktert"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "username must not start with '-' or contain control characters"
+msgstr "a felhasználónév nem kezdődhet „-” karakterrel, és nem tartalmazhat vezérlőkaraktert"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "browser must be a name, a command name or an absolute path without spaces"
+msgstr "a böngészőnek névnek, parancsnévnek vagy szóközök nélküli abszolút elérési útnak kell lennie"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"
+msgstr "a dns-nek vesszővel, pontosvesszővel vagy szóközzel elválasztott IPv4- vagy IPv6-címeknek kell lennie"
 
 #: gpclientui.cpp
 #, kde-format
 msgid "hip-script must be an absolute path"
 msgstr "a hip-script-nek abszolút elérési útnak kell lennie"
 
-#: gpclientui.cpp
+#: rc.cpp
 #, kde-format
-msgid "os must be Linux, Windows, or Mac"
-msgstr "az os értéke Linux, Windows vagy Mac lehet"
+msgid "SAML login:"
+msgstr "SAML-bejelentkezés:"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "In the service (default)"
+msgstr "A szolgáltatásban (alapértelmezett)"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "In the login dialog"
+msgstr "A bejelentkezési párbeszédablakban"
+
+#: rc.cpp
+#, kde-format
+msgid "Where the browser login runs: in the service, or in the login dialog (in your session)."
+msgstr "Hol fut a böngészős bejelentkezés: a szolgáltatásban vagy a bejelentkezési párbeszédablakban (a saját munkamenetében)."
+
+#: gpclientauthwidget.cpp
+#, kde-format
+msgid "Signing in…"
+msgstr "Bejelentkezés…"
+
+#: gpclientauthwidget.cpp
+#, kde-format
+msgid "Certificate passphrase"
+msgstr "Tanúsítvány jelmondata"
+
+#: rc.cpp
+#, kde-format
+msgid "Certificate passphrase:"
+msgstr "Tanúsítvány jelmondata:"
+
+#: rc.cpp
+#, kde-format
+msgid "Client certificate:"
+msgstr "Ügyféltanúsítvány:"
+
+#: rc.cpp
+#, kde-format
+msgid "Empty: no client certificate"
+msgstr "Üres: nincs ügyféltanúsítvány"
+
+#: rc.cpp
+#, kde-format
+msgid "Empty: the key is in the certificate file"
+msgstr "Üres: a kulcs a tanúsítványfájlban van"
+
+#: rc.cpp
+#, kde-format
+msgid ""
+"Optional absolute path to the client certificate file (PEM or PKCS#12), "
+"owned by your desktop user."
+msgstr "Az ügyféltanúsítvány fájljának választható abszolút elérési útja (PEM vagy PKCS#12), amelynek az asztali felhasználó a tulajdonosa."
+
+#: rc.cpp
+#, kde-format
+msgid ""
+"Optional absolute path to the private key file (PEM), owned by your "
+"desktop user. Ignored without a client certificate."
+msgstr "A privát kulcs fájljának választható abszolút elérési útja (PEM), amelynek az asztali felhasználó a tulajdonosa. Ügyféltanúsítvány nélkül figyelmen kívül marad."
+
+#: rc.cpp
+#, kde-format
+msgid "Private key:"
+msgstr "Privát kulcs:"
 
 #: gpclientui.cpp
 #, kde-format
@@ -551,14 +447,32 @@ msgstr "a usercert-nek abszolút elérési útnak kell lennie"
 msgid "userkey must be an absolute path"
 msgstr "a userkey-nek abszolút elérési útnak kell lennie"
 
-#: gpclientui.cpp
+#: gpclientwidget.cpp
 #, kde-format
-msgid "username must not start with '-' or contain control characters"
-msgstr ""
-"a felhasználónév nem kezdődhet „-” karakterrel, és nem tartalmazhat "
-"vezérlőkaraktert"
+msgid "Choose a file"
+msgstr "Fájl kiválasztása"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the client certificate"
+msgstr "Válassza ki a kliens tanúsítványt"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the private key"
+msgstr "Válassza ki a privát kulcsot"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Choose the HIP script"
+msgstr "Válassza ki a HIP-szkriptet"
 
 #: rc.cpp
 #, kde-format
-msgid "vpn.company.com"
-msgstr "vpn.company.com"
+msgid "Let NetworkManager set the routes and DNS (experimental)"
+msgstr "A NetworkManager állítsa be az útvonalakat és a DNS-t (kísérleti)"
+
+#: rc.cpp
+#, kde-format
+msgid "NetworkManager configures the tunnel's routes, DNS and default route from what the gateway sends, instead of vpnc-script. Routes the gateway excludes from the tunnel are ignored."
+msgstr "A NetworkManager az átjáró által küldött adatok alapján állítja be az alagút útvonalait, DNS-ét és alapértelmezett útvonalát a vpnc-script helyett. Az átjáró által az alagútból kizárt útvonalakat figyelmen kívül hagyja."
