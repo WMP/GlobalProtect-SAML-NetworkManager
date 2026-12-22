@@ -712,6 +712,26 @@ def test_the_source_archive_has_the_repository_without_git_data_and_build_produc
     assert not any(n.startswith(prefix + ".git/") or n.startswith(prefix + "output/") for n in names)
 
 
+@pytest.mark.parametrize("script", ["arch/build.sh", "rpm/build.sh"])
+def test_the_source_archive_keeps_the_object_files_of_the_crates(tmp_path, script):
+    # The crate ring ships .o files, and cargo stops when a file of a crate is missing (#171)
+    command = re.search(r"^tar -C .*?^    \.$", read(script), re.M | re.S).group(0)
+    command = re.sub(r'-czf "[^"]+"', '-czf "$OUT"', command)
+    kept = ["vendor/crates/ring/pregenerated/ghash.o", "vendor/crates/x/lib.so", "plugins/gnome/a.c"]
+    dropped = ["plugins/gnome/a.o", "plugins/gnome/libnm-a.so", "plugins/plasma/build/b.o"]
+    for name in kept + dropped:
+        path = tmp_path / "tree" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("")
+    archive = tmp_path / "a.tar.gz"
+
+    subprocess.run(["bash", "-c", command], check=True,
+                   env={**os.environ, "ROOT": str(tmp_path / "tree"), "src_name": "src", "OUT": str(archive)})
+
+    names = subprocess.run(["tar", "tzf", str(archive)], capture_output=True, text=True, check=True).stdout.split()
+    assert {n for n in names if not n.endswith("/")} == {"src/" + name for name in kept}
+
+
 def test_install_test_mode_starts_a_fresh_container_with_the_packages(sandbox):
     out = sandbox[3] / "pkgs"
     out.mkdir()

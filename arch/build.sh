@@ -64,7 +64,7 @@ trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/in" "$work/out"
 
 # Source archive: the repository with the submodules and vendor/, without git data and
-# build products
+# build products. The object files of vendor/crates stay in: cargo checks every file of a crate
 deps=$ROOT/external/GlobalProtect-openconnect/crates/openconnect/deps
 [ -e "$deps/openconnect/configure.ac" ] && [ -e "$deps/libxml2/configure.ac" ] \
     || die "submodules are missing: git submodule update --init --recursive"
@@ -72,7 +72,7 @@ src_name=network-manager-gpclient-$version
 tar -C "$ROOT" -czf "$work/in/$src_name.tar.gz" \
     --transform "s,^\./,$src_name/," \
     --exclude=.git --exclude=./output --exclude=./.claude --exclude=./external/GlobalProtect-openconnect/target \
-    --exclude=./plugins/plasma/build --exclude='*.o' --exclude='*.so' --exclude='*.rpm' \
+    --exclude=./plugins/plasma/build --exclude='./plugins/*.o' --exclude='./plugins/*.so' --exclude='*.rpm' \
     --exclude='*.deb' --exclude='*.pkg.tar.zst' --exclude=__pycache__ \
     .
 
