@@ -79,15 +79,11 @@ BuildRequires:  selinux-policy-devel
 BuildRequires:  findutils
 %endif
 %if 0%{?suse_version}
-# pkgconfig(openssl) resolves to libressl-devel on openSUSE; gpclient needs OpenSSL (3 or later)
-BuildRequires:  libopenssl-devel
-BuildConflicts: libressl-devel
 BuildRequires:  kf6-extra-cmake-modules
 BuildRequires:  plasma6-nm
 BuildRequires:  openconnect-devel
 BuildRequires:  python-rpm-macros
 %else
-BuildRequires:  pkgconfig(openssl)
 BuildRequires:  extra-cmake-modules
 BuildRequires:  plasma-nm
 BuildRequires:  openconnect-devel

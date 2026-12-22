@@ -136,3 +136,27 @@ def test_the_name_file_declares_safe_private_file_access():
 def test_the_name_file_key_is_only_in_the_vpn_connection_section():
     assert "supports-safe-private-file-access" not in _name_file_section("GNOME")
     assert "supports-safe-private-file-access" not in _name_file_section("libnm")
+
+
+# gpclient and gpauth use rustls: OpenSSL is neither a build nor a run dependency (#171)
+def openssl_dependencies(text):
+    """The non-comment lines that name OpenSSL or LibreSSL"""
+    return [line for line in text.splitlines()
+            if not line.lstrip().startswith("#") and re.search(r"openssl|libssl|libressl", line, re.I)]
+
+
+@pytest.mark.parametrize("name", [
+    "debian/control", "debian/control.ubuntu22.04", "debian/control.ubuntu24.04",
+    "debian/control.ubuntu24.04-neon", "debian/control.ubuntu26.04",
+    "rpm/network-manager-gpclient.spec", "arch/PKGBUILD",
+])
+def test_no_openssl_dependency(name):
+    assert openssl_dependencies(read(name)) == []
+
+
+@pytest.mark.parametrize("line", [
+    "               libssl-dev,", "BuildRequires:  pkgconfig(openssl)", "BuildRequires:  libopenssl-devel",
+    "    openssl gcc-libs glibc)",
+])
+def test_an_openssl_dependency_is_found(line):
+    assert openssl_dependencies(f"# openssl\n{line}\n") == [line]

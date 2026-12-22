@@ -45,16 +45,17 @@ NO_NOTICE_LICENSES = {"Unlicense", "CC0-1.0", "0BSD"}
 # "name version" -> reason why it may have no license file
 _NO_FILE = "the crates.io package has no license file"
 NOTICE_ALLOWLIST = {
+    "asn1-rs-impl 0.2.0": _NO_FILE,
     "Inflector 0.11.4": _NO_FILE,
     "alloc-stdlib 0.3.0": _NO_FILE,
     "compile-time 0.4.0": _NO_FILE,
     "compile-time-macros 0.4.0": _NO_FILE,
-    "defmt-parser 1.0.0": _NO_FILE,
     "dlopen2 0.8.2": _NO_FILE,
     "dlopen2_derive 0.4.3": _NO_FILE,
-    "inquire 0.9.4": _NO_FILE,
+    "inquire 0.9.5": _NO_FILE,
     "libappindicator-sys 0.9.0": _NO_FILE,
     "log-reload 0.1.3": _NO_FILE,
+    "p12-keystore 0.4.1": _NO_FILE,
     "selectors 0.38.0": _NO_FILE,
     "specta 2.0.0-rc.20": _NO_FILE,
     "specta-macros 2.0.0-rc.17": _NO_FILE,
