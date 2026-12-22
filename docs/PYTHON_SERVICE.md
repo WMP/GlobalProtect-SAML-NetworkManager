@@ -32,7 +32,9 @@ Starts VPN connection.
 - `browser` (optional) - browser path (default: `/usr/bin/firefox`)
 - `dns` (optional) - DNS servers separated by semicolons (e.g., `8.8.8.8;8.8.4.4`);
   overrides the servers the gateway pushes
-- `dns-domains` (optional) - extra search domains, space-separated
+- `dns-domains` (optional) - extra search domains, space-separated; `~domain`
+  is routing-only and `~.` routes all names to the VPN DNS (without any domain
+  and without a default route NetworkManager ignores the VPN DNS, issue #193)
 - `nm-routing` (optional, `yes`/`true`; default `no`) - NetworkManager sets the
   routes instead of vpnc-script; see "NetworkManager routing" below
 

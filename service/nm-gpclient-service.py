@@ -1983,6 +1983,7 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
 
         # Routing configuration
         self.never_default = False
+        self.has_dns_search = False  # the profile's ipv4.dns-search
         self.ignore_auto_routes = False
         self.ipv4_method = "auto"  # the profile's ipv4.method
         self.ipv6_method = "auto"  # the profile's ipv6.method
@@ -2173,6 +2174,7 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
             # Get never-default option
             self.never_default = ipv4_config.get("never-default", False)
             logger.info(f"never-default: {self.never_default}")
+            self.has_dns_search = bool(ipv4_config.get("dns-search"))
             self.ignore_auto_routes = ipv4_config.get("ignore-auto-routes", False)
             logger.info(f"ignore-auto-routes: {self.ignore_auto_routes}")
             self.ipv4_method = ipv4_config.get("method", "auto")
@@ -2602,6 +2604,7 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
         self.hip_enabled = True
         self.hip_script = None
         self.never_default = False
+        self.has_dns_search = False
         self.nm_routing = False
         self.browser_target = None
         self.fix_openssl_mode = "auto"
@@ -4729,6 +4732,21 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
                 "not reported to NetworkManager (no IPv6 config)"
             )
 
+    def _warn_unused_vpn_dns(self, config: Dict[str, Tuple[str, Any]]) -> None:
+        """NetworkManager ignores the DNS servers of a VPN that has neither a
+        default route nor a search or routing domain (issue #193). No domain is
+        made up here: "~." would send all the user's queries to the VPN."""
+        split = self.never_default or config.get("never-default") == ("b", True)
+        if split and "dns" in config and "domains" not in config:
+            if not self.has_dns_search:
+                logger.warning(
+                    "NetworkManager does not use the VPN's DNS servers: the "
+                    "connection has no default route and no search domain. Set "
+                    "the domains that the VPN DNS resolves: nmcli connection "
+                    "modify <name> +vpn.data dns-domains=~corp.example "
+                    "(dns-domains=~. sends all names to the VPN DNS)"
+                )
+
     def _build_ip6_config(
         self,
         iface: str,
@@ -5015,6 +5033,7 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
         # Ip4Config without it), and has-ip6 only with an IPv6 one
         if address is not None:
             self._add_nm_routes(config, env, 4)
+            self._warn_unused_vpn_dns(config)
             logger.info(f"Ip4Config: {config}")
             self.Ip4Config.emit(config)
         config6 = self._build_ip6_config(

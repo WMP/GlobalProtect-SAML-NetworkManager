@@ -103,6 +103,7 @@ def test_init_defaults(service_module):
     assert plugin._stored_gateway_list == ""
     assert plugin._stored_gateway_count is None
     assert plugin.never_default is False
+    assert plugin.has_dns_search is False
     assert plugin.ignore_auto_routes is False
     assert plugin._notify_token == ""
     assert plugin.vpn_username == ""
@@ -452,6 +453,25 @@ class TestConnectRouting:
         assert plugin.never_default is False
         assert plugin.ignore_auto_routes is False
 
+    @pytest.mark.parametrize(
+        "value", [["corp.example"], ("as", ["corp.example"])]
+    )
+    def test_dns_search_is_read(self, service_module, monkeypatch, value):
+        plugin = _plugin(service_module, monkeypatch)
+
+        connect(plugin, _conn(ipv4={"dns-search": value}))
+
+        assert plugin.has_dns_search is True
+
+    @pytest.mark.parametrize("ipv4", [{}, {"dns-search": []}, {"dns-search": ("as", [])}])
+    def test_no_dns_search(self, service_module, monkeypatch, ipv4):
+        plugin = _plugin(service_module, monkeypatch)
+        plugin.has_dns_search = True
+
+        connect(plugin, _conn(ipv4=ipv4))
+
+        assert plugin.has_dns_search is False
+
     def test_wrapped_ipv4_values_are_unwrapped(self, service_module, monkeypatch):
         plugin = _plugin(service_module, monkeypatch)
 
@@ -794,6 +814,7 @@ def _dirty(plugin):
     plugin.dns_domains = ["corp.example"]
     plugin.hip_enabled = False
     plugin.never_default = True
+    plugin.has_dns_search = True
     plugin.browser_target = "edge"
     plugin.fix_openssl_mode = "true"
     plugin.fix_openssl = True
@@ -942,6 +963,7 @@ class TestDisconnect:
             "dns_domains",
             "hip_enabled",
             "never_default",
+            "has_dns_search",
             "browser_target",
             "fix_openssl_mode",
             "fix_openssl",

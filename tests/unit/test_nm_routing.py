@@ -280,6 +280,24 @@ class TestIpConfig:
 
         assert ip6_config(dbus_signals)["never-default"] == ("b", True)
 
+    @pytest.mark.parametrize(
+        "routes, warned",
+        [
+            (inc4(("10.1.0.0", "16", None)), True),
+            (inc4(("0.0.0.0", "0", None)), False),
+            ({}, False),
+        ],
+    )
+    def test_split_routes_without_a_domain_warn_about_unused_dns(
+        self, service_module, dbus_signals, caplog, routes, warned
+    ):
+        plugin = active_plugin(service_module, nm_routing=True)
+
+        with caplog.at_level("WARNING", logger=service_module.logger.name):
+            notify(plugin, vpnc_env(INTERNAL_IP4_DNS="10.0.0.53", **routes))
+
+        assert ("does not use the VPN's DNS servers" in caplog.text) is warned
+
     def test_without_nm_routing_there_are_no_routes(self, service_module, dbus_signals):
         plugin = active_plugin(service_module)
 
