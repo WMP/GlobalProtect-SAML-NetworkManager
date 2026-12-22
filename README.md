@@ -203,8 +203,7 @@ also be set with `nmcli connection modify "My VPN" +vpn.data key=value`:
 | `gateway` | (required) | Portal address, or gateway address with `as-gateway=true` |
 | `as-gateway` | `false` | The address is a gateway - skip the portal workflow |
 | `preferred-gateway` | (empty) | Gateway to use; empty means the portal's first proposal. A gateway the portal offered before (entry, name or address) is passed to gpclient as `--gateway` (not with "Address is a gateway"); otherwise (or when gpclient does not find it, which runs the SAML login again) the service answers gpclient's gateway prompt. Falls back to the first proposal when the value is not offered |
-| `gateway-list` | (written by the service) | The portal's gateway list, `;`-separated. Read by the editors to fill the drop-down. The whole list after reading it page by page, or a list that fits one page (both need gpclient's `Found N` line); otherwise the stored entries plus the ones seen last time |
-| `gateway-list-count` | (written by the service) | gpclient's `Found N gateways in portal config` count when the list was last read completely. It marks `gateway-list` as complete; the list is read again on a connect without `--gateway` (for example when the preferred gateway is not in the list, or none is set) when the portal reports another number, and never without that line. With `--gateway` gpclient shows no gateway prompt, so the list is not refreshed |
+| `gateway-list` | (written by the service) | The portal's gateway list, `;`-separated. Read by the editors to fill the drop-down. A list that fits one page, or a longer one read to its end page by page, replaces it; otherwise the stored entries are kept and the ones seen are added. With `--gateway` gpclient shows no gateway prompt, so the list is not refreshed |
 | `auth-mode` | `saml` | `saml` = browser login, `credentials` = username/password collected upfront |
 | `username` | (empty) | Username for portals that ask on the terminal |
 | `password-flags` | `1` for a new connection from an editor, `0` otherwise | Where the `password` secret is kept: `1` = for this user only (secret agent, e.g. the keyring), `0` = for all users (in the profile file, as plain text), `2` = not saved, asked every time. The editors show this as the **Password** field (only for `auth-mode=credentials`) with a storage menu. Emptying the field keeps a stored password; choose `2` to remove it from the profile |
@@ -213,7 +212,6 @@ also be set with `nmcli connection modify "My VPN" +vpn.data key=value`:
 | `saml-auth` | `service` | Who runs the SAML login. `service` = gpclient, started by the service as before. `dialog` = the NetworkManager auth dialog runs `gpauth` in your desktop session and hands the result to gpclient (`--cookie-on-stdin`); set in the editors with **SAML login** (GNOME and Plasma); needs a desktop secret agent (GNOME Shell, plasma-nm; not nmcli, which drops the result) and an `auth-mode=saml` connection. Works for one login per connection: use it with **Address is a gateway**, or with a portal whose gateway needs no second login ([details](docs/INTERACTIVE_AUTH.md#saml-login-in-the-auth-dialog)) |
 | `browser` | `edge` | `edge`, `firefox`, `chrome`, `chromium`, `default`, or the absolute path (or command name) of your own wrapper ([details](docs/EDGE_WRAPPER.md#alternative-browsers)) |
 | `os` | (automatic) | Override the operating system reported to the portal: `Linux`, `Windows`, or `Mac` (also for the `gpauth` login of `saml-auth=dialog`). Automatic detection leaves this key unset |
-| `fix-openssl` | `auto` | Legacy TLS renegotiation for portals with an old TLS stack. `auto` retries once when the portal needs it and then stores `true` in the profile; `true` uses it from the start; `false` never does |
 | `mtu` | (empty) | MTU of the tunnel, 576-1500 (smaller values are raised to 576); empty or `0` is automatic. A value that is not a plain number up to 1500 is ignored with a warning in the log. openconnect uses it only when the gateway sends no MTU (its log then says "No MTU received. Calculated N ..."); a gateway MTU wins. Lowering it (`nmcli connection modify "My VPN" +vpn.data mtu=1300`) may help when the tunnel falls back from ESP to HTTPS with "ESP receive error: Message too long", as seen on mobile hotspots. The editors show a stored value they cannot show as 0 and keep it on save while the field is untouched |
 | `hip` | `true` | Send the HIP (Host Integrity Protection) report |
 | `hip-script` | (empty) | Absolute path to a custom HIP executable, passed as `--hip=<path>`; ignored when `hip=false`; not allowed in a private connection (`connection.permissions` is set): the activation fails. The service runs it as root, so it must be a root-owned regular file, not group- or world-writable, in directories that are root-owned and not group- or world-writable; otherwise the connection fails (pick it under a root-owned directory such as `/usr/local/libexec`, not in your home). The editors have a file chooser icon in the field |
@@ -388,7 +386,7 @@ Older versions added `resolve [!UNAVAIL=return]` to the `hosts:` line of `/etc/n
 
 - GNOME plugins: `libglib2.0-dev`, `libnm-dev`, `libgtk-3-dev`, `libgtk-4-dev`, `libnma-dev`
 - Plasma plugin: `cmake`, `extra-cmake-modules`, `plasma-nm-dev`, Qt5 libraries
-- VPN client: `cargo` (Rust), `libssl-dev`, `libopenconnect-dev`
+- VPN client: `cargo` (Rust), `libopenconnect-dev`
 
 ### Build
 
@@ -416,7 +414,7 @@ cd plugins/plasma && ./build.sh  # Build only Plasma plugin
 
 ## GlobalProtect-openconnect version
 
-Upstream version: [`v3.2.0`](https://github.com/yuezk/GlobalProtect-openconnect/releases/tag/v3.2.0)
+Upstream version: [`v3.8.0`](https://github.com/yuezk/GlobalProtect-openconnect/releases/tag/v3.8.0)
 
 The `external/GlobalProtect-openconnect` submodule is pinned to a release tag,
 never to upstream `main`.
@@ -496,21 +494,10 @@ That error on its own does **not** mean the VPN is broken — it just
 means the service is already running. The actual error from a failing
 VPN connect will be in `journalctl -u nm-gpclient`.
 
-### The VPN fails immediately with an SSL error
+### Portals with an old TLS stack
 
-```
-error:0A000152:SSL routines:final_renegotiate:unsafe legacy renegotiation disabled
-```
-
-The portal's TLS stack needs renegotiation that OpenSSL 3 refuses by default, so
-the connection dies before any browser can open. The service notices this, and
-retries once with gpclient's `--fix-openssl` workaround, then records it in the
-profile (**Legacy TLS renegotiation: Always on** in the editor) so the failed
-first attempt does not repeat. To set it up front, or to turn it off:
-
-```bash
-nmcli connection modify "My VPN" +vpn.data fix-openssl=true    # or false
-```
+Portals that need legacy TLS renegotiation work without any setting since
+upstream gpclient 3.3.0. A `fix-openssl` key left in an older profile is ignored.
 
 ### Two browser windows open for one connection
 

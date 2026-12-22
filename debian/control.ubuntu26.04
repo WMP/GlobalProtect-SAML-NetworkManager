@@ -24,7 +24,6 @@ Build-Depends: debhelper-compat (= 13),
                plasma-nm,
                curl,
                python3:any,
-               libssl-dev,
                libdbus-1-dev,
                libopenconnect-dev,
                libwebkit2gtk-4.1-dev

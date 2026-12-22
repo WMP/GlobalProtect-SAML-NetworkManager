@@ -4,7 +4,7 @@
 `service/nm-gpclient-service.py` runs `gpclient --log-format json` under a PTY.
 It reads the level and the message of each JSON log record, and the text that
 gpclient prints without the logger: gateway lists, username, password and OTP
-prompts and banners. What gpclient logs or reports (gateway count and choice,
+prompts and banners. What gpclient logs or reports (gateway choice,
 tunnel settings, TLS and internal network errors, the `--as-gateway` hint) is
 matched on the message of a JSON record only, never on a plain line: a prompt
 line or text from the portal cannot fake such a match. A change of one of these texts breaks the service without any
@@ -158,7 +158,7 @@ The check runs again when a label is added or removed.
    | `gateway-selection` | A portal with more than one gateway: the gateway list and the choice work (or `n/a`). |
    | `credentials-prompt` | A portal with user name and password: the dialog asks and the login works (or `n/a`). |
    | `otp-prompt` | A gateway with MFA or an OTP: the dialog asks for the code (or `n/a`). |
-   | `fix-openssl` | A server with legacy TLS renegotiation: the retry with `--fix-openssl` works (or `n/a`). |
+   | `fix-openssl` | Always `n/a` from upstream 3.3.0 on: its TLS stack accepts such servers by itself. |
    | `hip` | A connection with HIP enabled works (or `n/a`). |
 
    `install`, `saml-login`, `disconnect` and `reconnect` must be `pass`. The

@@ -38,7 +38,6 @@ struct _NMGpclientEditor {
     GtkCheckButton *hip_check;
     GtkWidget *hip_script_label;
     GtkEntry *hip_script_entry;
-    GtkComboBoxText *fix_openssl_combo;
     GtkComboBoxText *saml_auth_combo;
     GtkEntry *usercert_entry;
     GtkEntry *userkey_entry;
@@ -508,27 +507,6 @@ build_ui (NMGpclientEditor *self)
     gtk_box_pack_start (GTK_BOX (mtu_box), mtu_hint, FALSE, FALSE, 0);
     gtk_grid_attach (GTK_GRID (widget), mtu_box, 1, row++, 1, 1);
 
-    /* Legacy TLS renegotiation workaround */
-    label = gtk_label_new (_("Legacy TLS renegotiation:"));
-    gtk_widget_set_halign (label, GTK_ALIGN_START);
-    gtk_grid_attach (GTK_GRID (widget), label, 0, row, 1, 1);
-
-    self->fix_openssl_combo = GTK_COMBO_BOX_TEXT (gtk_combo_box_text_new ());
-    gtk_widget_set_hexpand (GTK_WIDGET (self->fix_openssl_combo), TRUE);
-    gtk_combo_box_text_append_text (self->fix_openssl_combo, _("Automatic (enable when the portal needs it)"));
-    gtk_combo_box_text_append_text (self->fix_openssl_combo, _("Always on"));
-    gtk_combo_box_text_append_text (self->fix_openssl_combo, _("Never"));
-    gtk_widget_set_tooltip_text (GTK_WIDGET (self->fix_openssl_combo),
-        _("Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses "
-        "by default.\n"
-        "Automatic: retry once with the workaround when the portal asks for it, "
-        "and switch this setting to \"Always on\" afterwards, so the failed first "
-        "attempt does not repeat."));
-    gtk_combo_box_set_active (GTK_COMBO_BOX (self->fix_openssl_combo),
-                              nm_gpclient_editor_fix_openssl_index (s_vpn));
-    g_signal_connect (G_OBJECT (self->fix_openssl_combo), "changed", G_CALLBACK (stuff_changed_cb), self);
-    gtk_grid_attach (GTK_GRID (widget), GTK_WIDGET (self->fix_openssl_combo), 1, row++, 1, 1);
-
     /* DNS */
     label = gtk_label_new (_("DNS Servers:"));
     gtk_widget_set_halign (label, GTK_ALIGN_START);
@@ -780,10 +758,6 @@ update_connection (NMVpnEditor *iface,
     if (self->dns_entry)
         nm_gpclient_editor_set_or_remove (s_vpn, "dns", gtk_entry_get_text (self->dns_entry));
 
-    if (self->fix_openssl_combo)
-        nm_gpclient_editor_save_fix_openssl (s_vpn,
-            gtk_combo_box_get_active (GTK_COMBO_BOX (self->fix_openssl_combo)));
-
     if (self->saml_auth_combo)
         nm_gpclient_editor_save_saml_auth (s_vpn,
             gtk_combo_box_get_active (GTK_COMBO_BOX (self->saml_auth_combo)));
@@ -880,7 +854,6 @@ nm_gpclient_editor_init (NMGpclientEditor *self)
     self->hip_check = NULL;
     self->hip_script_label = NULL;
     self->hip_script_entry = NULL;
-    self->fix_openssl_combo = NULL;
     self->saml_auth_combo = NULL;
     self->usercert_entry = NULL;
     self->userkey_entry = NULL;

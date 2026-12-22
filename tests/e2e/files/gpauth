@@ -1,7 +1,7 @@
 #!/usr/bin/python3
 """Fake gpauth for the README demo (installed as /usr/bin/gpauth, desktop user).
 
-  gpauth --log-format json [--gateway] [--fix-openssl] --browser=<path> -- <server>
+  gpauth --log-format json [--gateway] --browser=<path> -- <server>
   gpauth --browser <path> <url>            (older form)
 
 Starts `<path> <url>` detached (the real gpauth does the same; the path is
@@ -47,7 +47,6 @@ def main():
     parser = argparse.ArgumentParser(prog="gpauth")
     parser.add_argument("--log-format", choices=("text", "json"), default="text")
     parser.add_argument("--gateway", action="store_true")
-    parser.add_argument("--fix-openssl", action="store_true")
     parser.add_argument("--browser", required=True)  # "--browser=<path>" or "--browser <path>"
     parser.add_argument("server")  # a portal name, or a URL in the older form
     args = parser.parse_args()

@@ -483,7 +483,6 @@ class TestEditorSourcesHandleBooleansAndGateway:
         text = self._read("plugins", "gnome", source)
 
         assert text.count('g_ascii_strcasecmp (value ? value : "", "true") == 0') >= 2
-        assert 'g_ascii_strcasecmp (value ? value : "", "false") == 0' in text
         assert 'g_ascii_strcasecmp (value, "true") == 0' in text
 
     @pytest.mark.parametrize("source", ["nm-gpclient-editor.c", "nm-gpclient-editor-gtk3.c"])

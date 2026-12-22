@@ -95,7 +95,7 @@ class TestMaskSecrets:
 
     @pytest.mark.parametrize(
         "line",
-        ["? Continue: yes", "Found 1 gateways in portal config", "key=value"],
+        ["? Continue: yes", "Got 1 cookies", "key=value"],
     )
     def test_short_secret_is_not_masked_inside_other_words(
         self, service_module, line

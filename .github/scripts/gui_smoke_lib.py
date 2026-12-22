@@ -256,7 +256,7 @@ def vpn_data():
         "as-gateway": "true",
         "preferred-gateway": PREFERRED,
         "gateway-list": GATEWAY_LIST,
-        "gateway-list-count": "2",
+        "gateway-list-count": "2",  # left by 2.0.x: the editor keeps unknown keys
         "username": USERNAME,
         "auth-mode": "credentials",
     }

@@ -34,10 +34,6 @@ msgstr ""
 "Alamat portal GlobalProtect (mis. vpn.company.com).\n"
 "Jika organisasi Anda memberi alamat gateway, centang juga “Alamat adalah gateway” di bawah."
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Always on"
-msgstr "Selalu aktif"
-
 #: auth-dialog/nm-gpclient-auth-dialog.py
 #, python-format
 msgid "Authenticate VPN: %s"
@@ -55,10 +51,6 @@ msgstr "Autentikasi:"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Automatic"
 msgstr "Otomatis"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Automatic (enable when the portal needs it)"
-msgstr "Otomatis (aktifkan saat portal memerlukannya)"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Browser (SAML, passkey, 2FA)"
@@ -150,10 +142,6 @@ msgstr ""
 "Berapa lama NetworkManager menunggu VPN terhubung, termasuk login di peramban (vpn.timeout).\n"
 "0 memakai bawaan NetworkManager, biasanya 60 s - sering terlalu singkat untuk login SAML dengan MFA. Koneksi baru dengan autentikasi peramban dimulai dengan 360 s. Selama koneksi tidak punya batas waktu sendiri (0) dan Anda belum mengubah kolom ini, memilih autentikasi peramban menetapkan 360 s."
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Legacy TLS renegotiation:"
-msgstr "Renegosiasi TLS lama:"
-
 #: plugins/gnome/nm-gpclient-editor-common.h
 msgid "Linux"
 msgstr "Linux"
@@ -175,10 +163,6 @@ msgstr ""
 "Ukuran maksimum paket di dalam tunnel.\n"
 "0 = Otomatis. Menurunkannya (misalnya ke 1300-1400) dapat membantu saat tunnel beralih dari ESP ke HTTPS dengan “Message too long”.\n"
 "Hanya berpengaruh jika gateway tidak mengirim MTU sendiri. Nilai 1 sampai 575 disimpan sebagai 576, nilai terendah yang dipakai."
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Never"
-msgstr "Tidak pernah"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Operating system:"
@@ -213,14 +197,6 @@ msgstr "Kata sandi:"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Portal or gateway address:"
 msgstr "Alamat portal atau gateway:"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
-msgstr ""
-"Portal dengan stack TLS lama memerlukan renegosiasi yang ditolak OpenSSL 3 secara bawaan.\n"
-"Otomatis: coba lagi sekali dengan solusi sementara saat portal memintanya, lalu ubah pengaturan ini ke “Selalu aktif”, agar percobaan pertama yang gagal tidak berulang."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Preferred gateway:"

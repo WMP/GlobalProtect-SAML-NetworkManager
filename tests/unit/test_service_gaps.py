@@ -1,6 +1,6 @@
 """
 Tests for branches of the nm-gpclient service that no other unit test reaches
-(issue #55): gpclient start-up and output monitor, the OpenSSL retry, stopping
+(issue #55): gpclient start-up and output monitor, stopping
 gpclient, closing the PTY, the debounced prompt checks, profile writes over D-Bus,
 the interactive secret request and a few small helpers.
 
@@ -713,74 +713,50 @@ class TestMonitorGpclientOutput:
         assert "Error monitoring" not in _log_text(caplog, service_module)
 
 
-# --- _retry_with_openssl_fix ----------------------------------------------------
+# --- _restart_gpclient ----------------------------------------------------------
 
 
-class TestRetryWithOpensslFix:
-    def _ready(self, service_module, start_result):
+class TestRestartGpclient:
+    def _restart(self, service_module, start_result, prompt_task_done):
         plugin = _plugin(service_module)
-        plugin._openssl_error_seen = True
-        starts = []
 
         async def noop():
             return {}
 
         async def start():
-            starts.append(True)
             return start_result
 
         plugin._cleanup_stale_gpd0 = noop
         plugin._start_gpclient = start
-        return plugin, starts
+
+        async def go():
+            task = asyncio.ensure_future(asyncio.sleep(0 if prompt_task_done else 60))
+            if prompt_task_done:
+                await task
+            plugin._prompt_task = task
+            result = await plugin._restart_gpclient()
+            await asyncio.sleep(0)
+            return result, task
+
+        result, task = asyncio.run(go())
+        assert plugin._prompt_task is None
+        return result, task
 
     def test_pending_prompt_task_is_cancelled(self, service_module):
-        plugin, starts = self._ready(service_module, True)
-
-        async def go():
-            pending = asyncio.ensure_future(asyncio.sleep(60))
-            plugin._prompt_task = pending
-            result = await plugin._retry_with_openssl_fix()
-            await asyncio.sleep(0)
-            return result, pending
-
-        result, pending = asyncio.run(go())
+        result, task = self._restart(service_module, True, prompt_task_done=False)
 
         assert result is True
-        assert pending.cancelled()
-        assert plugin._prompt_task is None
-        assert starts == [True]
-        assert plugin.fix_openssl is True and plugin._openssl_retried is True
+        assert task.cancelled()
 
     def test_finished_prompt_task_is_left_alone(self, service_module):
-        plugin, _ = self._ready(service_module, True)
+        _, task = self._restart(service_module, True, prompt_task_done=True)
 
-        async def go():
-            done = asyncio.ensure_future(asyncio.sleep(0))
-            await done
-            plugin._prompt_task = done
-            await plugin._retry_with_openssl_fix()
-            return done
+        assert not task.cancelled()
 
-        assert not asyncio.run(go()).cancelled()
+    def test_a_failed_start_is_reported(self, service_module):
+        result, _ = self._restart(service_module, False, prompt_task_done=True)
 
-    def test_restart_that_fails_reports_false(self, service_module, caplog):
-        plugin, starts = self._ready(service_module, False)
-        with caplog.at_level(logging.INFO, logger=service_module.logger.name):
-            assert asyncio.run(plugin._retry_with_openssl_fix()) is False
-        assert starts == [True]
-        assert "Failed to restart gpclient with --fix-openssl" in _log_text(
-            caplog, service_module
-        )
-
-    @pytest.mark.parametrize("seen, retried", [(False, False), (True, True)])
-    def test_no_restart_without_a_fresh_legacy_error(
-        self, service_module, seen, retried
-    ):
-        plugin, starts = self._ready(service_module, True)
-        plugin._openssl_error_seen = seen
-        plugin._openssl_retried = retried
-        assert asyncio.run(plugin._retry_with_openssl_fix()) is False
-        assert starts == []
+        assert result is False
 
 
 # --- _schedule_prompt_check: debounced checks that find new output -------------
@@ -1267,32 +1243,17 @@ class TestUpdateProfileDropsSecrets:
         assert nm.secrets == {"password": "s3cret"}
 
 
-class TestWriteVpnData:
-    def test_one_key_is_one_update(self, service_module, nm):
-        plugin = _connected_plugin(service_module)
-
-        assert asyncio.run(plugin._write_vpn_data("fix-openssl", "true")) is True
-
-        (_, sent, _flags, _args) = nm.named("Update2")[0]
-        assert sent["vpn"]["data"][1]["fix-openssl"] == "true"
-        assert len(nm.named("Update2")) == 1
-
-    def test_a_failed_write_is_false(self, service_module, nm):
-        nm.errors["Update2"] = RuntimeError("denied")
-        plugin = _connected_plugin(service_module)
-
-        assert asyncio.run(plugin._write_vpn_data("fix-openssl", "true")) is False
-
-
 class TestPersistThroughUpdate2:
     def _plugin(self, service_module):
         plugin = _connected_plugin(service_module)
         plugin._gateway_list = ["gw-a", "gw-b"]
         plugin._lap_entries = ["gw-a", "gw-b"]
-        plugin._gateway_count = 2
         return plugin
 
-    def test_whole_list_and_count_are_one_update(self, service_module, nm):
+    def test_whole_list_is_one_update_and_an_old_count_is_left_alone(
+        self, service_module, nm
+    ):
+        nm.settings["vpn"]["data"][1]["gateway-list-count"] = "7"
         plugin = self._plugin(service_module)
 
         asyncio.run(plugin._persist_gateway_list())
@@ -1300,12 +1261,11 @@ class TestPersistThroughUpdate2:
         assert len(nm.named("Update2")) == 1
         data = nm.settings["vpn"]["data"][1]
         assert data["gateway-list"] == "gw-a;gw-b"
-        assert data["gateway-list-count"] == "2"
+        assert data["gateway-list-count"] == "7"  # ignored, not rewritten
         assert data["gateway"] == "vpn.example.com"
         assert plugin._stored_gateway_list == "gw-a;gw-b"
-        assert plugin._stored_gateway_count == 2
 
-    def test_failed_update_stores_neither_list_nor_count(self, service_module, nm):
+    def test_failed_update_stores_nothing(self, service_module, nm):
         nm.errors["Update2"] = RuntimeError("denied")
         plugin = self._plugin(service_module)
         plugin._stored_gateway_list = "gw-old"
@@ -1314,69 +1274,15 @@ class TestPersistThroughUpdate2:
 
         assert len(nm.named("Update2")) == 1
         assert plugin._stored_gateway_list == "gw-old"
-        assert plugin._stored_gateway_count is None
         assert "gateway-list" not in nm.settings["vpn"]["data"][1]
-
-    def test_only_the_changed_count_is_written(self, service_module, nm):
-        plugin = self._plugin(service_module)
-        plugin._stored_gateway_list = "gw-a;gw-b"
-
-        asyncio.run(plugin._persist_gateway_list())
-
-        data = nm.settings["vpn"]["data"][1]
-        assert data["gateway-list-count"] == "2"
-        assert "gateway-list" not in data
 
     def test_unchanged_list_writes_nothing(self, service_module, nm):
         plugin = self._plugin(service_module)
         plugin._stored_gateway_list = "gw-a;gw-b"
-        plugin._stored_gateway_count = 2
 
         asyncio.run(plugin._persist_gateway_list())
 
         assert nm.calls == []
-
-    def test_fix_openssl_is_stored_after_a_retry(self, service_module, nm):
-        plugin = _connected_plugin(service_module)
-        plugin._openssl_retried = True
-        plugin.fix_openssl = True
-        plugin.fix_openssl_mode = "auto"
-
-        asyncio.run(plugin._persist_fix_openssl())
-
-        assert nm.settings["vpn"]["data"][1]["fix-openssl"] == "true"
-        assert plugin.fix_openssl_mode == "true"
-
-    @pytest.mark.parametrize(
-        "retried, fix, mode",
-        [
-            (False, True, "auto"),  # no retry: nothing was learned
-            (True, False, "auto"),  # flag not in use
-            (True, True, "true"),  # already in the profile
-        ],
-    )
-    def test_fix_openssl_is_not_stored_otherwise(
-        self, service_module, nm, retried, fix, mode
-    ):
-        plugin = _connected_plugin(service_module)
-        plugin._openssl_retried = retried
-        plugin.fix_openssl = fix
-        plugin.fix_openssl_mode = mode
-
-        asyncio.run(plugin._persist_fix_openssl())
-
-        assert nm.calls == []
-
-    def test_failed_fix_openssl_write_keeps_the_mode(self, service_module, nm):
-        nm.errors["Update2"] = RuntimeError("denied")
-        plugin = _connected_plugin(service_module)
-        plugin._openssl_retried = True
-        plugin.fix_openssl = True
-        plugin.fix_openssl_mode = "auto"
-
-        asyncio.run(plugin._persist_fix_openssl())
-
-        assert plugin.fix_openssl_mode == "auto"
 
 
 class TestFlushPendingFlagsThroughUpdate2:

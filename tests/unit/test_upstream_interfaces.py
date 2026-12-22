@@ -86,7 +86,6 @@ def start_env(service_module, monkeypatch, tmp_path):
 
 def test_start_gpclient_passes_flags_and_environment(start_env):
     plugin = start_env.plugin
-    plugin.fix_openssl = True
     plugin.as_gateway = True
     plugin.vpn_username = "alice"
     plugin.browser_target = "/usr/bin/firefox"
@@ -100,7 +99,6 @@ def test_start_gpclient_passes_flags_and_environment(start_env):
     assert dumped["argv"] == [
         "--log-format",
         "json",
-        "--fix-openssl",
         "connect",
         "--hip",
         "--as-gateway",
@@ -120,7 +118,7 @@ def test_start_gpclient_leaves_out_optional_flags_by_default(start_env):
     assert start_env.start() is True  # _start_gpclient
 
     dumped = json.loads(start_env.dump.read_text())
-    for flag in ("--fix-openssl", "--as-gateway", "--user"):
+    for flag in ("--as-gateway", "--user"):
         assert flag not in dumped["argv"]
     assert "GP_BROWSER" not in dumped["env"]
 

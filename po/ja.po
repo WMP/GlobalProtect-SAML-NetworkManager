@@ -35,10 +35,6 @@ msgstr ""
 "GlobalProtect ポータルのアドレス (例: vpn.company.com)。\n"
 "お使いの組織からゲートウェイのアドレスを受け取った場合は、下の「アドレスはゲートウェイです」にもチェックを入れてください。"
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Always on"
-msgstr "常に有効"
-
 #: auth-dialog/nm-gpclient-auth-dialog.py
 #, python-format
 msgid "Authenticate VPN: %s"
@@ -56,10 +52,6 @@ msgstr "認証:"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Automatic"
 msgstr "自動"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Automatic (enable when the portal needs it)"
-msgstr "自動 (ポータルが必要とするときに有効化)"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Browser (SAML, passkey, 2FA)"
@@ -159,10 +151,6 @@ msgstr ""
 "ブラウザーでのログインを含め、VPN の接続を NetworkManager が待つ時間 (vpn.timeout)。\n"
 "0 は NetworkManager の既定値 (通常 60 秒) を使用します。MFA を使う SAML ログインには短すぎることがよくあります。ブラウザー認証の新しい接続は 360 秒で始まります。接続に独自のタイムアウトがなく (0)、このフィールドを変更していない間は、ブラウザー認証を選ぶと 360 秒に設定されます。"
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Legacy TLS renegotiation:"
-msgstr "レガシー TLS 再ネゴシエーション:"
-
 #: plugins/gnome/nm-gpclient-editor-common.h
 msgid "Linux"
 msgstr "Linux"
@@ -186,10 +174,6 @@ msgstr ""
 "トンネル内のパケットの最大サイズ。\n"
 "0 = 自動。値を下げる (例: 1300-1400) と、トンネルが ESP から HTTPS にフォールバックして \"Message too long\" が出る場合に改善することがあります。\n"
 "ゲートウェイが独自の MTU を送らない場合にのみ有効です。1 から 575 の値は、使用できる最小値の 576 として保存されます。"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Never"
-msgstr "しない"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Operating system:"
@@ -231,17 +215,6 @@ msgstr "パスワード:"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Portal or gateway address:"
 msgstr "ポータルまたはゲートウェイのアドレス:"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by "
-"default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and "
-"switch this setting to \"Always on\" afterwards, so the failed first attempt "
-"does not repeat."
-msgstr ""
-"古い TLS スタックを使うポータルには再ネゴシエーションが必要ですが、OpenSSL 3 は既定で拒否します。\n"
-"自動: ポータルが求めたときに回避策を使って 1 回再試行し、その後この設定を「常に有効」に切り替えて、失敗する最初の試行を繰り返さないようにします。"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Preferred gateway:"

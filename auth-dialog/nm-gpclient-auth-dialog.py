@@ -88,12 +88,6 @@ SAML_STANDARD = "standard"
 # command or a line of its own
 UNSAFE_SERVER_RE = re.compile(r"[\s\x00-\x1f\x7f]")
 BROWSER_RE = re.compile(r"^(?:/[^\s\x00-\x1f\x7f]*|[A-Za-z0-9][A-Za-z0-9._+-]*)$")
-# gpauth fails with the same errors as gpclient (see the service)
-OPENSSL_LEGACY_RE = re.compile(
-    r"unsafe legacy renegotiation disabled"
-    r"|requires unsafe legacy TLS renegotiation"
-    r"|--fix-openssl"
-)
 NON_SAML_RE = re.compile(r"non-SAML prelogin")
 
 
@@ -206,8 +200,6 @@ def parse_saml_hint(text):
         raise ValueError("the SAML hint has no valid server")
     if not isinstance(saml.get("gateway"), bool):
         raise ValueError("the SAML hint has no valid gateway flag")
-    if saml.get("fix_openssl") not in ("auto", "true", "false"):
-        raise ValueError("the SAML hint has no valid fix_openssl")
     browser = saml.get("browser")
     if not isinstance(browser, str) or not BROWSER_RE.match(browser):
         raise ValueError("the SAML hint has no valid browser")
@@ -236,14 +228,12 @@ def parse_hints(raw_hints):
     return keys, message, saml
 
 
-def run_gpauth_once(saml, fix_openssl):
+def run_gpauth_once(saml):
     """Run gpauth; (exit status, stdout, stderr). SIGTERM, or the end of stdin
     (the agent is gone), stops it."""
     cmd = [GPAUTH_BINARY, "--log-format", "json"]
     if saml["gateway"]:
         cmd.append("--gateway")
-    if fix_openssl:
-        cmd.append("--fix-openssl")
     if saml.get("os"):
         cmd.append(f"--os={saml['os']}")
     cmd += [f"--browser={saml['browser']}", "--", saml["server"]]
@@ -294,35 +284,25 @@ def run_gpauth_once(saml, fix_openssl):
 def run_gpauth(saml):
     """The answer for the service: gpauth's success line, "standard" for a
     server without SAML, None when the login did not succeed"""
-    retried = saml["fix_openssl"] == "true"  # already passed from the start
-    fix = retried
-    while True:
-        try:
-            status, stdout, stderr = run_gpauth_once(saml, fix)
-        except OSError as e:
-            print(f"Cannot run {GPAUTH_BINARY}: {e}", file=sys.stderr)
-            return None
-        lines = [line for line in stdout.splitlines() if line.strip()]
-        if status == 0 and lines:
-            try:
-                result = json.loads(lines[-1])
-            except (ValueError, RecursionError):
-                result = None
-            if isinstance(result, dict) and "success" in result:
-                return lines[-1]
-            print("The SAML login did not succeed", file=sys.stderr)
-            return None
-        if status == 1 and NON_SAML_RE.search(stderr):
-            return SAML_STANDARD
-        if (
-            saml["fix_openssl"] == "auto"
-            and not retried
-            and OPENSSL_LEGACY_RE.search(stderr)
-        ):
-            retried = fix = True
-            continue
-        print(f"gpauth failed (status {status})", file=sys.stderr)
+    try:
+        status, stdout, stderr = run_gpauth_once(saml)
+    except OSError as e:
+        print(f"Cannot run {GPAUTH_BINARY}: {e}", file=sys.stderr)
         return None
+    lines = [line for line in stdout.splitlines() if line.strip()]
+    if status == 0 and lines:
+        try:
+            result = json.loads(lines[-1])
+        except (ValueError, RecursionError):
+            result = None
+        if isinstance(result, dict) and "success" in result:
+            return lines[-1]
+        print("The SAML login did not succeed", file=sys.stderr)
+        return None
+    if status == 1 and NON_SAML_RE.search(stderr):
+        return SAML_STANDARD
+    print(f"gpauth failed (status {status})", file=sys.stderr)
+    return None
 
 
 def answer_saml(args, saml, message):

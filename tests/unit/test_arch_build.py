@@ -182,8 +182,8 @@ TOP_VERSION = re.match(r"\S+ \(([^)]+)\)", read("debian/changelog")).group(1)
     ("pkgver=" + TOP_VERSION + "\n", "pkgver=1.9.9\n", "pkgver"),
     ("_sdbus_version=0.14.3", "_sdbus_version=0.14.2", "sdbus version"),
     ("_sdbus_sha256=4ec4", "_sdbus_sha256=0000", "sdbus sha256"),
-    ("#commit=915c130c", "#commit=015c130c", "GlobalProtect-openconnect is not pinned"),
-    ("#commit=33b3d7a0", "#commit=03b3d7a0", "openconnect is not pinned"),
+    ("#commit=d16705f0", "#commit=016705f0", "GlobalProtect-openconnect is not pinned"),
+    ("#commit=d5094312", "#commit=05094312", "openconnect is not pinned"),
     ("#commit=f8a8c1f5", "#commit=08a8c1f5", "libxml2 is not pinned"),
     ("github.com/yuezk/openconnect.git", "github.com/yuezk/openconnect2.git", "URL of openconnect"),
     ("github.com/GNOME/libxml2.git", "github.com/GNOME/libxml3.git", "URL of libxml2"),
@@ -223,7 +223,7 @@ def test_pkgbuild_core_package_conflicts_with_the_aur_packages_of_upstream():
 
 def test_pkgbuild_depends_on_what_the_binaries_link():
     core = pkgbuild_function("package_network-manager-gpclient")
-    for dependency in ("networkmanager", "openconnect", "vpnc", "webkit2gtk-4.1", "libsoup3", "gtk3", "openssl", "xdg-utils"):
+    for dependency in ("networkmanager", "openconnect", "vpnc", "webkit2gtk-4.1", "libsoup3", "gtk3", "xdg-utils"):
         assert re.search(r"(?<![\w-])%s(?![\w-])" % re.escape(dependency), core), dependency
     assert "plasma-nm" in pkgbuild_function("package_network-manager-gpclient-plasma")
     assert "libnma-gtk4" in pkgbuild_function("package_network-manager-gpclient-gnome")

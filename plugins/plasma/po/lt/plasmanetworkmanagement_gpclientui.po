@@ -42,11 +42,6 @@ msgstr ""
 "GlobalProtect portalo adresas (pvz., vpn.company.com).\n"
 "Jei jūsų organizacija davė šliuzo adresą, taip pat pažymėkite „Adresas yra šliuzas“ žemiau."
 
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Always on"
-msgstr "Visada įjungta"
-
 #: rc.cpp
 #, kde-format
 msgid "Authentication:"
@@ -56,11 +51,6 @@ msgstr "Tapatybės patvirtinimas:"
 #, kde-format
 msgid "Automatic"
 msgstr "Automatinis"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Automatic (enable when the portal needs it)"
-msgstr "Automatinis (įjungti, kai portalui reikia)"
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -172,11 +162,6 @@ msgstr ""
 msgid "Leave empty for automatic VPN DNS (recommended)"
 msgstr "Palikite tuščią automatiniam VPN DNS (rekomenduojama)"
 
-#: rc.cpp
-#, kde-format
-msgid "Legacy TLS renegotiation:"
-msgstr "Senasis TLS pakartotinis derinimas:"
-
 #: gpclientwidget.cpp
 #, kde-format
 msgid "Linux"
@@ -210,11 +195,6 @@ msgstr ""
 #, kde-format
 msgid "NetworkManager default (usually 60 s)"
 msgstr "Numatytoji NetworkManager (paprastai 60 s)"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Never"
-msgstr "Niekada"
 
 #: rc.cpp
 #, kde-format
@@ -266,18 +246,6 @@ msgstr "Slaptažodis:"
 #, kde-format
 msgid "Portal or gateway address:"
 msgstr "Portalo arba šliuzo adresas:"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by "
-"default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and "
-"switch this setting to \"Always on\" afterwards, so the failed first attempt "
-"does not repeat."
-msgstr ""
-"Portalams su sena TLS krūva reikia pakartotinio derinimo, kurio OpenSSL 3 pagal numatytuosius nustatymus neleidžia.\n"
-"Automatinis: kartą bandyti dar kartą naudojant apėjimo būdą, kai to prašo portalas, o paskui perjungti šį nustatymą į „Visada įjungta“, kad nepavykęs pirmas bandymas nebesikartotų."
 
 #: rc.cpp
 #, kde-format

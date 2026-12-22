@@ -56,8 +56,8 @@ GitHub Pages.
 - Every connection setting a user can set with `nmcli` (a `vpn.data` key in the
   README settings table) is also in the GNOME editors (GTK3 and GTK4) and in the
   Plasma editor (`plugins/plasma/`). Add a new setting to all of them in the
-  same PR. Exceptions: keys the service writes itself (`gateway-list`,
-  `gateway-list-count`), `otp-flags` and `gpauth-result-flags` (the editors
+  same PR. Exceptions: keys the service writes itself (`gateway-list`),
+  `otp-flags` and `gpauth-result-flags` (the editors
   only write the default for a new connection), and `dns-domains`, for which the editors use
   NetworkManager's own search domains field (IPv4 tab).
 - Every text a user sees is translatable: `_()`/`N_()` in the GNOME editors and the

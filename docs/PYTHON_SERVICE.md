@@ -234,7 +234,7 @@ The service gives gpclient two variables, which the hook needs:
 - `GPCLIENT_NM_NOTIFY`: the absolute path of the service program (the file
   NetworkManager started).
 - `GPCLIENT_NM_TOKEN`: a new random token (`secrets.token_hex(16)`) for every
-  start of gpclient, also the one after `--fix-openssl`. It is forgotten on
+  start of gpclient, also after a restart. It is forgotten on
   `Disconnect()`.
 
 The hook does nothing without both, so a gpclient started by hand is not
@@ -273,7 +273,7 @@ On `connect` the service:
    1.36 and 1.46 read both from that key); without a server address, the
    tunnel's own address
 3. Emits `StateChanged(STARTED)`
-4. Starts a task that writes the gateway list and `fix-openssl` to the
+4. Starts a task that writes the gateway list to the
    profile. `Disconnect()` cancels it.
 
 On `reconnect` it only emits `Config` again, `Ip4Config` only with an IPv4

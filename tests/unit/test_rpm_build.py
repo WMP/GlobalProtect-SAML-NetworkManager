@@ -472,54 +472,17 @@ def test_install_test_needs_exactly_three_rpms(tmp_path):
         assert "expected 3 RPMs" in result.stderr
 
 
-# --- the functions of rpm/install-test.sh (sourced; ldd is a fake) ---
+# --- the functions of rpm/install-test.sh (sourced) ---
 
 
-def run_function(tmp_path, call, ldd_output=None):
-    bin_dir = tmp_path / "bin"
-    bin_dir.mkdir(exist_ok=True)
-    if ldd_output is not None:
-        (tmp_path / "ldd.out").write_text(ldd_output)
-        (bin_dir / "ldd").write_text(f'#!/bin/sh\ncat "{tmp_path}/ldd.out"\n')
-        (bin_dir / "ldd").chmod(0o755)
+def run_function(tmp_path, call):
     return subprocess.run(
         ["bash", "-c", f'. "{RPM_DIR}/install-test.sh"; {call}'],
         capture_output=True,
         text=True,
-        env={"PATH": f"{bin_dir}:{os.environ['PATH']}"},
+        cwd=tmp_path,
         check=False,
     )
-
-
-OPENSSL3 = "\tlibssl.so.3 => /lib64/libssl.so.3 (0x1)\n\tlibcrypto.so.3 => /lib64/libcrypto.so.3 (0x2)\n"
-
-
-# OpenSSL 4 as on Fedora 45 (CI, arm64): libssl.so.4
-OPENSSL4 = "\tlibssl.so.4 => /lib64/libssl.so.4 (0x1)\n\tlibcrypto.so.4 => /lib64/libcrypto.so.4 (0x2)\n"
-
-
-@pytest.mark.parametrize("ldd_output", [OPENSSL3, OPENSSL4])
-def test_check_openssl_accepts_openssl_3_and_later(tmp_path, ldd_output):
-    result = run_function(tmp_path, "check_openssl /bin/a /bin/b", ldd_output)
-    assert result.returncode == 0, result.stderr
-
-
-@pytest.mark.parametrize(
-    "ldd_output",
-    [
-        "\tlibssl.so.60 => /lib64/libssl.so.60 (0x1)\n\tlibcrypto.so.58 => /lib64/libcrypto.so.58 (0x2)\n",
-        "\tlibssl.so.59 (LIBRESSL_2.5) => /lib64/libssl.so.59 (0x1)\n",
-        "\tlibssl.so.1.1 => /lib64/libssl.so.1.1 (0x1)\n",
-        "\tlibssl.so.10 => /lib64/libssl.so.10 (0x1)\n",
-        "\tlibssl.so.0.9.8 => /lib64/libssl.so.0.9.8 (0x1)\n",
-        OPENSSL3 + "\tlibssl.so.60 => /lib64/libssl.so.60 (0x1)\n",
-        "\tlibc.so.6 => /lib64/libc.so.6 (0x1)\n",
-    ],
-)
-def test_check_openssl_rejects_other_libraries(tmp_path, ldd_output):
-    result = run_function(tmp_path, "check_openssl /bin/a", ldd_output)
-    assert result.returncode == 1
-    assert "FAIL" in result.stderr
 
 
 # The hooks of the package: the routing policy, and the two that tell the service
@@ -604,14 +567,8 @@ def test_check_vpnc_script_rejects_a_missing_script(tmp_path):
 # --- spec ---
 
 
-def test_spec_openssl_and_vpnc_script_per_family():
+def test_spec_vpnc_script_per_family():
     spec = read("rpm/network-manager-gpclient.spec")
-    suse, _, other = spec.partition("%if 0%{?suse_version}\n")[2].partition("%else\n")
-    assert "BuildRequires:  libopenssl-devel" in suse
-    assert "BuildConflicts: libressl-devel" in suse
-    assert "BuildRequires:  pkgconfig(openssl)" in other
-    # Not for openSUSE, where it resolves to LibreSSL
-    assert "BuildRequires:  pkgconfig(openssl)" not in suse
     assert "Requires:       vpnc\n%else\nRequires:       vpnc-script\n%endif" in spec
 
 

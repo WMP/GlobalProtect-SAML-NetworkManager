@@ -42,11 +42,6 @@ msgstr ""
 "GlobalProtect ポータルのアドレス (例: vpn.company.com)。\n"
 "お使いの組織からゲートウェイのアドレスを受け取った場合は、下の「アドレスはゲートウェイです」にもチェックを入れてください。"
 
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Always on"
-msgstr "常に有効"
-
 #: rc.cpp
 #, kde-format
 msgid "Authentication:"
@@ -56,11 +51,6 @@ msgstr "認証:"
 #, kde-format
 msgid "Automatic"
 msgstr "自動"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Automatic (enable when the portal needs it)"
-msgstr "自動 (ポータルが必要とするときに有効化)"
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -172,11 +162,6 @@ msgstr ""
 msgid "Leave empty for automatic VPN DNS (recommended)"
 msgstr "自動の VPN DNS を使う場合は空のままにします (推奨)"
 
-#: rc.cpp
-#, kde-format
-msgid "Legacy TLS renegotiation:"
-msgstr "レガシー TLS 再ネゴシエーション:"
-
 #: gpclientwidget.cpp
 #, kde-format
 msgid "Linux"
@@ -210,11 +195,6 @@ msgstr ""
 #, kde-format
 msgid "NetworkManager default (usually 60 s)"
 msgstr "NetworkManager の既定値 (通常 60 秒)"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Never"
-msgstr "しない"
 
 #: rc.cpp
 #, kde-format
@@ -266,18 +246,6 @@ msgstr "パスワード:"
 #, kde-format
 msgid "Portal or gateway address:"
 msgstr "ポータルまたはゲートウェイのアドレス:"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by "
-"default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and "
-"switch this setting to \"Always on\" afterwards, so the failed first attempt "
-"does not repeat."
-msgstr ""
-"古い TLS スタックを使うポータルには再ネゴシエーションが必要ですが、OpenSSL 3 は既定で拒否します。\n"
-"自動: ポータルが求めたときに回避策を使って 1 回再試行し、その後この設定を「常に有効」に切り替えて、失敗する最初の試行を繰り返さないようにします。"
 
 #: rc.cpp
 #, kde-format

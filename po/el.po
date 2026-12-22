@@ -34,10 +34,6 @@ msgstr ""
 "Διεύθυνση του portal GlobalProtect (π.χ. vpn.company.com).\n"
 "Αν ο οργανισμός σας σάς έδωσε αντί γι' αυτό διεύθυνση πύλης, επιλέξτε επίσης «Η διεύθυνση είναι πύλη» παρακάτω."
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Always on"
-msgstr "Πάντα ενεργό"
-
 #: auth-dialog/nm-gpclient-auth-dialog.py
 #, python-format
 msgid "Authenticate VPN: %s"
@@ -55,10 +51,6 @@ msgstr "Πιστοποίηση:"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Automatic"
 msgstr "Αυτόματα"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Automatic (enable when the portal needs it)"
-msgstr "Αυτόματο (ενεργοποίηση όταν το απαιτεί το portal)"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Browser (SAML, passkey, 2FA)"
@@ -150,10 +142,6 @@ msgstr ""
 "Πόσο περιμένει το NetworkManager να συνδεθεί το VPN, συμπεριλαμβανομένης της σύνδεσης στον περιηγητή (vpn.timeout).\n"
 "Το 0 χρησιμοποιεί την προεπιλογή του NetworkManager, συνήθως 60 s – συχνά πολύ μικρό για σύνδεση SAML με MFA. Μια νέα σύνδεση με πιστοποίηση μέσω περιηγητή ξεκινά με 360 s. Όσο μια σύνδεση δεν έχει δικό της χρονικό όριο (0) και δεν έχετε αλλάξει αυτό το πεδίο, η επιλογή πιστοποίησης μέσω περιηγητή ορίζει 360 s."
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Legacy TLS renegotiation:"
-msgstr "Παλαιού τύπου επαναδιαπραγμάτευση TLS:"
-
 #: plugins/gnome/nm-gpclient-editor-common.h
 msgid "Linux"
 msgstr "Linux"
@@ -175,10 +163,6 @@ msgstr ""
 "Μέγιστο μέγεθος πακέτου στη σήραγγα.\n"
 "0 = Αυτόματο. Η μείωσή του (για παράδειγμα σε 1300-1400) μπορεί να βοηθήσει όταν η σήραγγα επιστρέφει από ESP σε HTTPS με «Message too long».\n"
 "Επηρεάζει μόνο όταν η πύλη δεν στέλνει δική της MTU. Οι τιμές από 1 έως 575 αποθηκεύονται ως 576, την ελάχιστη τιμή που χρησιμοποιείται."
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Never"
-msgstr "Ποτέ"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Operating system:"
@@ -213,14 +197,6 @@ msgstr "Κωδικός πρόσβασης:"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Portal or gateway address:"
 msgstr "Διεύθυνση portal ή πύλης:"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
-msgstr ""
-"Τα portals με παλιά στοίβα TLS χρειάζονται επαναδιαπραγμάτευση, την οποία το OpenSSL 3 απορρίπτει από προεπιλογή.\n"
-"Αυτόματο: νέα προσπάθεια μία φορά με την προσωρινή λύση όταν το ζητήσει το portal και, στη συνέχεια, αλλαγή αυτής της ρύθμισης σε «Πάντα ενεργό», ώστε να μην επαναληφθεί η αποτυχημένη πρώτη προσπάθεια."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Preferred gateway:"

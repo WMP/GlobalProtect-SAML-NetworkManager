@@ -55,7 +55,7 @@ class TestAccepted:
         assert plugin._tunnel_up is True
         assert plugin._state == service_module.NM_VPN_SERVICE_STATE_STARTED
         # what the login taught us goes to the profile, after STARTED
-        assert plugin.persisted == ["gateways", "openssl"]
+        assert plugin.persisted == ["gateways"]
 
     def test_connect_reports_address_gateway_and_prefix(
         self, service_module, dbus_signals

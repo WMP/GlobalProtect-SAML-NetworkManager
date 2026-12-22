@@ -56,11 +56,7 @@ def activate(service_module, plugin, uuid="", **attributes):
     async def persist_gateways():
         plugin.persisted.append("gateways")
 
-    async def persist_openssl():
-        plugin.persisted.append("openssl")
-
     plugin._persist_gateway_list = persist_gateways
-    plugin._persist_fix_openssl = persist_openssl
     for name, value in attributes.items():
         setattr(plugin, name, value)
     return plugin

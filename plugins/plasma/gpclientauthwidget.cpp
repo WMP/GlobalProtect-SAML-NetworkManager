@@ -156,12 +156,10 @@ void GpclientAuthWidget::startSamlLogin(const QString &hint)
     // A hint that is not valid cancels the request, as in the GNOME auth dialog
     const QJsonObject saml = QJsonDocument::fromJson(hint.toUtf8()).object();
     const QString server = saml.value(QLatin1String("server")).toString();
-    const QString fixOpenssl = saml.value(QLatin1String("fix_openssl")).toString();
     const QString browser = saml.value(QLatin1String("browser")).toString();
     const QJsonValue target = saml.value(QLatin1String("browser_target"));
     const bool valid = validServer(server)
         && saml.value(QLatin1String("gateway")).isBool()
-        && (fixOpenssl == QLatin1String("auto") || fixOpenssl == QLatin1String("true") || fixOpenssl == QLatin1String("false"))
         && saml.value(QLatin1String("browser")).isString() && validBrowser(browser)
         && (target.isUndefined() || target.isNull() || (target.isString() && validBrowser(target.toString())));
     if (!valid) {
@@ -171,10 +169,8 @@ void GpclientAuthWidget::startSamlLogin(const QString &hint)
     }
     m_samlServer = server;
     m_samlGateway = saml.value(QLatin1String("gateway")).toBool();
-    m_samlFixOpenssl = fixOpenssl;
     m_samlBrowser = browser;
     m_samlBrowserTarget = target.toString();
-    m_samlRetried = (fixOpenssl == QLatin1String("true")); // already passed from the start
 
     m_gpauth = new QProcess(this);
     connect(m_gpauth, &QProcess::errorOccurred, this, [this](QProcess::ProcessError error) {
@@ -202,28 +198,19 @@ void GpclientAuthWidget::startSamlLogin(const QString &hint)
             }
         } else if (exitStatus == QProcess::NormalExit && status == 1 && err.contains(QLatin1String("non-SAML prelogin"))) {
             finishSamlLogin(QStringLiteral("standard")); // the server has no SAML login
-        } else if (m_samlFixOpenssl == QLatin1String("auto") && !m_samlRetried
-                   && (err.contains(QLatin1String("unsafe legacy renegotiation disabled"))
-                       || err.contains(QLatin1String("requires unsafe legacy TLS renegotiation"))
-                       || err.contains(QLatin1String("--fix-openssl")))) {
-            m_samlRetried = true;
-            runGpauth(true);
         } else {
             qWarning("gpclient: gpauth failed (status %d)", status);
             finishSamlLogin(QString());
         }
     });
-    runGpauth(m_samlRetried);
+    runGpauth();
 }
 
-void GpclientAuthWidget::runGpauth(bool fixOpenssl)
+void GpclientAuthWidget::runGpauth()
 {
     QStringList args{QStringLiteral("--log-format"), QStringLiteral("json")};
     if (m_samlGateway) {
         args << QStringLiteral("--gateway");
-    }
-    if (fixOpenssl) {
-        args << QStringLiteral("--fix-openssl");
     }
     args << QStringLiteral("--browser=") + m_samlBrowser << QStringLiteral("--") << m_samlServer;
 

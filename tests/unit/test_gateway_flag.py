@@ -220,6 +220,30 @@ class TestGatewayNotFoundRestart:
             dbus_signals
         )
 
+    @pytest.mark.parametrize("disconnect", [True, False])
+    def test_a_disconnect_during_the_restart_reports_no_failure(
+        self, service_module, monkeypatch, tmp_path, dbus_signals, disconnect
+    ):
+        calls = []
+
+        async def stop_gpauth(plugin):
+            calls.append(1)
+            if disconnect and len(calls) == 2:  # the restart's _start_gpclient
+                plugin._generation += 1
+
+        monkeypatch.setattr(
+            service_module.GpclientVPNPlugin, "_stop_remembered_gpauth", stop_gpauth
+        )
+
+        _, launches = _launches(
+            service_module, monkeypatch, tmp_path, not_found="flag",
+            preferred_gateway="gw-b", _stored_gateway_list=STORED,
+        )
+
+        failures = [s for s in dbus_signals if s[0] == "Failure"]
+        assert (failures == []) is disconnect
+        assert len(launches) == (1 if disconnect else 2)
+
     def test_no_restart_without_the_flag(self, service_module):
         # No --gateway was passed (not cached), so the error is none of ours
         plugin = service_module.GpclientVPNPlugin()
