@@ -346,16 +346,37 @@ def test_disconnect_resets_the_script(service_module, monkeypatch):
 
 # --- private connections ------------------------------------------------------
 
-PRIVATE = [
+PRIVATE = [  # private, limited to one user
     ["user:alice:"],
     ["user:alice"],
     ("as", ["user:alice:"]),
+    ["user:alice:", "user:alice"],  # the same user twice
+]
+NO_SINGLE_USER = [  # private, but no single user: refused (#184)
     ["user:alice:", "user:bob:"],
+    ("as", ["user:alice:", "user:bob:"]),
     ["group:wheel"],  # unknown, but not empty: fail closed
     ("user:alice:", "user:bob:"),  # a pair of entries, not (signature, value)
     "user:alice:",  # not a list: fail closed
 ]
 SHARED = [[], ("as", []), [""]]
+
+
+@pytest.mark.parametrize("permissions", NO_SINGLE_USER)
+def test_private_connection_without_a_single_user_is_refused(
+    service_module, monkeypatch, dbus_signals, caplog, permissions
+):
+    plugin = _plugin(service_module, monkeypatch)
+
+    with caplog.at_level("ERROR"):
+        with pytest.raises(
+            service_module.BadArgumentsError, match="limited to more than one user"
+        ):
+            connect(plugin, _conn(connection={"permissions": permissions}))
+
+    assert 'connection.permissions ""' in caplog.text
+    assert "start_gpclient" not in plugin.calls
+    assert ("Failure", service_module.NM_VPN_PLUGIN_FAILURE_CONNECT_FAILED) in dbus_signals
 
 
 def _no_validation(service_module, monkeypatch):
@@ -456,3 +477,13 @@ def test_shared_connection_is_not_private(service_module, monkeypatch, permissio
     connect(plugin, _conn(connection={"permissions": permissions}))
 
     assert plugin._private_connection is False
+    assert "start_gpclient" in plugin.calls
+
+
+def test_connection_without_permissions_is_accepted(service_module, monkeypatch):
+    plugin = _plugin(service_module, monkeypatch)
+
+    connect(plugin, _conn())
+
+    assert plugin._private_connection is False
+    assert "start_gpclient" in plugin.calls

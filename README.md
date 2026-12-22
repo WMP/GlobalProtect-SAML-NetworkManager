@@ -301,12 +301,17 @@ is set). NetworkManager 1.58 and later needs support from the plugin for such a
 connection, and this plugin has it
 ([#183](https://github.com/WMP/GlobalProtect-SAML-NetworkManager/issues/183)).
 
+- A private connection must name exactly one user. With several users the
+  activation fails, with every NetworkManager version (1.58 and later refuse it
+  themselves): the service cannot tell in whose session the login browser must
+  run ([#184](https://github.com/WMP/GlobalProtect-SAML-NetworkManager/issues/184)).
+  Limit the connection to one user, or make it available to all users.
 - A custom HIP script (`hip-script`) is not allowed in a private connection: the
   service runs it as root, and the owner of a private connection can change the
   script without admin rights. Make the connection available to all users to use
   a custom HIP script.
 - The certificate files (`usercert`, `userkey`) are read with the permissions of
-  the desktop user (for a connection limited to one user: that user).
+  the desktop user (for a private connection: its user).
 - The refusal of `hip-script` applies with every NetworkManager version, also
   before 1.58, where private connections worked without plugin support.
 
