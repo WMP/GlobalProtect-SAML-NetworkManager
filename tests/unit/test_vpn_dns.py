@@ -712,3 +712,61 @@ class TestDetectionReportsIp6Config:
             _detect(service_module, dbus_signals, env)
 
         assert "no IPv6 config" not in caplog.text
+
+
+UNUSED_DNS = "NetworkManager does not use the VPN's DNS servers"
+SERVERS_ONLY = dict(TUNDEV="tun0", INTERNAL_IP4_DNS="10.0.0.53")
+
+
+class TestUnusedVpnDnsWarning:
+    """Issue #193: no default route and no domain, so NM ignores the VPN DNS"""
+
+    def _warnings(self, service_module, dbus_signals, caplog, env=None, **attrs):
+        with caplog.at_level("WARNING", logger=service_module.logger.name):
+            _detect(service_module, dbus_signals, env or SERVERS_ONLY, **attrs)
+        return [r.getMessage() for r in caplog.records if UNUSED_DNS in r.getMessage()]
+
+    def test_never_default_with_servers_and_no_domain(
+        self, service_module, dbus_signals, caplog
+    ):
+        warnings = self._warnings(
+            service_module, dbus_signals, caplog, never_default=True
+        )
+
+        assert len(warnings) == 1
+        assert "+vpn.data dns-domains=~corp.example" in warnings[0]
+        assert "dns-domains=~." in warnings[0]
+        assert "domains" not in ip4_config(dbus_signals)  # none is made up
+
+    @pytest.mark.parametrize(
+        "env, attrs",
+        [
+            (SERVERS_ONLY, {}),  # default route
+            (dict(SERVERS_ONLY, CISCO_DEF_DOMAIN="corp.example"),
+             {"never_default": True}),
+            (dict(SERVERS_ONLY, CISCO_SPLIT_DNS="lab.example"),
+             {"never_default": True}),
+            (SERVERS_ONLY, {"never_default": True, "dns_domains": ["~."]}),
+            (SERVERS_ONLY, {"never_default": True, "has_dns_search": True}),
+            ({"TUNDEV": "tun0"}, {"never_default": True}),  # no DNS servers
+        ],
+    )
+    def test_no_warning_when_the_dns_is_used_or_absent(
+        self, service_module, dbus_signals, caplog, env, attrs
+    ):
+        assert self._warnings(service_module, dbus_signals, caplog, env, **attrs) == []
+
+    @pytest.mark.parametrize("domain", ["~corp.example", "~."])
+    def test_routing_domains_reach_ip4config_unchanged(
+        self, service_module, dbus_signals, domain
+    ):
+        # the hook also appends dns-domains to CISCO_DEF_DOMAIN: no duplicate
+        config = _detect(
+            service_module,
+            dbus_signals,
+            dict(SERVERS_ONLY, CISCO_DEF_DOMAIN=domain),
+            never_default=True,
+            dns_domains=[domain],
+        )
+
+        assert config["domains"] == ("as", [domain])
