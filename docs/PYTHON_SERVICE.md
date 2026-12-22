@@ -203,7 +203,9 @@ Reports connection failure.
 ## Process Monitoring
 
 ### User Detection
-When service runs as root (via NetworkManager), it detects real user:
+When service runs as root (via NetworkManager), it detects real user (see
+`_get_real_user`; a private connection that does not name exactly one user in
+`connection.permissions` is refused):
 ```python
 sudo_uid = os.environ.get('SUDO_UID')
 sudo_user = os.environ.get('SUDO_USER')

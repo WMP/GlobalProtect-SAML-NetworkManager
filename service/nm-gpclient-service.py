@@ -2232,6 +2232,18 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
             permissions: Any = connection_section.get("permissions", [])
             self._permission_user = self._parse_permission_user(permissions)
             self._private_connection = self._is_private(permissions)
+            if self._private_connection and not self._permission_user:
+                # Falling back to seat0 could open the profile's browser
+                # program in another user's session (#184)
+                message = (
+                    "The connection is limited to more than one user (or its "
+                    "connection.permissions cannot be read), so the service cannot "
+                    "tell in whose session the login browser must run. Limit it to "
+                    "one user, or make it available to all users with: nmcli "
+                    'connection modify "<name>" connection.permissions ""'
+                )
+                logger.error(message)
+                raise BadArgumentsError(message)
 
             # Get the server address (required). This is the portal address, or
             # a gateway address when as-gateway is set.
@@ -2893,7 +2905,8 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
 
         Order:
         1. SUDO_UID/SUDO_USER (manual runs).
-        2. The single user in the connection's `connection.permissions`.
+        2. The single user in the connection's `connection.permissions` (a
+           private connection without exactly one user is refused before this).
         3. The active local session on seat0, from logind.
         4. The only non-root user with an active session of any kind (also a
            remote one: xrdp, remote desktop, VM), when seat0 has none.
