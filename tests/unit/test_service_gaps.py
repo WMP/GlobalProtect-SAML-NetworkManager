@@ -1289,10 +1289,12 @@ class TestPersistThroughUpdate2:
         plugin = _connected_plugin(service_module)
         plugin._gateway_list = ["gw-a", "gw-b"]
         plugin._lap_entries = ["gw-a", "gw-b"]
-        plugin._gateway_count = 2
         return plugin
 
-    def test_whole_list_and_count_are_one_update(self, service_module, nm):
+    def test_whole_list_is_one_update_and_an_old_count_is_left_alone(
+        self, service_module, nm
+    ):
+        nm.settings["vpn"]["data"][1]["gateway-list-count"] = "7"
         plugin = self._plugin(service_module)
 
         asyncio.run(plugin._persist_gateway_list())
@@ -1300,12 +1302,11 @@ class TestPersistThroughUpdate2:
         assert len(nm.named("Update2")) == 1
         data = nm.settings["vpn"]["data"][1]
         assert data["gateway-list"] == "gw-a;gw-b"
-        assert data["gateway-list-count"] == "2"
+        assert data["gateway-list-count"] == "7"  # ignored, not rewritten
         assert data["gateway"] == "vpn.example.com"
         assert plugin._stored_gateway_list == "gw-a;gw-b"
-        assert plugin._stored_gateway_count == 2
 
-    def test_failed_update_stores_neither_list_nor_count(self, service_module, nm):
+    def test_failed_update_stores_nothing(self, service_module, nm):
         nm.errors["Update2"] = RuntimeError("denied")
         plugin = self._plugin(service_module)
         plugin._stored_gateway_list = "gw-old"
@@ -1314,23 +1315,11 @@ class TestPersistThroughUpdate2:
 
         assert len(nm.named("Update2")) == 1
         assert plugin._stored_gateway_list == "gw-old"
-        assert plugin._stored_gateway_count is None
         assert "gateway-list" not in nm.settings["vpn"]["data"][1]
-
-    def test_only_the_changed_count_is_written(self, service_module, nm):
-        plugin = self._plugin(service_module)
-        plugin._stored_gateway_list = "gw-a;gw-b"
-
-        asyncio.run(plugin._persist_gateway_list())
-
-        data = nm.settings["vpn"]["data"][1]
-        assert data["gateway-list-count"] == "2"
-        assert "gateway-list" not in data
 
     def test_unchanged_list_writes_nothing(self, service_module, nm):
         plugin = self._plugin(service_module)
         plugin._stored_gateway_list = "gw-a;gw-b"
-        plugin._stored_gateway_count = 2
 
         asyncio.run(plugin._persist_gateway_list())
 

@@ -300,7 +300,6 @@ def run_connect(args):
     sleep(0.5)
     log("INFO", "gpapi::portal::config", "Retrieving the portal configuration")
     sleep(0.6)
-    log("INFO", "gpapi::portal::config", "Found 1 gateways in portal config")
     log("INFO", mod, f"Connecting to the only available gateway: {GATEWAY}")
     sleep(0.6)
     log("INFO", "gpapi::gateway::login", "Gateway login succeeded")

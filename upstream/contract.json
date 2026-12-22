@@ -25,11 +25,11 @@
       "used_by": "service/nm-gpclient-service.py: parse_log_record"
     },
     {
-      "id": "gateway-count",
+      "id": "portal-fallback-gateway",
       "kind": "anchor",
       "path": "crates/gpapi/src/portal/config.rs",
-      "text": "Found {} gateways in portal config",
-      "used_by": "service/nm-gpclient-service.py: GATEWAY_COUNT_RE"
+      "text": "gateways.push(Gateway::new(self.config.portal.clone(), self.config.portal.clone()));",
+      "used_by": "service/nm-gpclient-service.py: is_portal_fallback"
     },
     {
       "id": "gateway-chosen-selected",
@@ -521,7 +521,7 @@
       "path": "apps/gpclient/src/connect/mod.rs",
       "start": "async fn connect_portal_with_prelogin(",
       "sha256": "49e7f896f9233c16b1950d4f9828ba5b9088fb8b43b356a5efcd8cbfa1eda0e4",
-      "used_by": "service/nm-gpclient-service.py: GATEWAY_COUNT_RE, GATEWAY_CHOSEN_RE, gateway selection"
+      "used_by": "service/nm-gpclient-service.py: GATEWAY_CHOSEN_RE, gateway selection"
     },
     {
       "id": "code-tls-classifier",

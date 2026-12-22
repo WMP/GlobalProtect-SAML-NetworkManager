@@ -161,16 +161,14 @@ class TestTunnelSettingsRecord:
 
 
 class TestMatchersThroughRecords:
-    def test_gateway_count_and_the_only_gateway(self, service_module, dbus_signals):
+    def test_the_only_gateway_is_the_whole_list(self, service_module, dbus_signals):
         plugin = _plugin(service_module)
 
         _run(
             plugin,
-            record("Found 1 gateways in portal config", target="gpapi::portal"),
             record("Connecting to the only available gateway: gw-a (a.example.com)"),
         )
 
-        assert plugin._gateway_count == 1
         assert plugin._gateway_list == ["gw-a (a.example.com)"]
         assert plugin._lap_entries
 
@@ -179,11 +177,27 @@ class TestMatchersThroughRecords:
 
         _run(
             plugin,
-            record("Found 1 gateways in portal config"),
             record("Connecting to the selected gateway: gw-a (a.example.com)"),
         )
 
         assert plugin._gateway_list == ["gw-a (a.example.com)"]
+        assert not plugin._lap_entries
+
+    def test_the_portal_fallback_is_not_the_whole_list(
+        self, service_module, dbus_signals
+    ):
+        plugin = _plugin(service_module)
+        plugin.gateway = "https://VPN.example.com/"
+
+        _run(
+            plugin,
+            record(
+                "Connecting to the only available gateway: "
+                "vpn.example.com (vpn.example.com)"
+            ),
+        )
+
+        assert plugin._gateway_list == ["vpn.example.com (vpn.example.com)"]
         assert not plugin._lap_entries
 
     def test_a_gateway_name_is_stored_without_escape_sequences(
@@ -276,11 +290,11 @@ class TestMatchersThroughRecords:
             plugin,
             '{"level": "INFO", "target": "Internal network — authenticated:", '
             '"message": "hello"}',
-            record("hello", target="Found 3 gateways in portal config"),
+            record("hello", target="Cannot find gateway specified"),
         )
 
         assert seen == []
-        assert plugin._gateway_count is None
+        assert plugin._gateway_not_found_seen is False
 
     def test_text_lines_do_not_match(self, service_module, dbus_signals):
         # What upstream logs is read from a record only: the same words in a
@@ -289,15 +303,12 @@ class TestMatchersThroughRecords:
 
         _run(
             plugin,
-            "Found 4 gateways in portal config",
             "Connecting to the only available gateway: gw-a (a.example.com)",
             PREFIX + "VPN interface: tun0",
             "[2026-01-01T00:00:00Z ERROR gpclient::cli] --fix-openssl",
             "Cannot find gateway specified: gw-b",
-            "? Found 9 gateways in portal config",
         )
 
-        assert plugin._gateway_count is None
         assert not plugin._gateway_list
         assert plugin._tunnel_settings.interface is None
         assert plugin._openssl_error_seen is False

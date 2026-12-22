@@ -101,7 +101,6 @@ def test_init_defaults(service_module):
     assert plugin._connection_uuid == ""
     assert plugin._gateway_list == []
     assert plugin._stored_gateway_list == ""
-    assert plugin._stored_gateway_count is None
     assert plugin.never_default is False
     assert plugin.ignore_auto_routes is False
     assert plugin._notify_token == ""
@@ -613,29 +612,17 @@ class TestConnectData:
 
         assert plugin.preferred_gateway == ""
 
-    def test_stored_gateway_list_and_count(self, service_module, monkeypatch):
+    def test_stored_gateway_list(self, service_module, monkeypatch):
         plugin = _plugin(service_module, monkeypatch)
         data = {
             "gateway": "g",
             "gateway-list": " gw1,gw2 ",
-            "gateway-list-count": "2",
+            "gateway-list-count": "2",  # written by 2.0.x, ignored
         }
 
         connect(plugin, _conn(data=data))
 
         assert plugin._stored_gateway_list == "gw1,gw2"
-        assert plugin._stored_gateway_count == 2
-
-    @pytest.mark.parametrize("count", ["", "abc", "-1"])
-    def test_stored_gateway_count_bad_value_is_none(
-        self, service_module, monkeypatch, count
-    ):
-        plugin = _plugin(service_module, monkeypatch)
-        plugin._stored_gateway_count = 5
-
-        connect(plugin, _conn(data={"gateway": "g", "gateway-list-count": count}))
-
-        assert plugin._stored_gateway_count is None
 
     def test_stored_gateway_list_absent_is_empty(self, service_module, monkeypatch):
         plugin = _plugin(service_module, monkeypatch)
@@ -806,7 +793,6 @@ def _dirty(plugin):
     plugin._connection_uuid = "uuid"
     plugin._gateway_list = ["gw1"]
     plugin._stored_gateway_list = "gw1"
-    plugin._stored_gateway_count = 1
     plugin.vpn_username = "bob"
     plugin.vpn_password = "pw"
     plugin.cert_pass = "cp"
@@ -955,7 +941,6 @@ class TestDisconnect:
             "_connection_uuid",
             "_gateway_list",
             "_stored_gateway_list",
-            "_stored_gateway_count",
             "vpn_username",
             "vpn_password",
             "cert_pass",

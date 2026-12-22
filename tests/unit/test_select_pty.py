@@ -89,8 +89,9 @@ def rec(message):
     return json.dumps({"timestamp": "t", "level": "INFO",
         "target": "gpclient::connect", "message": message}) + "\r\n"
 
-PAGE = 7
-OPTIONS = ["gw-%02d (gw%d.example.com)" % (i, i) for i in range(20)]
+PAGE = int(os.environ.get("FAKE_PAGE", "7"))
+COUNT = int(os.environ.get("FAKE_COUNT", "20"))
+OPTIONS = ["gw-%02d (gw%d.example.com)" % (i, i) for i in range(COUNT)]
 if os.environ.get("FAKE_DUPLICATE"):
     OPTIONS[10] = OPTIONS[5]  # two identical entries: 19 different ones
 QUESTION = "? Which gateway do you want to connect to?"
@@ -158,13 +159,14 @@ def redraw(rows, parked_col):
     cursor_col = parked_col
 
 
-# FAKE_FOUND: the count in gpapi's "Found N gateways in portal config" line
-# ("" prints none); FAKE_STALL_AFTER / FAKE_STALL_PAGE_AFTER: stop reacting to
-# Down / PageDown after that many; FAKE_NO_HOME: Home is never redrawn;
-# FAKE_DUPLICATE: entry 10 is the same as entry 5
-FOUND = os.environ.get("FAKE_FOUND", "20")
+# FAKE_PAGE / FAKE_COUNT: page size and list length; FAKE_STALL_AFTER /
+# FAKE_STALL_PAGE_AFTER: stop reacting to Down / PageDown after that many;
+# FAKE_FREEZE_AFTER_PAGES: ignore every list key after that many PageDowns;
+# FAKE_NO_HOME: Home is never redrawn; FAKE_DUPLICATE: entry 10 is the same as
+# entry 5
 STALL_AFTER = int(os.environ.get("FAKE_STALL_AFTER", "-1"))
 STALL_PAGE_AFTER = int(os.environ.get("FAKE_STALL_PAGE_AFTER", "-1"))
+FREEZE = int(os.environ.get("FAKE_FREEZE_AFTER_PAGES", "-1"))
 NO_HOME = bool(os.environ.get("FAKE_NO_HOME"))
 downs = pages = homes = 0
 
@@ -174,19 +176,19 @@ def move_to(new):
     if new == cursor:
         return
     cursor = new
-    if cursor == 0:
+    # inquire's paginate(): the cursor is in the middle row except near the ends
+    half = PAGE // 2
+    if cursor < half:
         start = 0
-    elif cursor >= start + PAGE:
-        start = cursor - PAGE + 1
-    elif cursor < start:
-        start = cursor
+    elif len(OPTIONS) - cursor - 1 < half:
+        start = len(OPTIONS) - PAGE
+    else:
+        start = cursor - half
     redraw(frame_rows(start, cursor), len(QUESTION) + 1)
 
 
 tty.setraw(0)
 sys.stdout.write("[INFO  gpclient::cli] gpclient started: fake\r\n")
-if FOUND:
-    sys.stdout.write(rec("Found %s gateways in portal config" % FOUND))
 sys.stdout.flush()
 
 start = 0
@@ -200,7 +202,9 @@ while True:
         break
     pending += chunk
     while pending:
-        if pending.startswith(b"\x1b[B"):
+        if pages == FREEZE and pending.startswith(b"\x1b"):
+            pending = b""
+        elif pending.startswith(b"\x1b[B"):
             pending = pending[3:]
             if downs == STALL_AFTER:
                 continue
@@ -344,13 +348,11 @@ sys.exit(0)
 ALL_GATEWAYS = [f"gw-{i:02d} (gw{i}.example.com)" for i in range(20)]
 
 
-async def _run_against_fake(
-    service_module, fake_path, preferred, stored_list="", stored_count=None
-):
+async def _run_against_fake(service_module, fake_path, preferred, stored_list=""):
     plugin = service_module.GpclientVPNPlugin()
     plugin.preferred_gateway = preferred
     plugin._stored_gateway_list = stored_list
-    plugin._stored_gateway_count = stored_count
+    plugin.gateway = "vpn.example.com"
 
     master, slave = pty.openpty()
     process = await asyncio.create_subprocess_exec(
@@ -428,10 +430,10 @@ class TestIncrementalRedrawOverPty:
     list longer than one page must read the frames from the screen."""
 
     @staticmethod
-    def _run(service_module, tmp_path, preferred, **stored):
+    def _run(service_module, tmp_path, preferred):
         fake = tmp_path / "fake-gpclient-incremental.py"
         fake.write_text(FAKE_INCREMENTAL_GPCLIENT)
-        return asyncio.run(_run_against_fake(service_module, fake, preferred, **stored))
+        return asyncio.run(_run_against_fake(service_module, fake, preferred))
 
     @staticmethod
     def _connected_to(plugin):
@@ -463,13 +465,13 @@ class TestIncrementalRedrawOverPty:
 
     @pytest.mark.parametrize("preferred", ["gw-tokyo", "gw13.example.org"])
     def test_unknown_preference_walks_the_list_and_takes_the_first(
-        self, service_module, tmp_path, caplog, preferred
+        self, service_module, tmp_path, monkeypatch, caplog, preferred
     ):
-        # The profile holds the whole list: no reading, so the walk laps it
-        plugin = self._run(
-            service_module, tmp_path, preferred,
-            stored_list=";".join(ALL_GATEWAYS), stored_count=20,
-        )
+        # PageDown is stuck, so the list is not read and the walk laps it
+        monkeypatch.setenv("FAKE_STALL_PAGE_AFTER", "0")
+        monkeypatch.setattr(service_module, "SELECT_REDRAW_TIMEOUT", 0.3)
+
+        plugin = self._run(service_module, tmp_path, preferred)
 
         # The walk saw the whole list and nothing matches: the first proposal,
         # not whatever happened to be highlighted at some point
@@ -490,13 +492,12 @@ class TestIncrementalRedrawOverPty:
 
 class TestPagedCollectionOverPty:
     """Issue #25 (second report): gpclient found 60 gateways, the profile got 8.
-    A preferred gateway on the first page needs no walk, so only that page was
-    cached. A paged list the profile does not hold completely is read page by
-    page (PageDown), then Home puts the cursor back on the first proposal."""
+    A paged list is read with PageDown to its end, which Down wrapping back to
+    the first page shows."""
 
     @pytest.fixture(autouse=True)
     def _quick_redraw_timeout(self, service_module, monkeypatch):
-        # A key that causes no redraw (end of the list) costs this much
+        # A key that causes no redraw costs this much
         monkeypatch.setattr(service_module, "SELECT_REDRAW_TIMEOUT", 0.3)
 
     @staticmethod
@@ -513,7 +514,7 @@ class TestPagedCollectionOverPty:
 
     @staticmethod
     def _keys(plugin):
-        """The keys the fake received: {"down": n, "pagedown": n, "home": n}"""
+        """The keys the fake acted on: {"down": n, "pagedown": n, "home": n}"""
         found = [
             dict(pair.split("=") for pair in line.split("received ", 1)[1].split())
             for line in plugin._recent_lines
@@ -535,250 +536,121 @@ class TestPagedCollectionOverPty:
         asyncio.run(plugin._persist_gateway_list())
         return writes
 
-    def test_preferred_on_the_first_page_with_an_empty_profile(
-        self, service_module, tmp_path, monkeypatch, caplog
+    @pytest.mark.parametrize(
+        "count, page", [(8, 7), (14, 7), (15, 7), (60, 7), (210, 7), (9, 2)]
+    )
+    def test_the_whole_list_reaches_the_profile(
+        self, service_module, tmp_path, monkeypatch, caplog, count, page
     ):
-        # The reported case: the gateway is on the first page, the profile
-        # holds nothing, and all 20 gateways must end up in the profile
-        caplog.set_level("INFO")
-        plugin = self._run(service_module, tmp_path, "gw-00", monkeypatch)
+        everything = [f"gw-{i:02d} (gw{i}.example.com)" for i in range(count)]
+        plugin = self._run(
+            service_module, tmp_path, "gw-00", monkeypatch,
+            env={"FAKE_COUNT": str(count), "FAKE_PAGE": str(page)},
+            stored_list="gw-old (old.example.com)",
+        )
 
-        assert self._connected_to(plugin) == ALL_GATEWAYS[0]
-        # 0 -> 7 -> 14 -> 19 (clamped): every entry seen, then back to the top
-        assert self._keys(plugin) == {"down": 0, "pagedown": 3, "home": 1}
-        assert plugin._gateway_list == ALL_GATEWAYS
-        assert plugin._lap_entries == ALL_GATEWAYS
-        assert "Reading the whole gateway list page by page" in caplog.text
-        assert "20 entries" in caplog.text
-        assert self._persisted(plugin) == [
-            ("gateway-list", ";".join(ALL_GATEWAYS)),
-            ("gateway-list-count", "20"),
-        ]
-
-    def test_preferred_near_the_top_needs_only_the_downs_to_it(
-        self, service_module, tmp_path, monkeypatch
-    ):
-        plugin = self._run(service_module, tmp_path, "gw-02", monkeypatch)
-
-        assert self._connected_to(plugin) == ALL_GATEWAYS[2]
-        assert self._keys(plugin) == {"down": 2, "pagedown": 3, "home": 1}
-        assert plugin._lap_entries == ALL_GATEWAYS
-
-    def test_no_preference_takes_the_first_proposal_and_caches_all(
-        self, service_module, tmp_path, monkeypatch
-    ):
-        plugin = self._run(service_module, tmp_path, "", monkeypatch)
-
-        assert self._connected_to(plugin) == ALL_GATEWAYS[0]
-        assert self._keys(plugin) == {"down": 0, "pagedown": 3, "home": 1}
-        assert plugin._lap_entries == ALL_GATEWAYS
+        assert self._connected_to(plugin) == everything[0]
+        assert self._keys(plugin)["home"] == 0
+        assert "stopped redrawing" not in caplog.text
+        # The dropped gateway is gone
+        assert self._persisted(plugin) == [("gateway-list", ";".join(everything))]
 
     @pytest.mark.parametrize(
         "preferred, expected, downs",
         [
-            ("gw-12", ALL_GATEWAYS[12], 12),
-            ("gw12.example.com", ALL_GATEWAYS[12], 12),
-            ("gw-19", ALL_GATEWAYS[19], 19),
-            # Substring only: the first entry that contains it, as without paging
-            ("w15.ex", ALL_GATEWAYS[15], 15),
-            ("gw-1", ALL_GATEWAYS[10], 10),
-            # Not offered: the first proposal, no lap
-            ("gw-tokyo", ALL_GATEWAYS[0], 0),
+            ("gw-02", 2, 3),
+            ("gw12.example.com", 12, 13),
+            ("gw-19", 19, 20),
+            ("gw-1", 10, 11),  # substring only: the first one that contains it
+            ("gw-tokyo", 0, 1),  # not offered: the first proposal, no lap
+            ("", 0, 1),
         ],
     )
-    def test_selection_is_the_same_as_without_reading_the_pages(
-        self, service_module, tmp_path, monkeypatch, caplog,
-        preferred, expected, downs,
+    def test_the_gateway_is_chosen_from_the_whole_list(
+        self, service_module, tmp_path, monkeypatch, preferred, expected, downs
     ):
         plugin = self._run(service_module, tmp_path, preferred, monkeypatch)
 
-        assert self._connected_to(plugin) == expected
-        assert self._keys(plugin) == {"down": downs, "pagedown": 3, "home": 1}
-        assert "stopped redrawing" not in caplog.text
+        assert self._connected_to(plugin) == ALL_GATEWAYS[expected]
+        # One Down found the end of the list, the others lead to the gateway
+        assert self._keys(plugin) == {"down": downs, "pagedown": 3, "home": 0}
         assert plugin._lap_entries == ALL_GATEWAYS
 
-    @pytest.mark.parametrize(
-        "stored",
-        [
-            {},
-            {"stored_list": ";".join(ALL_GATEWAYS), "stored_count": 20},
-        ],
-    )
-    def test_unknown_count_reads_no_pages_and_only_merges(
-        self, service_module, tmp_path, monkeypatch, stored
+    def test_entry_shown_twice_is_stored_once(
+        self, service_module, tmp_path, monkeypatch
     ):
         plugin = self._run(
             service_module, tmp_path, "gw-02", monkeypatch,
-            env={"FAKE_FOUND": ""}, **stored,
-        )
-
-        assert plugin._gateway_count is None
-        assert self._connected_to(plugin) == ALL_GATEWAYS[2]
-        # Not a single PageDown: a stalled gpclient looks like the end
-        assert self._keys(plugin) == {"down": 2, "pagedown": 0, "home": 0}
-        assert plugin._lap_entries == []
-        # What was seen (the first page) is merged into what is stored
-        writes = self._persisted(plugin)
-        assert all(key != "gateway-list-count" for key, _ in writes)
-        if stored:
-            assert writes == []
-        else:
-            assert writes == [("gateway-list", ";".join(ALL_GATEWAYS[:7]))]
-
-    @pytest.mark.parametrize("found", ["25", "100"])
-    def test_count_above_the_list_is_not_complete(
-        self, service_module, tmp_path, monkeypatch, caplog, found
-    ):
-        stored = ["gw-old (old.example.com)"]
-        plugin = self._run(
-            service_module, tmp_path, "gw-02", monkeypatch,
-            env={"FAKE_FOUND": found}, stored_list=";".join(stored),
+            env={"FAKE_DUPLICATE": "1"},
         )
 
         assert self._connected_to(plugin) == ALL_GATEWAYS[2]
-        assert "Could not read the whole gateway list" in caplog.text
-        assert plugin._lap_entries == []
-        # Merged, no count claimed; the next connect reads the pages again
-        assert self._persisted(plugin) == [
-            ("gateway-list", ";".join(ALL_GATEWAYS + stored))
-        ]
+        assert len(plugin._lap_entries) == 19
 
-    @pytest.mark.parametrize("after", [1, 2])
-    def test_stalled_paging_is_not_complete_but_selects_the_preferred(
+    @pytest.mark.parametrize("after", [0, 1, 2])
+    def test_stuck_page_down_is_not_complete_but_selects_the_preferred(
         self, service_module, tmp_path, monkeypatch, caplog, after
     ):
         stored = ALL_GATEWAYS[:3] + ["gw-old (old.example.com)"]
         plugin = self._run(
             service_module, tmp_path, "gw-02", monkeypatch,
             env={"FAKE_STALL_PAGE_AFTER": str(after)},
-            stored_list=";".join(stored), stored_count=4,
+            stored_list=";".join(stored),
         )
 
         # The cursor is back at the top, not wherever the paging stopped
         assert self._connected_to(plugin) == ALL_GATEWAYS[2]
-        assert self._keys(plugin) == {"down": 2, "pagedown": after, "home": 1}
-        # Fewer redraws than ceil((20 - 1) / 7) = 3: not the end of the list
-        assert after < 3
+        assert self._keys(plugin) == {"down": 3, "pagedown": after, "home": 1}
+        assert "Could not read the whole gateway list" in caplog.text
         assert plugin._lap_entries == []
         writes = self._persisted(plugin)
-        assert [key for key, _ in writes] == ["gateway-list"]
         # Seen first, the stored entries not seen after them, nothing lost
-        assert writes[0][1].endswith("gw-old (old.example.com)")
-        assert writes[0][1].startswith(";".join(ALL_GATEWAYS[:3]))
+        entries = dict(writes).get("gateway-list", ";".join(stored)).split(";")
+        assert set(stored) <= set(entries)
 
-    def test_stalled_first_page_down_selects_from_the_first_page(
-        self, service_module, tmp_path, monkeypatch
+    @pytest.mark.parametrize("after", [0, 1])
+    def test_frozen_gpclient_keeps_the_stored_list(
+        self, service_module, tmp_path, monkeypatch, caplog, after
     ):
+        stored = "gw-old (old.example.com)"
         plugin = self._run(
             service_module, tmp_path, "gw-02", monkeypatch,
-            env={"FAKE_STALL_PAGE_AFTER": "0"},
+            env={"FAKE_FREEZE_AFTER_PAGES": str(after)}, stored_list=stored,
         )
 
-        assert self._connected_to(plugin) == ALL_GATEWAYS[2]
-        # The cursor never moved (the fake counts only keys it acted on), so
-        # there is nothing to put back
-        assert self._keys(plugin) == {"down": 2, "pagedown": 0, "home": 0}
+        assert self._connected_to(plugin) == ALL_GATEWAYS[after * 7]
+        assert "stopped redrawing" in caplog.text
+        assert plugin._lap_entries == []
+        assert dict(self._persisted(plugin))["gateway-list"].endswith(stored)
+
+    def test_down_not_redrawn_is_not_complete(
+        self, service_module, tmp_path, monkeypatch, caplog
+    ):
+        plugin = self._run(
+            service_module, tmp_path, "", monkeypatch,
+            env={"FAKE_STALL_AFTER": "0"},
+        )
+
+        assert self._connected_to(plugin) == ALL_GATEWAYS[0]
+        assert self._keys(plugin) == {"down": 0, "pagedown": 3, "home": 1}
+        assert "Could not read the whole gateway list" in caplog.text
         assert plugin._lap_entries == []
 
     @pytest.mark.parametrize(
         "preferred, expected",
-        [
-            ("gw-02", ALL_GATEWAYS[2]),  # walks on, wrapping around the end
-            ("gw-19", ALL_GATEWAYS[19]),  # the cursor is on it already
-            ("gw-12", ALL_GATEWAYS[12]),
-            ("gw-1", ALL_GATEWAYS[10]),  # substring only: as with Home
-            ("", ALL_GATEWAYS[0]),  # the first proposal, by name
-            ("gw-tokyo", ALL_GATEWAYS[0]),
-        ],
+        [("gw-02", 2), ("gw-19", 19), ("", 0), ("gw-tokyo", 0)],
     )
     def test_home_not_redrawn_selects_from_where_the_cursor_is(
         self, service_module, tmp_path, monkeypatch, caplog, preferred, expected
     ):
         plugin = self._run(
             service_module, tmp_path, preferred, monkeypatch,
-            env={"FAKE_NO_HOME": "1"},
+            env={"FAKE_NO_HOME": "1", "FAKE_STALL_PAGE_AFTER": "2"},
         )
 
-        assert self._connected_to(plugin) == expected
+        assert self._connected_to(plugin) == ALL_GATEWAYS[expected]
         assert self._keys(plugin)["home"] == 1
         assert "did not redraw the list after Home" in caplog.text
-        # The pages were read all the same
-        assert plugin._lap_entries == ALL_GATEWAYS
-
-    @pytest.mark.parametrize(
-        "preferred, expected, downs",
-        [("gw-02", ALL_GATEWAYS[2], 2), ("", ALL_GATEWAYS[0], 0)],
-    )
-    def test_complete_profile_list_is_not_read_again(
-        self, service_module, tmp_path, monkeypatch, preferred, expected, downs
-    ):
-        plugin = self._run(
-            service_module, tmp_path, preferred, monkeypatch,
-            stored_list=";".join(ALL_GATEWAYS), stored_count=20,
-        )
-
-        assert self._connected_to(plugin) == expected
-        assert self._keys(plugin) == {"down": downs, "pagedown": 0, "home": 0}
-        assert plugin._lap_entries == []
-        assert self._persisted(plugin) == []
-
-    def test_entry_shown_twice_is_complete_at_the_end_and_not_read_again(
-        self, service_module, tmp_path, monkeypatch
-    ):
-        # Two identical entries: 19 different ones, gpclient found 20
-        plugin = self._run(
-            service_module, tmp_path, "gw-02", monkeypatch,
-            env={"FAKE_DUPLICATE": "1"},
-        )
-
-        assert self._connected_to(plugin) == ALL_GATEWAYS[2]
-        # 0 -> 7 -> 14 -> 19, and the fourth key finds the cursor at the end
-        assert self._keys(plugin) == {"down": 2, "pagedown": 4, "home": 1}
-        different = list(dict.fromkeys(plugin._lap_entries))
-        assert len(different) == 19
-        writes = self._persisted(plugin)
-        assert writes == [
-            ("gateway-list", ";".join(different)),
-            ("gateway-list-count", "20"),
-        ]
-
-        # The next connection finds the profile complete and reads nothing
-        again = self._run(
-            service_module, tmp_path, "gw-02", monkeypatch,
-            env={"FAKE_DUPLICATE": "1"},
-            stored_list=dict(writes)["gateway-list"],
-            stored_count=int(dict(writes)["gateway-list-count"]),
-        )
-
-        assert self._connected_to(again) == ALL_GATEWAYS[2]
-        assert self._keys(again) == {"down": 2, "pagedown": 0, "home": 0}
-        assert self._persisted(again) == []
-
-    @pytest.mark.parametrize(
-        "stored_list, stored_count",
-        [
-            # The portal has another number of gateways now
-            (";".join(ALL_GATEWAYS), 19),
-            (";".join(ALL_GATEWAYS), 21),
-            # A gateway of the visible page is not in the list
-            (";".join(ALL_GATEWAYS[1:]), 20),
-            (";".join(ALL_GATEWAYS[:6]), 20),
-            # Never read (a list from before the count was stored)
-            (";".join(ALL_GATEWAYS), None),
-            ("", 20),
-        ],
-    )
-    def test_incomplete_profile_list_is_read(
-        self, service_module, tmp_path, monkeypatch, stored_list, stored_count
-    ):
-        plugin = self._run(
-            service_module, tmp_path, "gw-02", monkeypatch,
-            stored_list=stored_list, stored_count=stored_count,
-        )
-
-        assert self._connected_to(plugin) == ALL_GATEWAYS[2]
-        assert self._keys(plugin) == {"down": 2, "pagedown": 3, "home": 1}
-        assert plugin._lap_entries == ALL_GATEWAYS
 
 
 FAKE_ONLY_GATEWAY_GPCLIENT = r"""
@@ -794,11 +666,10 @@ if os.environ.get("FAKE_TEXT"):  # the same words in a plain line
     rec = lambda message: message + "\r\n"
 
 tty.setraw(0)
-if os.environ.get("FAKE_FOUND"):
-    sys.stdout.write(rec("Found %s gateways in portal config" % os.environ["FAKE_FOUND"]))
 sys.stdout.write(
-    rec("Connecting to the %s gateway: gw-a (a.example.com)"
-        % os.environ.get("FAKE_KIND", "only available"))
+    rec("Connecting to the %s gateway: %s"
+        % (os.environ.get("FAKE_KIND", "only available"),
+           os.environ.get("FAKE_GATEWAY", "gw-a (a.example.com)")))
 )
 sys.stdout.flush()
 """
@@ -806,7 +677,8 @@ sys.stdout.flush()
 
 class TestOnlyAvailableGatewayOverPty:
     """"Connecting to the only available gateway" means the portal offers just
-    that one, so it replaces the stored list - unless gpclient found more."""
+    that one, so it replaces the stored list - unless gpclient made it up from
+    the portal address."""
 
     STORED = ";".join(ALL_GATEWAYS[:3])
 
@@ -816,9 +688,7 @@ class TestOnlyAvailableGatewayOverPty:
         fake = tmp_path / "fake-gpclient-only.py"
         fake.write_text(FAKE_ONLY_GATEWAY_GPCLIENT)
         return asyncio.run(
-            _run_against_fake(
-                service_module, fake, "", stored_list=self.STORED, stored_count=3
-            )
+            _run_against_fake(service_module, fake, "", stored_list=self.STORED)
         )
 
     @staticmethod
@@ -828,44 +698,43 @@ class TestOnlyAvailableGatewayOverPty:
     def test_the_only_gateway_replaces_the_stored_list(
         self, service_module, tmp_path, monkeypatch
     ):
-        plugin = self._run(service_module, tmp_path, monkeypatch, FAKE_FOUND="1")
+        plugin = self._run(service_module, tmp_path, monkeypatch)
 
         assert plugin._lap_entries == ["gw-a (a.example.com)"]
         assert self._persisted(plugin) == [
-            ("gateway-list", "gw-a (a.example.com)"),
-            ("gateway-list-count", "1"),
+            ("gateway-list", "gw-a (a.example.com)")
         ]
 
     def test_a_plain_line_does_not_replace_the_stored_list(
         self, service_module, tmp_path, monkeypatch
     ):
         # Only a log record counts: the same words in a plain line do not
-        plugin = self._run(
-            service_module, tmp_path, monkeypatch, FAKE_FOUND="1", FAKE_TEXT="1"
-        )
+        plugin = self._run(service_module, tmp_path, monkeypatch, FAKE_TEXT="1")
 
         assert plugin._lap_entries == []
         assert plugin._gateway_list == []
 
     @pytest.mark.parametrize(
-        "env",
+        "env, entry",
         [
-            {"FAKE_FOUND": "5"},  # gpclient found more: not the whole list
-            {"FAKE_KIND": "selected"},  # picked from a list, not the only one
-            {"FAKE_KIND": "selected", "FAKE_FOUND": "1"},
-            # No count: gpclient fell back to the portal address, which says
-            # nothing about the portal's gateways
-            {},
+            # picked from a list, not the only one
+            ({"FAKE_KIND": "selected"}, "gw-a (a.example.com)"),
+            # gpclient fell back to the portal address, which says nothing
+            # about the portal's gateways
+            (
+                {"FAKE_GATEWAY": "vpn.example.com (vpn.example.com)"},
+                "vpn.example.com (vpn.example.com)",
+            ),
         ],
     )
     def test_otherwise_the_stored_list_is_only_added_to(
-        self, service_module, tmp_path, monkeypatch, env
+        self, service_module, tmp_path, monkeypatch, env, entry
     ):
         plugin = self._run(service_module, tmp_path, monkeypatch, **env)
 
         assert plugin._lap_entries == []
         assert self._persisted(plugin) == [
-            ("gateway-list", "gw-a (a.example.com);" + self.STORED)
+            ("gateway-list", entry + ";" + self.STORED)
         ]
 
 

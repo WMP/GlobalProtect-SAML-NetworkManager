@@ -31,6 +31,7 @@ import sys
 import tempfile
 import termios
 import unicodedata
+import urllib.parse
 from collections import deque
 from typing import Any, Callable, Dict, Iterable, List, Optional, Sequence, Tuple, Union
 
@@ -407,6 +408,7 @@ KEY_DOWN = b"\x1b[B"
 KEY_PAGE_DOWN = b"\x1b[6~"
 KEY_HOME = b"\x1b[H"
 KEY_ENTER = b"\r"
+# Down presses of a walk, and PageDown presses of reading a paged list
 SELECT_MAX_STEPS = 200
 SELECT_REDRAW_TIMEOUT = 1.5
 SELECT_POLL_INTERVAL = 0.05
@@ -448,30 +450,33 @@ GATEWAY_CHOSEN_RE = re.compile(
     r"Connecting to (?:the only available|the selected) gateway: (?P<gateway>.+?)\s*$"
 )
 
-# gpclient logs how many gateways the portal config holds (gpapi), before it
-# shows the list; a paged list is only complete in the profile once that many
-# were seen. The bound keeps a garbled number from meaning anything.
-GATEWAY_COUNT_RE = re.compile(r"\bFound ([0-9]+) gateways in portal config")
-GATEWAY_COUNT_MAX = 10000
 
-
-def _gateway_count_value(digits: str) -> Optional[int]:
-    """A gateway count from its digits: ASCII only, 1..GATEWAY_COUNT_MAX"""
-    if not (digits.isascii() and digits.isdigit()) or len(digits) > 5:
+def _server_origin(server: str) -> Optional[Tuple[str, Optional[int]]]:
+    """(host, port) of a server as gpapi's normalize_server reads it: the port
+    is None when it is the scheme's default"""
+    if not server.startswith(("https://", "http://")):
+        server = "https://" + server
+    try:
+        parts = urllib.parse.urlsplit(server)
+        host = (parts.hostname or "").encode("idna").decode()
+        port = parts.port
+    except ValueError:  # also UnicodeError
         return None
-    count = int(digits)
-    return count if 1 <= count <= GATEWAY_COUNT_MAX else None
+    if port == (80 if parts.scheme == "http" else 443):
+        port = None
+    return (host, port) if host else None
 
 
-def parse_gateway_count(line: str) -> Optional[int]:
-    """The N of gpclient's "Found N gateways in portal config", else None"""
-    match = GATEWAY_COUNT_RE.search(line)
-    return _gateway_count_value(match.group(1)) if match else None
+def is_portal_fallback(entry: str, server: str) -> bool:
+    """Is `entry` the gateway gpclient makes up from the portal itself?
 
-
-def parse_stored_gateway_count(value: str) -> Optional[int]:
-    """vpn.data gateway-list-count as a number; None if absent or garbled"""
-    return _gateway_count_value(value.strip())
+    A portal config without gateways gets one whose name and address are the
+    normalised portal ("vpn.example.com (vpn.example.com)"), so it says nothing
+    about the gateways the portal offers.
+    """
+    name, _, address = entry.partition(" (")
+    origin = _server_origin(name)
+    return address == name + ")" and origin is not None and origin == _server_origin(server)
 
 
 # MTU of the tunnel (vpn.data mtu). gpclient --mtu reaches openconnect as the
@@ -1974,10 +1979,8 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
         self._private_connection = False  # connection.permissions has an entry
         self._gateway_list: List[str] = []  # discovered during this attempt
         self._stored_gateway_list = ""  # what the profile already has cached
-        self._stored_gateway_count: Optional[int] = None  # gateway-list-count
         # Declared here for the type checker; reset for each attempt in
         # _reset_output_state
-        self._gateway_count: Optional[int] = None
         self._lap_entries: List[str] = []
         self._tunnel_settings = TunnelSettings()  # logged by gpclient (issue #37)
 
@@ -2272,9 +2275,6 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
             self.as_gateway = data_dict.get("as-gateway", "false").lower() == "true"
             self.preferred_gateway = data_dict.get("preferred-gateway", "").strip()
             self._stored_gateway_list = data_dict.get("gateway-list", "").strip()
-            self._stored_gateway_count = parse_stored_gateway_count(
-                data_dict.get("gateway-list-count", "")
-            )
             logger.info(f"Treat server as gateway: {self.as_gateway}")
             # NetworkManager sets the routes from the split-include lists
             # instead of vpnc-script (opt-in)
@@ -2623,7 +2623,6 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
         self._private_connection = False
         self._gateway_list = []
         self._stored_gateway_list = ""
-        self._stored_gateway_count = None
         self._reset_output_state()
         self.vpn_username = ""
         self.vpn_password = ""
@@ -3265,25 +3264,17 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
                         f"gpclient output: {mask_secrets(shown, self._written_secrets)}"
                     )
 
-                    found = parse_gateway_count(msg)
-                    if found is not None:
-                        self._gateway_count = found
-
                     chosen = GATEWAY_CHOSEN_RE.search(msg)
                     if chosen:
-                        self._record_gateways([chosen.group("gateway")])
-                        if (
-                            "the only available" in msg
-                            and self._gateway_count == 1
+                        gateway = chosen.group("gateway")
+                        self._record_gateways([gateway])
+                        if "the only available" in msg and not is_portal_fallback(
+                            gateway, self.gateway or ""
                         ):
-                            # The portal config holds just this one gateway:
-                            # the whole list, so it replaces the stored one.
-                            # Without "Found 1" gpclient may have fallen back
-                            # to the portal address - that says nothing
+                            # The portal offers just this one gateway: the
+                            # whole list, so it replaces the stored one
                             self._lap_entries = []
-                            self._append_entries(
-                                self._lap_entries, [chosen.group("gateway")]
-                            )
+                            self._append_entries(self._lap_entries, [gateway])
 
                     self._tunnel_settings = parse_tunnel_settings_line(
                         line, self._tunnel_settings
@@ -3394,10 +3385,8 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
         # (screen row id, label) of the text prompt we answered last
         self._answered_prompt: Optional[Tuple[int, str]] = None
         self._answered_select = None  # message of the Select we answered
-        # "Found N gateways in portal config" of this attempt, and the entries
-        # of the whole list when this attempt saw all of it (read page by
-        # page, or a list that is not paged); empty otherwise
-        self._gateway_count = None
+        # The entries of the whole list when this attempt saw all of it (read
+        # page by page, or a list that is not paged); empty otherwise
         self._lap_entries = []
         # The tunnel settings gpclient logged in this attempt (issue #37)
         self._tunnel_settings = TunnelSettings()
@@ -3917,26 +3906,6 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
         entry = option.replace(",", " ").replace(GATEWAY_LIST_SEPARATOR, " ")
         return " ".join(entry.split())
 
-    def _stored_list_is_complete(self, options: List[str]) -> bool:
-        """Does the profile already hold the whole list this portal offers?
-
-        Only reading a paged list to its end tells, and that takes a few
-        PageDown presses, so it is done once: the stored list counts as complete
-        when gateway-list-count equals the portal's current count (gpclient's
-        "Found N"; without one nothing is trusted) and every gateway on the
-        visible page is in it.
-        """
-        if self._stored_gateway_count is None:
-            return False
-        if self._gateway_count != self._stored_gateway_count:  # also if None
-            return False
-        stored = set(self._stored_gateway_list.split(GATEWAY_LIST_SEPARATOR))
-        return all(
-            self._gateway_entry(option) in stored
-            for option in options
-            if self._gateway_entry(option)
-        )
-
     def _append_entries(self, entries: List[str], options: List[str]) -> None:
         """Add the options to `entries` as cached entries, each only once"""
         for option in options:
@@ -3972,11 +3941,9 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
             shown = frame  # the frame the selection starts from
             full = None  # every option of the list, once all of it was read
             if frame["more"]:
-                if not self._stored_list_is_complete(options):
-                    shown, full = await self._collect_gateway_pages(frame)
-            elif self._gateway_count == len(options):
-                # Not paged: what is shown is the whole list - if the portal
-                # reports no other number of gateways
+                shown, full = await self._collect_gateway_pages(frame)
+            else:
+                # Not paged: what is shown is the whole list
                 self._append_entries(self._lap_entries, options)
 
             preferred = self.preferred_gateway
@@ -4001,7 +3968,7 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
                 wanted = target
                 matches: Callable[..., bool] = lambda option: option == target  # noqa: E731
                 homing = True
-                step_limit = max(SELECT_MAX_STEPS, (self._gateway_count or 0) + 1)
+                step_limit = max(SELECT_MAX_STEPS, len(full) + 1)
             elif not preferred:
                 wanted = options[0]
                 matches = lambda option: option == wanted  # noqa: E731
@@ -4129,24 +4096,16 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
 
         PageDown moves the cursor down by a page without wrapping and stops at
         the last entry, so a few key presses show the whole list (issue #25).
-        Only gpclient's "Found N" tells the end of the list from a gpclient that
-        stopped redrawing, so without it nothing is read. From the first entry
-        the cursor is on the last one after ceil((N - 1) / page) presses; a
-        PageDown without a redraw ends the reading, and it was the end of the
-        list only if that many presses did redraw. The list then goes to
-        `_lap_entries`, which replaces the cached list. Home puts the cursor
-        back on the first proposal; without a redraw the last frame is returned
-        and the selection goes on from there.
+        Down wraps around, and that marks the end: when a PageDown gets no
+        redraw or leaves the cursor on the last visible row, one Down either
+        puts it back on the first page (the whole list was read), moves on
+        (not the end yet) or gets no redraw (gpclient stalled). The whole list
+        goes to `_lap_entries`, which replaces the cached list; after the wrap
+        the cursor is already on the first proposal. A list not read to its end
+        is left with Home, which goes back there; without a redraw the last
+        frame is returned and the selection goes on from there.
         """
-        count = self._gateway_count  # gpclient's "Found N"
         self._lap_entries = []
-        if count is None:
-            logger.info(
-                "gpclient did not log the gateway count - not reading the "
-                "gateway list page by page"
-            )
-            return frame, None
-
         logger.info("Reading the whole gateway list page by page")
         full: List[str] = []
 
@@ -4157,30 +4116,31 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
 
         see(frame)
         last = frame
-        reached_end = False
-        # Redraws that put the cursor on the last entry (page = rows shown)
-        needed = -(-(count - 1) // len(frame["options"]))
-        presses = redraws = 0
-        while True:
-            if len(self._lap_entries) >= count:
-                reached_end = True
-                break
-            if presses >= needed + 2:
-                break
+        complete = False
+        lost = 0  # PageDown presses without a redraw
+        for _ in range(SELECT_MAX_STEPS):
             next_frame = await self._press_list_key(
                 last, KEY_PAGE_DOWN, "page down the gateway list"
             )
-            presses += 1
             if next_frame is None:
-                # No redraw: the cursor is on the last entry - or gpclient
-                # stalled half way
-                reached_end = redraws >= needed
+                # On the last entry at most once; more means PageDown is stuck
+                lost += 1
+                if lost > 1:
+                    break
+            else:
+                last = next_frame
+                see(last)
+                if last["cursor"] < len(last["options"]) - 1:
+                    continue
+            next_frame = await self._press_list_down(last)
+            if next_frame is None:
                 break
-            redraws += 1
             last = next_frame
+            if last["cursor"] == 0 and last["options"] == frame["options"]:
+                complete = True
+                break
             see(last)
 
-        complete = reached_end and len(self._lap_entries) <= count
         if complete:
             logger.info(
                 f"Read the whole gateway list: {len(self._lap_entries)} entries"
@@ -4192,17 +4152,18 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
             )
             self._lap_entries = []
 
-        result = full if complete else None
+        if complete:
+            return last, full
         if last is frame:
-            return frame, result
+            return frame, None
         home = await self._press_list_key(last, KEY_HOME, "go to the first gateway")
         if home is None:
             logger.warning(
                 "gpclient did not redraw the list after Home - selecting from "
                 f"the highlighted entry {last['options'][last['cursor']]!r}"
             )
-            return last, result
-        return home, result
+            return last, None
+        return home, None
 
     async def _press_list_key(
         self, previous: Dict[str, Any], key: bytes, what: str
@@ -4392,13 +4353,11 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
         if not self._gateway_list:
             return
 
-        count = None
         if self._lap_entries:
             # The whole list was seen (read page by page, or not paged): it
             # replaces what was stored, so gateways the portal dropped
             # disappear
             entries = self._lap_entries
-            count = self._gateway_count
         else:
             # Only part of the list was seen: never shrink what is stored.
             # What was seen comes first (the portal's order), then the stored
@@ -4411,27 +4370,14 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
             ]
 
         value = GATEWAY_LIST_SEPARATOR.join(entries)
-        data = {}
-        if value != self._stored_gateway_list:
-            logger.info(f"Caching gateway list in the connection profile: {value}")
-            data["gateway-list"] = value
-        # The count marks the list as complete, so it follows the list
-        if count is not None and count != self._stored_gateway_count:
-            data["gateway-list-count"] = str(count)
-        if not data:
+        if value == self._stored_gateway_list:
             logger.debug("Gateway list unchanged, leaving the profile alone")
             return
-        # One write: either both are stored or neither is recorded as stored
-        if not await self._update_profile(data):
-            logger.warning(
-                "Could not store the gateway list and count - the next connection "
-                "reads the gateway list again"
-            )
+        logger.info(f"Caching gateway list in the connection profile: {value}")
+        if not await self._update_profile({"gateway-list": value}):
+            logger.warning("Could not store the gateway list")
             return
-        if "gateway-list" in data:
-            self._stored_gateway_list = value
-        if "gateway-list-count" in data:
-            self._stored_gateway_count = count
+        self._stored_gateway_list = value
 
     async def _persist_fix_openssl(self) -> None:
         """Remember that this portal needs the legacy TLS workaround.
