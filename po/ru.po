@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: NetworkManager-gpclient\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-10-26 09:43+0000\n"
+"POT-Creation-Date: 2026-10-28 22:57+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Russian\n"
@@ -52,6 +52,10 @@ msgstr "Не удалось пройти аутентификацию. Введ�
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Authentication:"
 msgstr "Аутентификация:"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Automatic"
+msgstr "Автоматически"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Automatic (enable when the portal needs it)"
@@ -159,9 +163,17 @@ msgstr ""
 msgid "Legacy TLS renegotiation:"
 msgstr "Устаревший повторный обмен TLS:"
 
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Linux"
+msgstr "Linux"
+
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "MTU:"
 msgstr "MTU:"
+
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Mac"
+msgstr "Mac"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
@@ -178,6 +190,10 @@ msgstr ""
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Never"
 msgstr "Никогда"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Operating system:"
+msgstr "Операционная система:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
@@ -275,6 +291,10 @@ msgstr ""
 "К какому шлюзу подключаться. Список заполняется после первого успешного подключения.\n"
 "Если выбранный шлюз больше не предлагается порталом, вместо него используется первое предложение."
 
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Windows"
+msgstr "Windows"
+
 #: auth-dialog/nm-gpclient-auth-dialog.py
 msgid "_Cancel"
 msgstr "_Отмена"
@@ -308,6 +328,10 @@ msgstr "шлюз не должен начинаться с «-» или соде
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "hip-script must be an absolute path"
 msgstr "hip-script должен быть абсолютным путём"
+
+#: plugins/gnome/nm-gpclient-validate.h
+msgid "os must be Linux, Windows, or Mac"
+msgstr "os должно быть Linux, Windows или Mac"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "seconds (0 = NetworkManager default)"

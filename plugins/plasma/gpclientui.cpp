@@ -73,6 +73,7 @@ static QString translateMessage(const char *message)
         ki18n("gateway must not start with '-' or contain spaces or control characters"),
         ki18n("username must not start with '-' or contain control characters"),
         ki18n("browser must be a name, a command name or an absolute path without spaces"),
+        ki18n("os must be Linux, Windows, or Mac"),
         ki18n("dns must be IPv4 or IPv6 addresses separated by commas, semicolons or spaces"),
         ki18n("hip-script must be an absolute path"),
         ki18n("usercert must be an absolute path"),

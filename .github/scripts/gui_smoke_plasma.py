@@ -13,6 +13,7 @@ failed, 2 = bad arguments. The decisions are in gui_smoke_lib.py.
 """
 
 import argparse
+import glob
 import importlib
 import json
 import os
@@ -28,6 +29,41 @@ def fail(message):
     sys.exit(1)
 
 
+def import_qt_core(major):
+    module_name = f"PyQt{major}.QtCore"
+    try:
+        return importlib.import_module(module_name)
+    except ModuleNotFoundError as error:
+        if error.name != module_name:
+            raise
+
+    package = importlib.import_module(f"PyQt{major}")
+    # Neon publishes QtCore with a CPython+abi3 suffix Python does not recognize.
+    extensions = sorted({
+        extension
+        for directory in getattr(package, "__path__", ())
+        for extension in glob.glob(os.path.join(directory, "QtCore.cpython-*-abi3-*.so"))
+    })
+    if len(extensions) != 1:
+        raise ModuleNotFoundError(f"No module named {module_name}", name=module_name)
+
+    extension = extensions[0]
+    loader = importlib.machinery.ExtensionFileLoader(module_name, extension)
+    spec = importlib.util.spec_from_file_location(module_name, extension, loader=loader)
+    if spec is None or spec.loader is None:
+        raise ModuleNotFoundError(f"No module named {module_name}", name=module_name)
+
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[module_name] = module
+    try:
+        spec.loader.exec_module(module)
+    except Exception:
+        sys.modules.pop(module_name, None)
+        raise
+    package.QtCore = module
+    return module
+
+
 def load_with_qt(path, major):
     """Load the plugin with QPluginLoader and return its metadata dict. PyQt5
     has no QPluginLoader.metaData() (it does not wrap QJsonObject): the result
@@ -35,7 +71,7 @@ def load_with_qt(path, major):
     does not load fails."""
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
     try:
-        core = importlib.import_module(f"PyQt{major}.QtCore")
+        core = import_qt_core(major)
     except ImportError as error:
         fail(f"PyQt{major} is not available: {error}")
     loader = core.QPluginLoader(path)

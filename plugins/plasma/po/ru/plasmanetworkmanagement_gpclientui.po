@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasmanetworkmanagement_gpclientui\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-10-26 09:43+0000\n"
+"POT-Creation-Date: 2026-12-17 16:13+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Russian\n"
@@ -177,10 +177,20 @@ msgstr "Оставьте пустым для автоматического DNS 
 msgid "Legacy TLS renegotiation:"
 msgstr "Устаревший повторный обмен TLS:"
 
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Linux"
+msgstr "Linux"
+
 #: rc.cpp
 #, kde-format
 msgid "MTU:"
 msgstr "MTU:"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Mac"
+msgstr "Mac"
 
 #: rc.cpp
 #, kde-format
@@ -205,6 +215,11 @@ msgstr "Значение NetworkManager по умолчанию (обычно 60
 #, kde-format
 msgid "Never"
 msgstr "Никогда"
+
+#: rc.cpp
+#, kde-format
+msgid "Operating system:"
+msgstr "Операционная система:"
 
 #: rc.cpp
 #, kde-format
@@ -313,6 +328,16 @@ msgid ""
 msgstr ""
 "К какому шлюзу подключаться. Список заполняется после первого успешного подключения.\n"
 "Если выбранный шлюз больше не предлагается порталом, вместо него используется первое предложение."
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Windows"
+msgstr "Windows"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "os must be Linux, Windows, or Mac"
+msgstr "os должно быть Linux, Windows или Mac"
 
 #: rc.cpp
 #, kde-format

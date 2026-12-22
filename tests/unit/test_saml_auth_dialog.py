@@ -204,6 +204,20 @@ class TestSuccess:
 
         assert fake.runs()[0]["gp_browser"] == "firefox"
 
+    @pytest.mark.parametrize("value", ["Linux", "Windows", "Mac"])
+    def test_the_os_is_passed_to_gpauth(self, fake, value):
+        gtk_answer(fake, "success", secret_hints(os=value))
+
+        argv = fake.runs()[0]["argv"]
+        assert argv.index(f"--os={value}") < argv.index(f"--browser={SAML['browser']}")
+
+    @pytest.mark.parametrize("changes", [{}, {"os": None}])
+    def test_no_os_means_no_option(self, fake, changes):
+        status, _, value, _ = gtk_answer(fake, "success", secret_hints(**changes))
+
+        assert (status, value) == (0, SUCCESS)
+        assert not [a for a in fake.runs()[0]["argv"] if a.startswith("--os")]
+
 
 class TestNoAnswer:
     @pytest.mark.parametrize(
@@ -269,12 +283,14 @@ class TestNonSamlPortal:
 
 class TestLegacyTls:
     def test_auto_retries_once_with_the_flag(self, fake):
-        status, key, value, _ = gtk_answer(fake, "legacy", secret_hints())
+        status, key, value, _ = gtk_answer(fake, "legacy", secret_hints(os="Windows"))
 
         assert (status, value) == (0, SUCCESS)
         first, second = fake.runs()
         assert "--fix-openssl" not in first["argv"]
         assert "--fix-openssl" in second["argv"]
+        assert "--os=Windows" in first["argv"]
+        assert "--os=Windows" in second["argv"]
 
     @pytest.mark.parametrize("mode", ["false", "true"])
     def test_other_modes_do_not_retry(self, fake, mode):
@@ -310,6 +326,14 @@ class TestRequestIsChecked:
             "x-gp-saml:" + json.dumps({**SAML, "browser": None}),
             "x-gp-saml:" + json.dumps({**SAML, "browser_target": 5}),
             "x-gp-saml:" + json.dumps({**SAML, "browser_target": "a;b"}),
+            "x-gp-saml:" + json.dumps({**SAML, "os": "linux"}),
+            "x-gp-saml:" + json.dumps({**SAML, "os": "--hip"}),
+            "x-gp-saml:" + json.dumps({**SAML, "os": ""}),
+            "x-gp-saml:" + json.dumps({**SAML, "os": 5}),
+            "x-gp-saml:" + json.dumps({**SAML, "os": True}),
+            "x-gp-saml:" + json.dumps({**SAML, "os": False}),
+            "x-gp-saml:" + json.dumps({**SAML, "os": ["Linux"]}),
+            "x-gp-saml:" + json.dumps({**SAML, "os": {"Linux": 1}}),
         ],
     )
     def test_a_bad_request_runs_nothing(self, fake, text):

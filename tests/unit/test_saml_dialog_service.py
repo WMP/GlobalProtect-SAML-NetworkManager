@@ -379,6 +379,7 @@ class TestSetupSession:
             "fix_openssl": "auto",
             "browser": sys.executable,
             "browser_target": "firefox",
+            "os": None,
         }
         # Issue #120: no profile write while the activation can still ask
         assert session.profile_writes == []
@@ -386,6 +387,22 @@ class TestSetupSession:
         assert session._pending_drop == ["gpauth-result"]
         assert session.started == [json.dumps(GOOD, separators=(",", ":"))]
         assert failures(dbus_signals) == []
+
+    def test_the_os_override_reaches_the_hint_until_teardown(self, session):
+        connect(session, {"saml-auth": "dialog", "os": "Windows"})
+
+        ((_, _, _, (hint,)),) = session.asked
+        assert json.loads(hint[len("x-gp-saml:") :])["os"] == "Windows"
+        assert session.os_override == "Windows"
+        asyncio.run(session._teardown())
+        assert session.os_override is None
+
+    def test_a_bad_os_value_is_refused(self, session, service_module):
+        with pytest.raises(service_module.BadArgumentsError, match="Invalid os value"):
+            connect(session, {"saml-auth": "dialog", "os": "linux"})
+
+        assert session.asked == []
+        assert session.started == []
 
     def test_the_service_mode_asks_nobody(self, session):
         connect(session, {})

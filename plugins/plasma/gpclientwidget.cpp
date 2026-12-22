@@ -115,6 +115,12 @@ static const QStringList browserValues = {
     QStringLiteral("default"),
 };
 
+static const QStringList osValues = {
+    QStringLiteral("Linux"),
+    QStringLiteral("Windows"),
+    QStringLiteral("Mac"),
+};
+
 GpclientWidget::GpclientWidget(const NetworkManager::VpnSetting::Ptr &setting, QWidget *parent)
     : SettingWidget(setting, parent)
     , m_ui(new Ui::GpclientWidget)
@@ -123,6 +129,16 @@ GpclientWidget::GpclientWidget(const NetworkManager::VpnSetting::Ptr &setting, Q
 
     m_ui->browserComboBox->addItems(browserValues);
     m_ui->browserComboBox->addItem(customBrowserLabel());
+
+    m_ui->osComboBox->addItem(i18n("Automatic"), QString());
+    const QStringList osLabels = {
+        i18n("Linux"),
+        i18n("Windows"),
+        i18n("Mac"),
+    };
+    for (int i = 0; i < osValues.size(); i++) {
+        m_ui->osComboBox->addItem(osLabels.at(i), osValues.at(i));
+    }
 
     m_ui->authModeComboBox->addItem(i18n("Browser (SAML, passkey, 2FA)"));
     m_ui->authModeComboBox->addItem(i18n("Username and password (RSA token)"));
@@ -178,6 +194,7 @@ GpclientWidget::GpclientWidget(const NetworkManager::VpnSetting::Ptr &setting, Q
     connect(m_ui->passwordField, &PasswordField::textChanged, this, &GpclientWidget::settingChanged);
     connect(m_ui->passwordField, &PasswordField::passwordOptionChanged, this, &GpclientWidget::settingChanged);
     connect(m_ui->browserComboBox, &QComboBox::currentTextChanged, this, &GpclientWidget::settingChanged);
+    connect(m_ui->osComboBox, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &GpclientWidget::settingChanged);
     connect(m_ui->dnsLineEdit, &QLineEdit::textChanged, this, &GpclientWidget::settingChanged);
     connect(m_ui->userCertLineEdit, &QLineEdit::textChanged, this, &GpclientWidget::settingChanged);
     connect(m_ui->userKeyLineEdit, &QLineEdit::textChanged, this, &GpclientWidget::settingChanged);
@@ -200,6 +217,7 @@ GpclientWidget::GpclientWidget(const NetworkManager::VpnSetting::Ptr &setting, Q
     connect(m_ui->gatewayLineEdit, &QLineEdit::textChanged, this, update_valid);
     connect(m_ui->usernameLineEdit, &QLineEdit::textChanged, this, update_valid);
     connect(m_ui->browserComboBox, &QComboBox::currentTextChanged, this, update_valid);
+    connect(m_ui->osComboBox, QOverload<int>::of(&QComboBox::currentIndexChanged), this, update_valid);
     connect(m_ui->dnsLineEdit, &QLineEdit::textChanged, this, update_valid);
     connect(m_ui->hipCheckBox, &QCheckBox::toggled, this, update_valid);
     connect(m_ui->hipScriptLineEdit, &QLineEdit::textChanged, this, update_valid);
@@ -335,6 +353,9 @@ void GpclientWidget::loadConfig(const NetworkManager::Setting::Ptr &setting)
             m_ui->browserComboBox->setEditText(browserValue);
         }
 
+        const int osIndex = m_ui->osComboBox->findData(data.value(QLatin1String("os")));
+        m_ui->osComboBox->setCurrentIndex(osIndex >= 0 ? osIndex : 0);
+
         // Load DNS
         if (data.contains(QLatin1String("dns"))) {
             m_ui->dnsLineEdit->setText(data.value(QLatin1String("dns")));
@@ -457,6 +478,13 @@ QVariantMap GpclientWidget::setting() const
         data.remove(QLatin1String("browser"));
     }
 
+    const QString os = m_ui->osComboBox->currentData().toString();
+    if (!os.isEmpty()) {
+        data.insert(QLatin1String("os"), os);
+    } else {
+        data.remove(QLatin1String("os"));
+    }
+
     // Save DNS
     if (!m_ui->dnsLineEdit->text().isEmpty()) {
         data.insert(QLatin1String("dns"), m_ui->dnsLineEdit->text());
@@ -572,6 +600,7 @@ bool GpclientWidget::isValid() const
                                      m_ui->hipCheckBox->isChecked(),
                                      m_ui->hipScriptLineEdit->text().toUtf8().constData(),
                                      m_ui->userCertLineEdit->text().toUtf8().constData(),
-                                     m_ui->userKeyLineEdit->text().toUtf8().constData())
+                                     m_ui->userKeyLineEdit->text().toUtf8().constData(),
+                                     m_ui->osComboBox->currentData().toString().toUtf8().constData())
         == nullptr;
 }

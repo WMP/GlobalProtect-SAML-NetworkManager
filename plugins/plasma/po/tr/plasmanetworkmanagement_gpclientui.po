@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasmanetworkmanagement_gpclientui\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-10-26 09:43+0000\n"
+"POT-Creation-Date: 2026-12-17 16:13+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Turkish\n"
@@ -167,10 +167,20 @@ msgstr "Otomatik VPN DNS için boş bırakın (önerilir)"
 msgid "Legacy TLS renegotiation:"
 msgstr "Eski TLS yeniden anlaşması:"
 
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Linux"
+msgstr "Linux"
+
 #: rc.cpp
 #, kde-format
 msgid "MTU:"
 msgstr "MTU:"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Mac"
+msgstr "Mac"
 
 #: rc.cpp
 #, kde-format
@@ -192,6 +202,11 @@ msgstr "NetworkManager varsayılanı (genellikle 60 sn)"
 #, kde-format
 msgid "Never"
 msgstr "Asla"
+
+#: rc.cpp
+#, kde-format
+msgid "Operating system:"
+msgstr "İşletim sistemi:"
 
 #: rc.cpp
 #, kde-format
@@ -287,6 +302,16 @@ msgid ""
 msgstr ""
 "Hangi ağ geçidine bağlanılacağı. Liste ilk başarılı bağlantıdan sonra doldurulur.\n"
 "Seçilen ağ geçidi portal tarafından artık sunulmuyorsa bunun yerine ilk öneri kullanılır."
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Windows"
+msgstr "Windows"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "os must be Linux, Windows, or Mac"
+msgstr "os Linux, Windows veya Mac olmalıdır"
 
 #: rc.cpp
 #, kde-format

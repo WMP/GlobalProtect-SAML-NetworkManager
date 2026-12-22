@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasmanetworkmanagement_gpclientui\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-10-26 09:43+0000\n"
+"POT-Creation-Date: 2026-12-17 16:13+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Polish\n"
@@ -177,10 +177,20 @@ msgstr "Zostaw puste dla automatycznego DNS z VPN (zalecane)"
 msgid "Legacy TLS renegotiation:"
 msgstr "Starsza renegocjacja TLS:"
 
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Linux"
+msgstr "Linux"
+
 #: rc.cpp
 #, kde-format
 msgid "MTU:"
 msgstr "MTU:"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Mac"
+msgstr "Mac"
 
 #: rc.cpp
 #, kde-format
@@ -205,6 +215,11 @@ msgstr "Domyślny NetworkManagera (zwykle 60 s)"
 #, kde-format
 msgid "Never"
 msgstr "Nigdy"
+
+#: rc.cpp
+#, kde-format
+msgid "Operating system:"
+msgstr "System operacyjny:"
 
 #: rc.cpp
 #, kde-format
@@ -313,6 +328,16 @@ msgid ""
 msgstr ""
 "Z którą bramą się połączyć. Lista wypełnia się po pierwszym udanym połączeniu.\n"
 "Jeśli wybrana brama nie jest już oferowana przez portal, jest używana pierwsza propozycja."
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Windows"
+msgstr "Windows"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "os must be Linux, Windows, or Mac"
+msgstr "os musi mieć wartość Linux, Windows lub Mac"
 
 #: rc.cpp
 #, kde-format
