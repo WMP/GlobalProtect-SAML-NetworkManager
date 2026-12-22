@@ -32,6 +32,8 @@ HELPERS = [
     "nm_gpclient_editor_saml_auth_index",
     "nm_gpclient_editor_save_saml_auth",
     "nm_gpclient_editor_save_browser",
+    "nm_gpclient_editor_os_index",
+    "nm_gpclient_editor_save_os",
 ]
 
 # Text that is in the header and must not come back into an editor
@@ -47,6 +49,7 @@ MOVED = [
     r'"fix-openssl",\s*"true"',
     r"g_strdup_printf\s*\(\s*\"%d\"",
     r'nm_setting_vpn_add_data_item\s*\(\s*s_vpn,\s*"browser"',
+    r'nm_gpclient_editor_set_or_remove\s*\(\s*s_vpn,\s*"os"',
 ]
 
 

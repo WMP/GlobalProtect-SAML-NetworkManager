@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: NetworkManager-gpclient\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-10-26 09:43+0000\n"
+"POT-Creation-Date: 2026-10-28 22:57+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Japanese\n"
@@ -52,6 +52,10 @@ msgstr "認証に失敗しました。「%s」の認証情報をもう一度入�
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Authentication:"
 msgstr "認証:"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Automatic"
+msgstr "自動"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Automatic (enable when the portal needs it)"
@@ -159,9 +163,17 @@ msgstr ""
 msgid "Legacy TLS renegotiation:"
 msgstr "レガシー TLS 再ネゴシエーション:"
 
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Linux"
+msgstr "Linux"
+
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "MTU:"
 msgstr "MTU:"
+
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Mac"
+msgstr "Mac"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
@@ -178,6 +190,10 @@ msgstr ""
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Never"
 msgstr "しない"
+
+#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
+msgid "Operating system:"
+msgstr "オペレーティングシステム:"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid ""
@@ -275,6 +291,10 @@ msgstr ""
 "接続するゲートウェイ。一覧は最初の接続に成功した後に入力されます。\n"
 "選択したゲートウェイがポータルから提示されなくなった場合は、最初に提示されたものが代わりに使用されます。"
 
+#: plugins/gnome/nm-gpclient-editor-common.h
+msgid "Windows"
+msgstr "Windows"
+
 #: auth-dialog/nm-gpclient-auth-dialog.py
 msgid "_Cancel"
 msgstr "キャンセル(_C)"
@@ -308,6 +328,10 @@ msgstr "ゲートウェイは '-' で始まってはならず、空白や制御�
 #: plugins/gnome/nm-gpclient-validate.h
 msgid "hip-script must be an absolute path"
 msgstr "hip-script は絶対パスである必要があります"
+
+#: plugins/gnome/nm-gpclient-validate.h
+msgid "os must be Linux, Windows, or Mac"
+msgstr "os は Linux、Windows、または Mac である必要があります"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "seconds (0 = NetworkManager default)"

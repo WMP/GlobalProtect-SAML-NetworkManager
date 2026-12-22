@@ -519,7 +519,7 @@ class TestEditorSourcesHandleBooleansAndGateway:
 
         assert "m_setting" not in cpp and "m_setting" not in header
         # the gateway and the other checked fields (nm-gpclient-validate.h)
-        assert cpp.count("update_valid)") == 8
+        assert cpp.count("update_valid)") == 9
         assert "gatewayLineEdit, &QLineEdit::textChanged, this, update_valid" in cpp
 
     def test_plasma_password_flags_are_tested_as_a_bitmask(self):
@@ -880,6 +880,46 @@ class TestQtLoad:
         self.fake_pyqt(monkeypatch, 6, with_metadata=True)
 
         assert gui_smoke_plasma.load_with_qt("/p.so", 6) == {"MetaData": {"from": "qt"}}
+        assert "OK: QPluginLoader loads /p.so" in capsys.readouterr().out
+
+    def test_pyqt6_abi3_extension_with_cpython_suffix_loads(self, monkeypatch, tmp_path, capsys):
+        package_path = tmp_path / "PyQt6"
+        package_path.mkdir()
+        extension = package_path / "QtCore.cpython-312-abi3-x86_64-linux-gnu.so"
+        extension.touch()
+        package = type(sys)("PyQt6")
+        package.__path__ = [str(package_path)]
+        monkeypatch.setitem(sys.modules, "PyQt6", package)
+        monkeypatch.delitem(sys.modules, "PyQt6.QtCore", raising=False)
+        loaded_extensions = []
+
+        class PluginLoader:
+            def __init__(self, path):
+                self.path = path
+
+            def load(self):
+                return True
+
+            def metaData(self):
+                return {"MetaData": {"from": "fallback"}}
+
+        class ExtensionLoader:
+            def __init__(self, name, path):
+                loaded_extensions.append(path)
+
+            def create_module(self, spec):
+                return None
+
+            def exec_module(self, module):
+                module.QPluginLoader = PluginLoader
+
+        monkeypatch.setattr(gui_smoke_plasma.importlib.machinery, "ExtensionFileLoader", ExtensionLoader)
+        try:
+            assert gui_smoke_plasma.load_with_qt("/p.so", 6) == {"MetaData": {"from": "fallback"}}
+        finally:
+            sys.modules.pop("PyQt6.QtCore", None)
+
+        assert loaded_extensions == [str(extension)]
         assert "OK: QPluginLoader loads /p.so" in capsys.readouterr().out
 
     def test_pyqt5_without_metadata_still_loads_the_plugin(self, monkeypatch, capsys):

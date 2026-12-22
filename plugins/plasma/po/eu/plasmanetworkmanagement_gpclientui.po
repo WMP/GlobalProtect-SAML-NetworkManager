@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasmanetworkmanagement_gpclientui\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-10-26 09:44+0000\n"
+"POT-Creation-Date: 2026-12-17 16:13+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Basque\n"
@@ -167,10 +167,20 @@ msgstr "Utzi hutsik VPNko DNS automatikorako (gomendatua)"
 msgid "Legacy TLS renegotiation:"
 msgstr "TLS birnegoziazio zaharra:"
 
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Linux"
+msgstr "Linux"
+
 #: rc.cpp
 #, kde-format
 msgid "MTU:"
 msgstr "MTU:"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Mac"
+msgstr "Mac"
 
 #: rc.cpp
 #, kde-format
@@ -192,6 +202,11 @@ msgstr "NetworkManager-en lehenetsia (normalean 60 s)"
 #, kde-format
 msgid "Never"
 msgstr "Inoiz ez"
+
+#: rc.cpp
+#, kde-format
+msgid "Operating system:"
+msgstr "Sistema eragilea:"
 
 #: rc.cpp
 #, kde-format
@@ -287,6 +302,16 @@ msgid ""
 msgstr ""
 "Zein atebidetara konektatu. Zerrenda lehen konexio arrakastatsuaren ondoren betetzen da.\n"
 "Aukeratutako atebidea atariak jada eskaintzen ez badu, lehen proposamena erabiltzen da."
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Windows"
+msgstr "Windows"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "os must be Linux, Windows, or Mac"
+msgstr "os Linux, Windows edo Mac izan behar da"
 
 #: rc.cpp
 #, kde-format

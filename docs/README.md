@@ -45,6 +45,7 @@ Run `./build-all.sh`: see [BUILD.md](BUILD.md) for targets, output directories a
 4. Configure:
    - **Gateway**: Your VPN server (e.g., `vpn.company.com`)
    - **Browser**: Path to browser for 2FA (default: `/usr/bin/edge-wrapper`)
+   - **Operating system**: Optional portal override (`Linux`, `Windows`, or `Mac`); Automatic uses gpclient's detection
    - **Connect timeout**: Seconds NetworkManager waits for the VPN, including the browser login (`0` = NetworkManager default, new connections with browser login start with 360 s)
    - **DNS Servers**: Optional custom DNS (e.g., `8.8.8.8;8.8.4.4`)
 5. Click **Save**
@@ -62,7 +63,7 @@ Run `./build-all.sh`: see [BUILD.md](BUILD.md) for targets, output directories a
 # Create new connection with all settings
 nmcli connection add type vpn vpn-type org.freedesktop.NetworkManager.gpclient \
   con-name "My VPN" \
-  vpn.data "gateway=vpn.company.com,browser=/usr/bin/edge-wrapper"
+  vpn.data "gateway=vpn.company.com,browser=/usr/bin/edge-wrapper,os=Windows"
 
 # Connect
 nmcli connection up "My VPN"

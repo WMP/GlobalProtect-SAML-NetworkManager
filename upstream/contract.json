@@ -338,6 +338,13 @@
       "used_by": "auth-dialog/nm-gpclient-auth-dialog.py: gpauth --browser"
     },
     {
+      "id": "gpauth-cli-os",
+      "kind": "anchor",
+      "path": "apps/gpauth/src/cli.rs",
+      "text": "  os: Os,",
+      "used_by": "auth-dialog/nm-gpclient-auth-dialog.py: gpauth --os (vpn.data os)"
+    },
+    {
       "id": "gpauth-cli-log-format",
       "kind": "anchor",
       "path": "apps/gpauth/src/cli.rs",
@@ -364,6 +371,13 @@
       "path": "apps/gpclient/src/connect/args.rs",
       "text": "pub(super) browser: Option<String>,",
       "used_by": "service/nm-gpclient-service.py: --browser"
+    },
+    {
+      "id": "cli-os",
+      "kind": "anchor",
+      "path": "apps/gpclient/src/connect/args.rs",
+      "text": "pub(super) os: Os,",
+      "used_by": "service/nm-gpclient-service.py: --os (vpn.data os)"
     },
     {
       "id": "cli-hip",

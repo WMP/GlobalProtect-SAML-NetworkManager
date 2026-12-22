@@ -102,7 +102,7 @@ login dialog** writes `dialog`):
 
 1. The service asks the secret agent for the secret `gpauth-result`. The
    request carries the hint `x-gp-saml:<JSON>` with the server, the
-   `--gateway` and `--fix-openssl` settings and the browser.
+   `--gateway` and `--fix-openssl` settings, the browser and the `os` override.
 2. The auth dialog (`nm-gpclient-auth-dialog`, it runs as you) starts
    `/usr/bin/gpauth --log-format json` with the wrapper
    (`/usr/libexec/gpclient/browser-wrapper`, see

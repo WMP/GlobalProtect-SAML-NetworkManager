@@ -21,7 +21,7 @@ ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 HEADER_DIR = os.path.join(ROOT, "plugins", "gnome")
 
 # Arguments: a rule name and its texts (prints 1 = valid or 0 per text), or
-# "form" and the eight fields of nm_gpclient_validate_form (prints the message)
+# "form" and the nine fields of nm_gpclient_validate_form (prints the message)
 PROGRAM = r"""
 #include <stdio.h>
 #include "nm-gpclient-validate.h"
@@ -30,8 +30,8 @@ int main (int argc, char **argv)
 {
     int i;
 
-    if (argc == 10 && !strcmp (argv[1], "form")) {
-        const char *m = nm_gpclient_validate_form (argv[2], argv[3], argv[4], argv[5], argv[6][0] == '1', argv[7], argv[8], argv[9]);
+    if (argc == 11 && !strcmp (argv[1], "form")) {
+        const char *m = nm_gpclient_validate_form (argv[2], argv[3], argv[4], argv[5], argv[6][0] == '1', argv[7], argv[8], argv[9], argv[10]);
         printf ("%s\n", m ? m : "OK");
         return 0;
     }
@@ -41,6 +41,7 @@ int main (int argc, char **argv)
         if (!strcmp (rule, "gateway")) ok = nm_gpclient_validate_gateway (t);
         else if (!strcmp (rule, "username")) ok = nm_gpclient_validate_username (t);
         else if (!strcmp (rule, "browser")) ok = nm_gpclient_validate_browser (t);
+        else if (!strcmp (rule, "os")) ok = nm_gpclient_validate_os (t);
         else if (!strcmp (rule, "dns")) ok = nm_gpclient_validate_dns (t);
         else if (!strcmp (rule, "hip")) ok = nm_gpclient_validate_hip_script (t);
         else if (!strcmp (rule, "cert")) ok = nm_gpclient_validate_cert_path (t);
@@ -160,6 +161,7 @@ RULES = {
     "gateway": GATEWAY,
     "username": USERNAME,
     "browser": BROWSER,
+    "os": [("", True), ("  ", True), ("Linux", True), ("Windows", True), ("Mac", True), ("linux", False), ("Ubuntu", False), ("--os", False)],
     "dns": DNS,
     "hip": HIP_SCRIPT,
     "cert": CERT_PATH,
@@ -230,6 +232,11 @@ def service_accepts(s, rule, text):
             or bool(s.CUSTOM_BROWSER_PATH_RE.match(value))
             or bool(s.BARE_BROWSER_NAME_RE.fullmatch(value))
         )
+    if rule == "os":
+        try:
+            return not s.resolve_os_override(text) or text.strip() in s.GPCLIENT_OS_VALUES
+        except ValueError:
+            return False
     if rule == "dns":
         return all(s.parse_ip_address(e) is not None for e in s.parse_dns_servers(text))
     if rule == "cert":
@@ -248,12 +255,12 @@ def test_the_header_gives_what_the_service_gives(program, service_module, rule):
         assert result == service_accepts(service_module, rule, text), (rule, text)
 
 
-FORM_OK = ("vpn.example.com", "alice", "default", "10.0.0.1", "1", "/usr/bin/hip.sh", "/etc/ssl/me.pem", "/etc/ssl/me.key")
+FORM_OK = ("vpn.example.com", "alice", "default", "10.0.0.1", "1", "/usr/bin/hip.sh", "/etc/ssl/me.pem", "/etc/ssl/me.key", "Linux")
 
 
 def test_the_form_accepts_a_good_profile(program):
     assert run_form(program, *FORM_OK) == "OK"
-    assert run_form(program, "vpn.example.com", "", "", "", "0", "", "", "") == "OK"
+    assert run_form(program, "vpn.example.com", "", "", "", "0", "", "", "", "") == "OK"
 
 
 @pytest.mark.parametrize(
@@ -268,6 +275,7 @@ def test_the_form_accepts_a_good_profile(program):
         (6, "me.pem", "usercert"),
         (7, "me.key", "userkey"),
         (7, "/etc/ssl/me\n.key", "userkey"),
+        (8, "Ubuntu", "os"),
     ],
 )
 def test_the_form_names_the_bad_field(program, index, bad, word):
@@ -277,7 +285,7 @@ def test_the_form_names_the_bad_field(program, index, bad, word):
 
 
 def test_the_hip_script_is_ignored_while_hip_is_off(program):
-    assert run_form(program, "vpn.example.com", "", "", "", "0", "hip.sh", "", "") == "OK"
+    assert run_form(program, "vpn.example.com", "", "", "", "0", "hip.sh", "", "", "") == "OK"
 
 
 EDITORS = [

@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: plasmanetworkmanagement_gpclientui\n"
 "Report-Msgid-Bugs-To: https://github.com/WMP/GlobalProtect-SAML-"
 "NetworkManager/issues\n"
-"POT-Creation-Date: 2026-10-26 09:44+0000\n"
+"POT-Creation-Date: 2026-12-17 16:13+0100\n"
 "PO-Revision-Date: 2026-10-26 10:00+0000\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Arabic\n"
@@ -167,10 +167,20 @@ msgstr "اتركه فارغاً لاستخدام DNS التلقائي من VPN (
 msgid "Legacy TLS renegotiation:"
 msgstr "إعادة تفاوض TLS القديمة:"
 
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Linux"
+msgstr "Linux"
+
 #: rc.cpp
 #, kde-format
 msgid "MTU:"
 msgstr "MTU:"
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Mac"
+msgstr "Mac"
 
 #: rc.cpp
 #, kde-format
@@ -192,6 +202,11 @@ msgstr "افتراضي NetworkManager (عادة 60 ثانية)"
 #, kde-format
 msgid "Never"
 msgstr "أبداً"
+
+#: rc.cpp
+#, kde-format
+msgid "Operating system:"
+msgstr "نظام التشغيل:"
 
 #: rc.cpp
 #, kde-format
@@ -287,6 +302,16 @@ msgid ""
 msgstr ""
 "البوابة التي سيتم الاتصال بها. تُملأ القائمة بعد أول اتصال ناجح.\n"
 "إذا لم يعد المدخل يعرض البوابة المختارة، يُستخدم أول اقتراح بدلاً منها."
+
+#: gpclientwidget.cpp
+#, kde-format
+msgid "Windows"
+msgstr "Windows"
+
+#: gpclientui.cpp
+#, kde-format
+msgid "os must be Linux, Windows, or Mac"
+msgstr "يجب أن تكون os إحدى القيم Linux أو Windows أو Mac"
 
 #: rc.cpp
 #, kde-format
