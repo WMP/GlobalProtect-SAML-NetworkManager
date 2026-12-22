@@ -1,3 +1,32 @@
+network-manager-gpclient (2.1.0) unstable; urgency=medium
+
+  * The packages carry gpclient and gpauth 3.8.0 (2.0.1 had 3.2.0). HTTPS and
+    SSH no longer stall on some AES-GCM tunnels with the automatic MTU
+    (closes #171)
+  * The setting fix-openssl and its menu in the editors are gone: gpclient
+    accepts portals with legacy TLS renegotiation by itself. A fix-openssl
+    key in an existing profile is ignored. The packages no longer depend on
+    OpenSSL
+  * The passphrase of a client certificate (cert-pass) is entered at the new
+    prompts of gpclient 3.8.0
+  * The whole gateway list of the portal is read again at every login that
+    shows it, without gpclient's gateway count. The key gateway-list-count of
+    a profile is not used any more
+  * New setting os (Linux, Windows or Mac) in the editors: the operating
+    system reported to the portal (#195). It is also used for the SAML login
+    in the authentication dialog
+  * A warning in the log, with the setting that helps, when NetworkManager
+    ignores the DNS servers of a VPN that is not the default route and has no
+    DNS domain (#193)
+  * A private connection limited to more than one user is refused with a
+    clear message, also on NetworkManager before 1.58 where it worked: limit
+    it to one user, or make it available to all users (#184)
+  * KDE Plasma: log out and in again after the upgrade when you use the SAML
+    login in the authentication dialog. The old dialog stays loaded until
+    then and refuses the request of the new service
+
+ -- WMP <example@example.org>  Tue, 22 Dec 2026 19:23:03 +0000
+
 network-manager-gpclient (2.0.1) unstable; urgency=medium
 
   * Private connections (available to one user only) work with
