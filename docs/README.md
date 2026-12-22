@@ -63,7 +63,7 @@ Run `./build-all.sh`: see [BUILD.md](BUILD.md) for targets, output directories a
 # Create new connection with all settings
 nmcli connection add type vpn vpn-type org.freedesktop.NetworkManager.gpclient \
   con-name "My VPN" \
-   vpn.data "gateway=vpn.company.com,browser=/usr/bin/edge-wrapper,os=Windows"
+  vpn.data "gateway=vpn.company.com,browser=/usr/bin/edge-wrapper,os=Windows"
 
 # Connect
 nmcli connection up "My VPN"

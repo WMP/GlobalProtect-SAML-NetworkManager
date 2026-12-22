@@ -120,6 +120,7 @@ static const QStringList osValues = {
     QStringLiteral("Windows"),
     QStringLiteral("Mac"),
 };
+
 GpclientWidget::GpclientWidget(const NetworkManager::VpnSetting::Ptr &setting, QWidget *parent)
     : SettingWidget(setting, parent)
     , m_ui(new Ui::GpclientWidget)

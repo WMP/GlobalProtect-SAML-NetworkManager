@@ -338,6 +338,13 @@
       "used_by": "auth-dialog/nm-gpclient-auth-dialog.py: gpauth --browser"
     },
     {
+      "id": "gpauth-cli-os",
+      "kind": "anchor",
+      "path": "apps/gpauth/src/cli.rs",
+      "text": "  os: Os,",
+      "used_by": "auth-dialog/nm-gpclient-auth-dialog.py: gpauth --os (vpn.data os)"
+    },
+    {
       "id": "gpauth-cli-log-format",
       "kind": "anchor",
       "path": "apps/gpauth/src/cli.rs",

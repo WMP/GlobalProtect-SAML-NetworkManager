@@ -2443,6 +2443,7 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
             "fix_openssl": self.fix_openssl_mode,
             "browser": self.browser,
             "browser_target": self.browser_target,
+            "os": self.os_override,
         }
         # Not saved, never answered from the profile (a stale result is
         # useless); the dialog sends a new one every time

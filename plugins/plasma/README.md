@@ -8,7 +8,7 @@ Qt5-based VPN configuration plugin for KDE Plasma's Network Manager GUI.
 - Same configuration options as GTK versions:
   - Gateway (VPN server)
   - Browser path (for 2FA/SAML)
-   - Operating system override (Automatic, Linux, Windows, or Mac)
+  - Operating system override (Automatic, Linux, Windows, or Mac)
   - DNS servers (optional)
 - Seamless integration with KDE System Settings
 

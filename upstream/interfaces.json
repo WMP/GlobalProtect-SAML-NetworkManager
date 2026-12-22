@@ -20,6 +20,7 @@
         "gpauth-cli-gateway",
         "gpauth-cli-fix-openssl",
         "gpauth-cli-browser",
+        "gpauth-cli-os",
         "gpauth-cli-log-format",
         "code-gpauth-print-result",
         "code-gpauth-outcome",
@@ -28,6 +29,9 @@
       "tests": [
         "tests/unit/test_saml_auth_dialog.py::TestSuccess::test_the_gtk_path_returns_the_line_without_a_window",
         "tests/unit/test_saml_auth_dialog.py::TestSuccess::test_the_options_follow_the_request",
+        "tests/unit/test_saml_auth_dialog.py::TestSuccess::test_the_os_is_passed_to_gpauth",
+        "tests/unit/test_saml_auth_dialog.py::TestSuccess::test_no_os_means_no_option",
+        "tests/unit/test_saml_auth_dialog.py::TestRequestIsChecked::test_a_bad_request_runs_nothing",
         "tests/unit/test_saml_auth_dialog.py::TestNoAnswer::test_a_login_that_did_not_succeed_exits_with_1",
         "tests/unit/test_saml_auth_dialog.py::TestNonSamlPortal::test_standard_is_the_answer",
         "tests/unit/test_saml_auth_dialog.py::TestNonSamlPortal::test_another_error_is_not_standard",

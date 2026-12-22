@@ -214,6 +214,9 @@ def parse_saml_hint(text):
     target = saml.get("browser_target")
     if target is not None and (not isinstance(target, str) or not BROWSER_RE.match(target)):
         raise ValueError("the SAML hint has no valid browser target")
+    # absent in the hint of an older service
+    if saml.get("os") not in (None, "Linux", "Windows", "Mac"):
+        raise ValueError("the SAML hint has no valid os")
     return saml
 
 
@@ -241,6 +244,8 @@ def run_gpauth_once(saml, fix_openssl):
         cmd.append("--gateway")
     if fix_openssl:
         cmd.append("--fix-openssl")
+    if saml.get("os"):
+        cmd.append(f"--os={saml['os']}")
     cmd += [f"--browser={saml['browser']}", "--", saml["server"]]
     env = dict(os.environ)
     env.pop("GP_BROWSER", None)
