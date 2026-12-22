@@ -19,24 +19,6 @@ fail() {
     exit 1
 }
 
-# check_openssl <executable>...: none links another libssl than OpenSSL 3 or later
-# (libssl.so.3, libssl.so.4 on Fedora 45; on openSUSE pkgconfig(openssl) can resolve
-# to LibreSSL, libssl.so.5x/6x, which gpclient does not work with), and the first one
-# (gpclient) links such a libssl.
-check_openssl() {
-    local exe out first=1
-    for exe in "$@"; do
-        out=$(ldd "$exe" 2>&1) || fail "ldd $exe: $out"
-        if grep -qi 'libressl' <<<"$out" || grep -Eq 'libssl\.so\.([0-2]|[0-9][0-9]+)([^0-9]|$)' <<<"$out"; then
-            fail "$exe does not link OpenSSL 3 or later: $(grep -Ei 'libressl|libssl|libcrypto' <<<"$out" | tr '\n' ' ')"
-        fi
-        if [ "$first" = 1 ] && ! grep -Eq 'libssl\.so\.[3-9]([^0-9]|$)' <<<"$out"; then
-            fail "$exe does not link libssl.so.3 or later"
-        fi
-        first=0
-    done
-}
-
 # check_stripped <executable>...: no symbol table (SHT_SYMTAB section) in the ELF
 # file. Fedora's rpmbuild exports RUSTFLAGS with -Cstrip=none, which overrides
 # upstream's strip = true unless the spec builds without them.
@@ -207,7 +189,6 @@ for exe in /usr/bin/gpclient /usr/bin/gpauth \
     fi
 done
 
-check_openssl /usr/bin/gpclient /usr/bin/gpauth
 check_stripped /usr/bin/gpclient /usr/bin/gpauth
 check_vpnc_script
 

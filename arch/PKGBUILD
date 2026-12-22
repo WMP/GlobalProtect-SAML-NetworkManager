@@ -50,8 +50,8 @@ else
   _dir=network-manager-gpclient
   source=(
     "network-manager-gpclient::git+https://github.com/WMP/GlobalProtect-SAML-NetworkManager.git#tag=v$pkgver"
-    "GlobalProtect-openconnect::git+https://github.com/yuezk/GlobalProtect-openconnect.git#commit=915c130c708582a61bbd5ccf747f94347d732364"
-    "openconnect::git+https://github.com/yuezk/openconnect.git#commit=33b3d7a01d2fdcbc68652d63d69387ed599c244b"
+    "GlobalProtect-openconnect::git+https://github.com/yuezk/GlobalProtect-openconnect.git#commit=d16705f0e5666ed9462c0739c4fbf2a7b5dd5b86"
+    "openconnect::git+https://github.com/yuezk/openconnect.git#commit=d5094312d26ae27a676ec68175269e9900d159fe"
     "libxml2::git+https://github.com/GNOME/libxml2.git#commit=f8a8c1f59db355b46962577e7b74f1a1e8149dc6"
     "sdbus-$_sdbus_version.tar.gz::https://files.pythonhosted.org/packages/source/s/sdbus/sdbus-$_sdbus_version.tar.gz"
   )
@@ -71,7 +71,7 @@ license=(GPL-3.0-only LGPL-2.1-only LGPL-2.0-or-later LGPL-2.1-or-later BSD-2-Cl
 options=(!debug !lto)
 makedepends=(
   autoconf automake cmake extra-cmake-modules gcc gettext libtool make patch pkgconf
-  glib2 gtk3 gtk4 libnm libnma libnma-gtk4 libsoup3 libxml2 openssl systemd-libs webkit2gtk-4.1
+  glib2 gtk3 gtk4 libnm libnma libnma-gtk4 libsoup3 libxml2 systemd-libs webkit2gtk-4.1
   qt6-base ki18n kservice kwidgetsaddons networkmanager-qt plasma-nm
   cargo cargo-auditable git python python-pip python-setuptools python-wheel
 )
@@ -144,7 +144,7 @@ package_network-manager-gpclient() {
   # The libraries gpclient, gpauth and the plugin link (readelf -d), and what the Python programs need
   depends=(networkmanager openconnect python systemd-libs vpnc xdg-utils
     webkit2gtk-4.1 gtk3 libsoup3 glib2 dbus gdk-pixbuf2 cairo libxml2 gnutls p11-kit nettle gmp lz4 zlib
-    openssl gcc-libs glibc)
+    gcc-libs glibc)
   # The bundled sdbus extension lives in /usr/lib/python3.X/site-packages: pin the minor version of
   # the Python that built it, so that pacman reports a conflict after a Python bump, not an ImportError
   local pyver

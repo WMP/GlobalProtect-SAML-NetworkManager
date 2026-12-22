@@ -12,7 +12,7 @@
 #
 # Usage inside the container: install-test.sh <dir with the packages>
 # /rpm-install-test.sh (rpm/install-test.sh) has the checks that do not depend on the
-# package format: OpenSSL, stripped programs, the vpnc-script and its hooks.
+# package format: stripped programs, the vpnc-script and its hooks.
 set -euo pipefail
 
 # shellcheck source=rpm/install-test.sh
@@ -106,7 +106,6 @@ for exe in /usr/bin/gpclient /usr/bin/gpauth \
     fi
 done
 
-check_openssl /usr/bin/gpclient /usr/bin/gpauth
 check_stripped /usr/bin/gpclient /usr/bin/gpauth
 check_vpnc_script
 

@@ -13,7 +13,7 @@ sudo apt-get install -y \
     cmake extra-cmake-modules \
     qtbase5-dev libkf5networkmanagerqt-dev libkf5i18n-dev \
     libkf5service-dev libkf5widgetsaddons-dev \
-    curl libssl-dev libdbus-1-dev \
+    curl libdbus-1-dev \
     libopenconnect-dev libwebkit2gtk-4.1-dev
 ```
 
@@ -31,7 +31,7 @@ sudo apt-get install -y \
     libkf6networkmanagerqt-dev libkf6i18n-dev \
     libkf6service-dev libkf6widgetsaddons-dev libkf6coreaddons-dev \
     plasma-nm \
-    curl libssl-dev libdbus-1-dev \
+    curl libdbus-1-dev \
     libopenconnect-dev libwebkit2gtk-4.1-dev python3-sdbus
 ```
 
