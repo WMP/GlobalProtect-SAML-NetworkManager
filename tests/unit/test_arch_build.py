@@ -192,8 +192,8 @@ TOP_VERSION = re.match(r"\S+ \(([^)]+)\)", read("debian/changelog")).group(1)
 def test_user_mode_drift_is_found(old, new, expected):
     pkgbuild = read("arch/PKGBUILD")
     assert old in pkgbuild
-    links = {"external/GlobalProtect-openconnect": "915c130c708582a61bbd5ccf747f94347d732364",
-             "crates/openconnect/deps/openconnect": "33b3d7a01d2fdcbc68652d63d69387ed599c244b",
+    links = {"external/GlobalProtect-openconnect": "d16705f0e5666ed9462c0739c4fbf2a7b5dd5b86",
+             "crates/openconnect/deps/openconnect": "d5094312d26ae27a676ec68175269e9900d159fe",
              "crates/openconnect/deps/libxml2": "f8a8c1f59db355b46962577e7b74f1a1e8149dc6"}
     gitmodules = all_gitmodules()
     # with the right values the check is clean ...
