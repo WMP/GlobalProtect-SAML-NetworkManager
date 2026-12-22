@@ -57,7 +57,6 @@ private:
     {
         return QJsonObject{{QStringLiteral("server"), QStringLiteral("vpn.example.com")},
                            {QStringLiteral("gateway"), false},
-                           {QStringLiteral("fix_openssl"), QStringLiteral("false")},
                            {QStringLiteral("browser"), QStringLiteral("firefox")},
                            {QStringLiteral("browser_target"), QJsonValue::Null}};
     }
@@ -104,19 +103,31 @@ private Q_SLOTS:
         QVERIFY(!all.first().contains(QStringLiteral("--fix-openssl")));
     }
 
-    void gatewayAndFixOpensslAreArguments()
+    void gatewayIsAnArgument()
     {
         fakeGpauth(QStringLiteral("echo '") + successLine + QStringLiteral("'"));
         QJsonObject saml = goodHint();
         saml.insert(QStringLiteral("gateway"), true);
-        saml.insert(QStringLiteral("fix_openssl"), QStringLiteral("true"));
         QString result;
         QDialog::DialogCode code;
         QVERIFY(login(hint(saml), &result, &code));
         QCOMPARE(code, QDialog::Accepted);
         QCOMPARE(runs().size(), 1);
         QVERIFY(runs().first().contains(QStringLiteral("--gateway")));
-        QVERIFY(runs().first().contains(QStringLiteral("--fix-openssl")));
+    }
+
+    // A service from before upstream 3.3.0 still sends fix_openssl
+    void unknownKeyOfAnOlderServiceIsIgnored()
+    {
+        fakeGpauth(QStringLiteral("echo '") + successLine + QStringLiteral("'"));
+        QJsonObject saml = goodHint();
+        saml.insert(QStringLiteral("fix_openssl"), QStringLiteral("true"));
+        QString result;
+        QDialog::DialogCode code;
+        QVERIFY(login(hint(saml), &result, &code));
+        QCOMPARE(code, QDialog::Accepted);
+        QCOMPARE(runs().size(), 1);
+        QVERIFY(!runs().first().contains(QStringLiteral("--fix-openssl")));
     }
 
     void cancelledIsRejected_data()
@@ -150,44 +161,6 @@ private Q_SLOTS:
         QCOMPARE(result, QStringLiteral("standard"));
     }
 
-    void legacyTlsErrorRetriesWithFixOpenssl_data()
-    {
-        QTest::addColumn<QString>("mode");
-        QTest::addColumn<int>("expectedRuns");
-        QTest::addColumn<int>("expectedCode"); // QDialog::DialogCode is no Qt 5 metatype
-        QTest::newRow("auto retries once") << QStringLiteral("auto") << 2 << int(QDialog::Accepted);
-        // the negative twins: no retry
-        QTest::newRow("false does not retry") << QStringLiteral("false") << 1 << int(QDialog::Rejected);
-        QTest::newRow("true already has the option") << QStringLiteral("true") << 1 << int(QDialog::Rejected);
-    }
-
-    void legacyTlsErrorRetriesWithFixOpenssl()
-    {
-        QFETCH(QString, mode);
-        QFETCH(int, expectedRuns);
-        QFETCH(int, expectedCode);
-        // With --fix-openssl it works, without it prints the legacy TLS error.
-        // Mode "true" passes the option at once, so the fake fails there too.
-        const QString ok = QStringLiteral("echo '") + successLine + QStringLiteral("'");
-        const QString fail = QStringLiteral("echo 'unsafe legacy renegotiation disabled' >&2; exit 1");
-        fakeGpauth(mode == QLatin1String("true")
-                       ? fail
-                       : QStringLiteral("case \"$*\" in *--fix-openssl*) ") + ok + QStringLiteral(";; *) ") + fail + QStringLiteral(";; esac"));
-        QJsonObject saml = goodHint();
-        saml.insert(QStringLiteral("fix_openssl"), mode);
-        QString result;
-        QDialog::DialogCode code;
-        QVERIFY(login(hint(saml), &result, &code));
-        QCOMPARE(int(code), expectedCode);
-        const QStringList all = runs();
-        QCOMPARE(all.size(), expectedRuns);
-        if (mode == QLatin1String("auto")) {
-            QVERIFY(!all.at(0).contains(QStringLiteral("--fix-openssl")));
-            QVERIFY(all.at(1).contains(QStringLiteral("--fix-openssl")));
-            QCOMPARE(result, successLine);
-        }
-    }
-
     void invalidHintIsRejectedWithoutGpauth_data()
     {
         QTest::addColumn<QString>("hint");
@@ -205,8 +178,6 @@ private Q_SLOTS:
         QTest::newRow("browser is a number") << with(QStringLiteral("browser"), 1);
         QTest::newRow("target has a space") << with(QStringLiteral("browser_target"), QStringLiteral("a b"));
         QTest::newRow("gateway is a string") << with(QStringLiteral("gateway"), QStringLiteral("true"));
-        QTest::newRow("fix_openssl other value") << with(QStringLiteral("fix_openssl"), QStringLiteral("yes"));
-        QTest::newRow("fix_openssl is a bool") << with(QStringLiteral("fix_openssl"), true);
         QTest::newRow("bad JSON") << QStringLiteral("x-gp-saml:{not json");
         QTest::newRow("empty") << QStringLiteral("x-gp-saml:");
     }

@@ -34,10 +34,6 @@ msgstr ""
 "Adresa portálu GlobalProtect (např. vpn.company.com).\n"
 "Pokud vám organizace dala místo toho adresu brány, zaškrtněte níže také „Adresa je brána“."
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Always on"
-msgstr "Vždy zapnuto"
-
 #: auth-dialog/nm-gpclient-auth-dialog.py
 #, python-format
 msgid "Authenticate VPN: %s"
@@ -55,10 +51,6 @@ msgstr "Ověření:"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Automatic"
 msgstr "Automaticky"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Automatic (enable when the portal needs it)"
-msgstr "Automaticky (zapnout, když to portál vyžaduje)"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Browser (SAML, passkey, 2FA)"
@@ -150,10 +142,6 @@ msgstr ""
 "Jak dlouho NetworkManager čeká na připojení VPN včetně přihlášení v prohlížeči (vpn.timeout).\n"
 "0 použije výchozí hodnotu NetworkManageru, obvykle 60 s – to je často příliš krátké pro přihlášení SAML s MFA. Nové připojení s ověřením v prohlížeči začíná na 360 s. Dokud připojení nemá vlastní časový limit (0) a toto pole jste neměnili, volba ověření v prohlížeči nastaví 360 s."
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Legacy TLS renegotiation:"
-msgstr "Starší opětovné vyjednání TLS:"
-
 #: plugins/gnome/nm-gpclient-editor-common.h
 msgid "Linux"
 msgstr "Linux"
@@ -175,10 +163,6 @@ msgstr ""
 "Maximální velikost paketu v tunelu.\n"
 "0 = Automaticky. Snížení (například na 1300-1400) může pomoci, když tunel přejde z ESP na HTTPS se zprávou „Message too long“.\n"
 "Má účinek jen tehdy, když brána neposílá vlastní MTU. Hodnoty od 1 do 575 se uloží jako 576, nejnižší použitá hodnota."
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Never"
-msgstr "Nikdy"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Operating system:"
@@ -213,14 +197,6 @@ msgstr "Heslo:"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Portal or gateway address:"
 msgstr "Adresa portálu nebo brány:"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
-msgstr ""
-"Portály se starým zásobníkem TLS potřebují opětovné vyjednání, které OpenSSL 3 ve výchozím stavu odmítá.\n"
-"Automaticky: když o to portál požádá, zkusí se to jednou znovu s obejitím a poté se toto nastavení přepne na „Vždy zapnuto“, aby se neúspěšný první pokus neopakoval."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Preferred gateway:"

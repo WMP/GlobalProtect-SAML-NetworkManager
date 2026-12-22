@@ -42,11 +42,6 @@ msgstr ""
 "GlobalProtect 포털의 주소입니다 (예: vpn.company.com).\n"
 "조직에서 게이트웨이 주소를 받았다면 아래의 \"주소가 게이트웨이임\"도 선택하십시오."
 
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Always on"
-msgstr "항상 켜짐"
-
 #: rc.cpp
 #, kde-format
 msgid "Authentication:"
@@ -56,11 +51,6 @@ msgstr "인증:"
 #, kde-format
 msgid "Automatic"
 msgstr "자동"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Automatic (enable when the portal needs it)"
-msgstr "자동 (포털이 필요로 할 때 사용)"
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -172,11 +162,6 @@ msgstr ""
 msgid "Leave empty for automatic VPN DNS (recommended)"
 msgstr "자동 VPN DNS를 사용하려면 비워 두십시오 (권장)"
 
-#: rc.cpp
-#, kde-format
-msgid "Legacy TLS renegotiation:"
-msgstr "레거시 TLS 재협상:"
-
 #: gpclientwidget.cpp
 #, kde-format
 msgid "Linux"
@@ -210,11 +195,6 @@ msgstr ""
 #, kde-format
 msgid "NetworkManager default (usually 60 s)"
 msgstr "NetworkManager 기본값 (보통 60초)"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Never"
-msgstr "사용 안 함"
 
 #: rc.cpp
 #, kde-format
@@ -266,18 +246,6 @@ msgstr "암호:"
 #, kde-format
 msgid "Portal or gateway address:"
 msgstr "포털 또는 게이트웨이 주소:"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by "
-"default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and "
-"switch this setting to \"Always on\" afterwards, so the failed first attempt "
-"does not repeat."
-msgstr ""
-"오래된 TLS 스택을 쓰는 포털은 재협상이 필요한데, OpenSSL 3은 기본적으로 이를 거부합니다.\n"
-"자동: 포털이 요구하면 우회 방법으로 한 번 다시 시도하고, 이후 이 설정을 \"항상 켜짐\"으로 바꿔 실패하는 첫 시도를 반복하지 않도록 합니다."
 
 #: rc.cpp
 #, kde-format

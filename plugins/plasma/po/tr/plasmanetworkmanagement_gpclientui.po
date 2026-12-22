@@ -41,11 +41,6 @@ msgstr ""
 "GlobalProtect portalının adresi (örn. vpn.company.com).\n"
 "Kuruluşunuz size bunun yerine bir ağ geçidi adresi verdiyse, aşağıdaki \"Adres bir ağ geçididir\" seçeneğini de işaretleyin."
 
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Always on"
-msgstr "Her zaman açık"
-
 #: rc.cpp
 #, kde-format
 msgid "Authentication:"
@@ -55,11 +50,6 @@ msgstr "Kimlik doğrulama:"
 #, kde-format
 msgid "Automatic"
 msgstr "Otomatik"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Automatic (enable when the portal needs it)"
-msgstr "Otomatik (portal gerektirdiğinde etkinleştir)"
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -162,11 +152,6 @@ msgstr ""
 msgid "Leave empty for automatic VPN DNS (recommended)"
 msgstr "Otomatik VPN DNS için boş bırakın (önerilir)"
 
-#: rc.cpp
-#, kde-format
-msgid "Legacy TLS renegotiation:"
-msgstr "Eski TLS yeniden anlaşması:"
-
 #: gpclientwidget.cpp
 #, kde-format
 msgid "Linux"
@@ -197,11 +182,6 @@ msgstr ""
 #, kde-format
 msgid "NetworkManager default (usually 60 s)"
 msgstr "NetworkManager varsayılanı (genellikle 60 sn)"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Never"
-msgstr "Asla"
 
 #: rc.cpp
 #, kde-format
@@ -248,15 +228,6 @@ msgstr "Parola:"
 #, kde-format
 msgid "Portal or gateway address:"
 msgstr "Portal veya ağ geçidi adresi:"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
-msgstr ""
-"Eski TLS yığınına sahip portallar, OpenSSL 3'ün varsayılan olarak reddettiği yeniden anlaşmaya ihtiyaç duyar.\n"
-"Otomatik: portal istediğinde geçici çözümle bir kez yeniden dener ve ardından bu ayarı \"Her zaman açık\" olarak değiştirir; böylece başarısız ilk deneme tekrarlanmaz."
 
 #: rc.cpp
 #, kde-format

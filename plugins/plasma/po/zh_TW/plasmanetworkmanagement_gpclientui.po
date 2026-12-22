@@ -41,11 +41,6 @@ msgstr ""
 "GlobalProtect 入口網站的位址（例如 vpn.company.com）。\n"
 "如果您的組織提供的是閘道位址，請同時勾選下方的「位址是閘道」。"
 
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Always on"
-msgstr "永遠開啟"
-
 #: rc.cpp
 #, kde-format
 msgid "Authentication:"
@@ -55,11 +50,6 @@ msgstr "驗證："
 #, kde-format
 msgid "Automatic"
 msgstr "自動"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Automatic (enable when the portal needs it)"
-msgstr "自動（入口網站需要時啟用）"
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -162,11 +152,6 @@ msgstr ""
 msgid "Leave empty for automatic VPN DNS (recommended)"
 msgstr "留空以使用自動 VPN DNS（建議）"
 
-#: rc.cpp
-#, kde-format
-msgid "Legacy TLS renegotiation:"
-msgstr "舊版 TLS 重新協商："
-
 #: gpclientwidget.cpp
 #, kde-format
 msgid "Linux"
@@ -197,11 +182,6 @@ msgstr ""
 #, kde-format
 msgid "NetworkManager default (usually 60 s)"
 msgstr "NetworkManager 預設值（通常為 60 秒）"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Never"
-msgstr "永不"
 
 #: rc.cpp
 #, kde-format
@@ -248,15 +228,6 @@ msgstr "密碼："
 #, kde-format
 msgid "Portal or gateway address:"
 msgstr "入口網站或閘道位址："
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
-msgstr ""
-"使用舊版 TLS 堆疊的入口網站需要重新協商，而 OpenSSL 3 預設會拒絕。\n"
-"自動：當入口網站要求時，使用替代方法重試一次，之後將此設定切換為「永遠開啟」，這樣失敗的第一次嘗試就不會重複。"
 
 #: rc.cpp
 #, kde-format

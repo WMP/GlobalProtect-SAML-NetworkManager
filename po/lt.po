@@ -35,10 +35,6 @@ msgstr ""
 "GlobalProtect portalo adresas (pvz., vpn.company.com).\n"
 "Jei jūsų organizacija davė šliuzo adresą, taip pat pažymėkite „Adresas yra šliuzas“ žemiau."
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Always on"
-msgstr "Visada įjungta"
-
 #: auth-dialog/nm-gpclient-auth-dialog.py
 #, python-format
 msgid "Authenticate VPN: %s"
@@ -56,10 +52,6 @@ msgstr "Tapatybės patvirtinimas:"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Automatic"
 msgstr "Automatiškai"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Automatic (enable when the portal needs it)"
-msgstr "Automatinis (įjungti, kai portalui reikia)"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Browser (SAML, passkey, 2FA)"
@@ -159,10 +151,6 @@ msgstr ""
 "Kiek laiko NetworkManager laukia, kol prisijungs prie VPN, įskaitant prisijungimą naršyklėje (vpn.timeout).\n"
 "0 naudoja numatytąją NetworkManager reikšmę, paprastai 60 s - dažnai per trumpą SAML prisijungimui su MFA. Nauja ryšio sąranka su naršyklės tapatybės patvirtinimu prasideda nuo 360 s. Kol ryšys neturi savo skirtojo laiko (0), o jūs šio lauko nepakeitėte, pasirinkus naršyklės tapatybės patvirtinimą nustatoma 360 s."
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Legacy TLS renegotiation:"
-msgstr "Senasis TLS pakartotinis derinimas:"
-
 #: plugins/gnome/nm-gpclient-editor-common.h
 msgid "Linux"
 msgstr "Linux"
@@ -186,10 +174,6 @@ msgstr ""
 "Didžiausias paketo dydis tunelyje.\n"
 "0 = automatinis. Jį sumažinus (pvz., iki 1300-1400), gali padėti, kai tunelis iš ESP pereina į HTTPS su pranešimu „Message too long“.\n"
 "Veikia tik tada, kai šliuzas nesiunčia savo MTU. Reikšmės nuo 1 iki 575 įrašomos kaip 576 - mažiausia naudojama reikšmė."
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Never"
-msgstr "Niekada"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Operating system:"
@@ -231,17 +215,6 @@ msgstr "Slaptažodis:"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Portal or gateway address:"
 msgstr "Portalo arba šliuzo adresas:"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by "
-"default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and "
-"switch this setting to \"Always on\" afterwards, so the failed first attempt "
-"does not repeat."
-msgstr ""
-"Portalams su sena TLS krūva reikia pakartotinio derinimo, kurio OpenSSL 3 pagal numatytuosius nustatymus neleidžia.\n"
-"Automatinis: kartą bandyti dar kartą naudojant apėjimo būdą, kai to prašo portalas, o paskui perjungti šį nustatymą į „Visada įjungta“, kad nepavykęs pirmas bandymas nebesikartotų."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Preferred gateway:"

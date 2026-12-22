@@ -3,8 +3,8 @@ Tests for the client certificate (issue #134): the `usercert` and `userkey` file
 paths of the profile and the `cert-pass` secret.
 
 The passphrase never goes on the command line (argv is world-readable). The
-service answers the passphrase prompt of gpclient ("Enter the PEM passphrase:",
-"Enter the PKCS#12 passphrase:") from the secret, and never types the VPN
+service answers the passphrase prompt of gpclient ("Enter the private key password:",
+"Enter the certificate file password:") from the secret, and never types the VPN
 password there.
 
 Run with: make test-unit  (or: python3 -m pytest tests/unit -v)
@@ -25,7 +25,10 @@ import pytest
 from test_gpclient_command import _command, _drive_connect
 from test_log_redaction import _monitor
 
-PASSPHRASE_PROMPTS = ["Enter the PEM passphrase", "Enter the PKCS#12 passphrase"]
+PASSPHRASE_PROMPTS = [
+    "Enter the private key password",
+    "Enter the certificate file password",
+]
 VPN_PASSWORD = "Vp#Password1"
 CERT_PASS = "Cert#Pass2"
 
@@ -256,10 +259,15 @@ def test_passphrase_prompt_is_the_certificate_passphrase(service_module, label):
     "label",
     [
         "Password",
+        "Enter login password",
+        "Enter the private key password now",
+        "Enter the certificate file password for the VPN",
+        "Please Enter the private key password",
         "Enter the passphrase",
-        "Enter the PEM passphrase for the VPN",
         "Passphrase",
-        "Enter the PEM password",
+        # the texts of upstream before 3.3.0
+        "Enter the PEM passphrase",
+        "Enter the PKCS#12 passphrase",
     ],
 )
 def test_other_prompts_are_not_the_certificate_passphrase(service_module, label):
@@ -317,13 +325,13 @@ def test_the_passphrase_is_masked_in_the_output(service_module, caplog):
     plugin._pty_master = os.open(os.devnull, os.O_WRONLY)
     plugin.cert_pass = CERT_PASS
     plugin._written_secrets.add(CERT_PASS)
-    asyncio.run(plugin._handle_prompt("Enter the PEM passphrase"))
+    asyncio.run(plugin._handle_prompt("Enter the private key password"))
 
     with caplog.at_level("DEBUG", logger=service_module.logger.name):
-        asyncio.run(_monitor(plugin, f"? Enter the PEM passphrase: {CERT_PASS}\r\n"))
+        asyncio.run(_monitor(plugin, f"? Enter the private key password: {CERT_PASS}\r\n"))
 
     assert CERT_PASS not in caplog.text
-    assert "? Enter the PEM passphrase: <hidden>" in caplog.text
+    assert "? Enter the private key password: <hidden>" in caplog.text
 
 
 # --- files read by root (gpclient) ------------------------------------------
@@ -686,7 +694,7 @@ def test_an_agent_that_returns_the_same_passphrase_fails_the_login(service_modul
     async def run():
         for _ in range(10):  # gpclient asks again after every wrong passphrase
             before = len(written)
-            await plugin._handle_prompt("Enter the PEM passphrase")
+            await plugin._handle_prompt("Enter the private key password")
             if len(written) == before:
                 break
 
@@ -712,7 +720,7 @@ def test_different_passphrases_are_asked_at_most_three_times(service_module):
 
     async def run():
         for _ in range(5):
-            await plugin._handle_prompt("Enter the PEM passphrase")
+            await plugin._handle_prompt("Enter the private key password")
 
     asyncio.run(run())
 
@@ -786,7 +794,7 @@ def test_the_screen_text_of_the_prompt_is_the_certificate_passphrase(
 def test_a_restarted_gpclient_gets_the_stored_passphrase_again(
     service_module, monkeypatch, tmp_path
 ):
-    # --fix-openssl starts a new process, which asks again: the same (right)
+    # A restart starts a new process, which asks again: the same (right)
     # passphrase must be typed again, it is no "wrong passphrase"
     _command(service_module, monkeypatch, tmp_path)  # makes the fake gpclient
     plugin = service_module.GpclientVPNPlugin()
@@ -804,10 +812,10 @@ def test_a_restarted_gpclient_gets_the_stored_passphrase_again(
     plugin._request_secret_interactive = agent
 
     async def run():
-        await plugin._handle_prompt("Enter the PEM passphrase")
+        await plugin._handle_prompt("Enter the private key password")
         await plugin._start_gpclient()  # the restart
         await asyncio.wait_for(plugin.stdout_monitor_task, 10)
-        await plugin._handle_prompt("Enter the PEM passphrase")
+        await plugin._handle_prompt("Enter the private key password")
 
     asyncio.run(run())
 

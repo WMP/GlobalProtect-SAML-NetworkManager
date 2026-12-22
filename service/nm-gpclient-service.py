@@ -173,11 +173,13 @@ OTP_SECRET_KEY = "otp"  # noqa: S105  # a D-Bus secret name, not a password
 CERT_PASS_SECRET_KEY = "cert-pass"  # noqa: S105  # a D-Bus secret name, not a password
 # Passphrase prompts answered per connection attempt before the login fails
 CERT_PASS_MAX_TRIES = 3
-# The passphrase prompt of gpclient (contract item passphrase-prompt); the type
-# is "PEM" or "PKCS#12". Only this label is the key passphrase: the VPN
-# password must never be typed there, and the key passphrase never at a login
-# prompt.
-CERT_PASS_PROMPT_RE = re.compile(r"Enter the (?:PEM|PKCS#12) passphrase", re.IGNORECASE)
+# The passphrase prompts of gpclient for a PKCS#12 file and a PEM key (contract
+# items passphrase-prompt-pkcs12 and passphrase-prompt-pem). Both contain
+# "password", but only these labels are the key passphrase: the VPN password
+# must never be typed there, and the key passphrase never at a login prompt.
+CERT_PASS_PROMPT_RE = re.compile(
+    r"Enter the (?:certificate file|private key) password", re.IGNORECASE
+)
 
 # --- SAML in the auth dialog (saml-auth=dialog, issue #125) ------------------
 #
@@ -200,29 +202,6 @@ SAML_RESULT_FIELDS = frozenset(
 )
 # gpclient starts gpauth itself when the gateway needs its own SAML login
 SAML_GATEWAY_LAUNCH_RE = re.compile(r"^SAML auth launch: gateway=true\b")
-
-# --- Legacy TLS renegotiation ------------------------------------------------
-#
-# Portals with an old TLS stack need renegotiation that OpenSSL 3.x refuses by
-# default, so the prelogin request fails before any browser can open:
-#
-#   error:0A000152:SSL routines:final_renegotiate:unsafe legacy renegotiation disabled
-#   Re-run it with the `--fix-openssl` option to work around this issue
-#
-# gpclient 3.x words the final error differently, and still prints the hint:
-#
-#   The server requires unsafe legacy TLS renegotiation: https://vpn.example.com
-#
-# gpclient has the workaround built in (a temporary OPENSSL_CONF enabling
-# UnsafeLegacyServerConnect, also passed on to gpauth), but it has to be asked
-# for with a global flag placed before the subcommand. We watch for the error
-# and retry once with the flag, so nobody has to know the option exists
-# (issue #2).
-OPENSSL_LEGACY_ERROR_RE = re.compile(
-    r"unsafe legacy renegotiation disabled"
-    r"|requires unsafe legacy TLS renegotiation"
-    r"|--fix-openssl"
-)
 
 # gpclient's error when --gateway names a gateway the portal does not list
 # (apps/gpclient/src/connect/mod.rs): we restart once without the option
@@ -436,7 +415,7 @@ def parse_log_record(line: str) -> Optional[Dict[str, str]]:
     timestamp, level, target and message (crates/gpapi/src/log_format.rs); the
     C messages of openconnect come the same way. println! output and the
     prompts are not records and stay plain text, so None means "a text line"
-    (upstream's error report and its hints, e.g. "--fix-openssl", are records).
+    (upstream's error report and its hints, e.g. "--as-gateway", are records).
     JSON escapes let ANSI sequences and control characters through the PTY
     reader, so they are removed here as strip_ansi does for a text line. A
     newline or carriage return in the message is escaped, so a record never
@@ -1957,12 +1936,7 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
         self._on_idle: Optional[Callable[[], None]] = None
         self._idle_handle: Optional[asyncio.TimerHandle] = None
 
-        # Legacy TLS renegotiation workaround (issue #2)
-        self.fix_openssl_mode = "auto"  # auto | true | false
-        self.fix_openssl = False  # pass --fix-openssl to gpclient
         self.os_override = None
-        self._openssl_error_seen = False
-        self._openssl_retried = False
         self._gateway_not_found_seen = False
         self._gateway_flag_dropped = False  # restarted without --gateway
         self._otp_flags_written = False  # profile has otp-flags=2
@@ -2156,8 +2130,6 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
         self._login_failed = False
         self._reset_output_state()
         self._gateway_list = []
-        self._openssl_error_seen = False
-        self._openssl_retried = False
         self._gateway_not_found_seen = False
         self._gateway_flag_dropped = False  # restarted without --gateway
         self._otp_flags_written = False
@@ -2265,19 +2237,6 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
             except ValueError as e:
                 raise BadArgumentsError(f"Invalid os value: {e}") from e
             logger.info(f"OS override: {self.os_override or 'automatic'}")
-
-            # Legacy TLS renegotiation workaround (issue #2): auto retries once
-            # after gpclient reports the error, true passes the flag from the
-            # start, false disables the workaround entirely
-            self.fix_openssl_mode = data_dict.get("fix-openssl", "auto").lower()
-            if self.fix_openssl_mode not in ("auto", "true", "false"):
-                logger.warning(
-                    f"Unknown fix-openssl value {self.fix_openssl_mode!r}, "
-                    "falling back to 'auto'"
-                )
-                self.fix_openssl_mode = "auto"
-            self.fix_openssl = self.fix_openssl_mode == "true"
-            logger.info(f"fix-openssl: {self.fix_openssl_mode}")
 
             # Tunnel MTU: empty or 0 means automatic. An invalid value is
             # ignored so a typo cannot break the connection. openconnect uses
@@ -2440,7 +2399,6 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
         saml = {
             "server": self.gateway,
             "gateway": self.as_gateway,
-            "fix_openssl": self.fix_openssl_mode,
             "browser": self.browser,
             "browser_target": self.browser_target,
             "os": self.os_override,
@@ -2625,11 +2583,7 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
         self.never_default = False
         self.nm_routing = False
         self.browser_target = None
-        self.fix_openssl_mode = "auto"
-        self.fix_openssl = False
         self.os_override = None
-        self._openssl_error_seen = False
-        self._openssl_retried = False
         self._gateway_not_found_seen = False
         self._gateway_flag_dropped = False  # restarted without --gateway
         self._otp_flags_written = False
@@ -3036,12 +2990,10 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
             # restarted once without the option (_retry_without_gateway).
             cmd = [GPCLIENT_BINARY]
 
-            # Global flags, must come before the subcommand (issue #2). JSON
+            # Global flags, must come before the subcommand. JSON
             # records give the log lines a level and a message of their own, so
             # nothing depends on the wording of the text prefix.
             cmd += ["--log-format", "json"]
-            if self.fix_openssl:
-                cmd.append("--fix-openssl")
 
             cmd.append("connect")
 
@@ -3132,7 +3084,7 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
 
             # What the vpnc hook needs to tell us that the tunnel is up: this
             # program, and a token for this session (new for every start, also
-            # the one after --fix-openssl). Not a secret (gpauth and the
+            # after a restart). Not a secret (gpauth and the
             # browser inherit it): the D-Bus policy limits callers to root.
             env[NOTIFY_PROGRAM_ENV] = SERVICE_PROGRAM
             self._notify_token = secrets.token_hex(16)
@@ -3327,10 +3279,6 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
                             "saml-auth=service"
                         )
 
-                    if not self.fix_openssl and OPENSSL_LEGACY_ERROR_RE.search(msg):
-                        # The portal needs legacy TLS renegotiation (issue #2)
-                        self._openssl_error_seen = True
-
                     if INTERNAL_NETWORK_RE.search(msg):
                         self._fail_internal_network()
 
@@ -3372,10 +3320,8 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
             logger.info(f"gpclient process exited with status {returncode}")
 
             if returncode != 0 and not self._login_failed:
-                if await self._retry_with_openssl_fix():
-                    # A new monitor task took over the retried process
-                    return
                 if await self._retry_without_gateway():
+                    # A new monitor task took over the retried process
                     return
                 if self._session_gen != self._generation:
                     # A Disconnect() came in during the retry: nothing to report
@@ -3445,39 +3391,6 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
         if not self._tunnel_up:
             self._screen.apply(tokens)
         return self._output_scanner.feed(tokens_text(tokens))
-
-    async def _retry_with_openssl_fix(self) -> bool:
-        """Restart gpclient once with --fix-openssl after a legacy TLS error.
-
-        The portal needs renegotiation that OpenSSL 3.x refuses, gpclient has
-        the workaround built in and even prints the command to re-run - doing it
-        here means nobody has to know the option exists (issue #2).
-        """
-        if not self._openssl_error_seen or self._openssl_retried:
-            return False
-
-        if self.fix_openssl_mode == "false":
-            logger.warning(
-                "The portal needs legacy TLS renegotiation, but fix-openssl is "
-                "disabled for this connection"
-            )
-            return False
-
-        logger.warning(
-            "The portal needs legacy TLS renegotiation - retrying with "
-            "--fix-openssl. If the connection comes up, this is remembered in "
-            "the profile (fix-openssl=true), so the failed first attempt does "
-            "not repeat"
-        )
-
-        self._openssl_retried = True
-        self.fix_openssl = True
-
-        if await self._restart_gpclient():
-            return True
-
-        logger.error("Failed to restart gpclient with --fix-openssl")
-        return False
 
     def _cached_gateway_arg(self) -> str:
         """Value for --gateway, or "" when preferred-gateway is not usable.
@@ -4325,10 +4238,6 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
             )
         return False
 
-    async def _write_vpn_data(self, key: str, value: str) -> bool:
-        """Store one vpn.data key in the connection profile (best effort)"""
-        return await self._update_profile({key: value})
-
     def _note_not_saved(self, key: str) -> None:
         """Record that the profile must mark the one-time secret `key` as
         not-saved (flag 2 = NM_SETTING_SECRET_FLAG_NOT_SAVED) and lose any
@@ -4403,25 +4312,6 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
             logger.warning("Could not store the gateway list")
             return
         self._stored_gateway_list = value
-
-    async def _persist_fix_openssl(self) -> None:
-        """Remember that this portal needs the legacy TLS workaround.
-
-        We found out by retrying, so storing it means the next connection skips
-        the failed first attempt - and the checkbox in the connection editor
-        shows why (issue #2).
-        """
-        if not self._openssl_retried or not self.fix_openssl:
-            return
-        if self.fix_openssl_mode == "true":
-            return  # already stored in the profile
-
-        logger.info(
-            "Storing fix-openssl=true in the connection profile - this portal "
-            "needs legacy TLS renegotiation"
-        )
-        if await self._write_vpn_data("fix-openssl", "true"):
-            self.fix_openssl_mode = "true"
 
     async def _request_secret_interactive(
         self,
@@ -5088,8 +4978,7 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
 
     async def _persist_profile(self) -> None:
         """The login succeeded, so what we learned along the way is worth
-        keeping in the profile: the gateway list for the editor's drop-down,
-        and whether this portal needs the legacy TLS workaround"""
+        keeping in the profile: the gateway list for the editor's drop-down"""
         # The flags in a task of their own, which _teardown waits for: a
         # Disconnect right after the tunnel came up cancels this task, and
         # the flags must not be lost with it (shield)
@@ -5098,7 +4987,6 @@ class GpclientVPNPlugin(  # type: ignore[call-arg]  # sdbus metaclass keyword
         if self._flags_task:
             await asyncio.shield(self._flags_task)
         await self._persist_gateway_list()
-        await self._persist_fix_openssl()
 
 
 async def vpnc_notify(environ: Dict[str, str]) -> int:

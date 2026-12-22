@@ -34,10 +34,6 @@ msgstr ""
 "GlobalProtect atariaren helbidea (adib. vpn.company.com).\n"
 "Zure erakundeak atebide baten helbidea eman badizu, markatu behean «Helbidea atebide bat da» ere."
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Always on"
-msgstr "Beti aktibo"
-
 #: auth-dialog/nm-gpclient-auth-dialog.py
 #, python-format
 msgid "Authenticate VPN: %s"
@@ -55,10 +51,6 @@ msgstr "Autentifikazioa:"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Automatic"
 msgstr "Automatikoa"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Automatic (enable when the portal needs it)"
-msgstr "Automatikoa (gaitu atariak behar duenean)"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Browser (SAML, passkey, 2FA)"
@@ -150,10 +142,6 @@ msgstr ""
 "NetworkManager-ek zenbat denbora itxaroten duen VPNa konektatzeko, nabigatzailean saioa hastea barne (vpn.timeout).\n"
 "0 balioak NetworkManager-en lehenetsia erabiltzen du, normalean 60 s - askotan laburregia da MFA duen SAML saio-hasierarako. Nabigatzaile bidezko autentifikazioa duen konexio berri batek 360 s-rekin hasten da. Konexioak bere denbora-mugarik ez duen bitartean (0) eta eremu hau aldatu ez duzunean, nabigatzaile bidezko autentifikazioa aukeratzeak 360 s ezartzen ditu."
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Legacy TLS renegotiation:"
-msgstr "TLS birnegoziazio zaharra:"
-
 #: plugins/gnome/nm-gpclient-editor-common.h
 msgid "Linux"
 msgstr "Linux"
@@ -175,10 +163,6 @@ msgstr ""
 "Tuneleko paketearen gehienezko tamaina.\n"
 "0 = Automatikoa. Txikiagotzeak (adibidez 1300-1400ra) lagun dezake tunelak ESP-tik HTTPS-ra jotzen duenean «Message too long» errorearekin.\n"
 "Atebideak bere MTUrik bidaltzen ez duenean bakarrik du eragina. 1etik 575era bitarteko balioak 576 gisa gordetzen dira, erabiltzen den balio txikiena."
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Never"
-msgstr "Inoiz ez"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Operating system:"
@@ -213,14 +197,6 @@ msgstr "Pasahitza:"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Portal or gateway address:"
 msgstr "Atariaren edo atebidearen helbidea:"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
-msgstr ""
-"TLS pila zaharra duten atariek OpenSSL 3-k lehenespenez baztertzen duen birnegoziazioa behar dute.\n"
-"Automatikoa: saiatu berriro behin soluzioarekin atariak eskatzen duenean, eta ondoren ezarpen hau «Beti aktibo» aukerara aldatu, huts egindako lehen saiakera errepikatu ez dadin."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Preferred gateway:"

@@ -35,7 +35,6 @@ struct _NMGpclientEditor {
     GtkWidget *hip_check;
     GtkWidget *hip_script_label;
     GtkWidget *hip_script_entry;
-    GtkWidget *fix_openssl_combo;
     GtkWidget *saml_auth_combo;
     GtkWidget *usercert_entry;
     GtkWidget *userkey_entry;
@@ -508,27 +507,6 @@ build_ui (NMGpclientEditor *self)
     gtk_box_append (GTK_BOX (mtu_box), mtu_hint);
     gtk_grid_attach (GTK_GRID (grid), mtu_box, 1, row++, 1, 1);
 
-    /* Legacy TLS renegotiation workaround */
-    label = gtk_label_new (_("Legacy TLS renegotiation:"));
-    gtk_widget_set_halign (label, GTK_ALIGN_START);
-    gtk_grid_attach (GTK_GRID (grid), label, 0, row, 1, 1);
-
-    self->fix_openssl_combo = gtk_combo_box_text_new ();
-    gtk_widget_set_hexpand (self->fix_openssl_combo, TRUE);
-    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (self->fix_openssl_combo), _("Automatic (enable when the portal needs it)"));
-    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (self->fix_openssl_combo), _("Always on"));
-    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (self->fix_openssl_combo), _("Never"));
-    gtk_widget_set_tooltip_text (self->fix_openssl_combo,
-        _("Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses "
-        "by default.\n"
-        "Automatic: retry once with the workaround when the portal asks for it, "
-        "and switch this setting to \"Always on\" afterwards, so the failed first "
-        "attempt does not repeat."));
-    gtk_combo_box_set_active (GTK_COMBO_BOX (self->fix_openssl_combo),
-                              nm_gpclient_editor_fix_openssl_index (s_vpn));
-    g_signal_connect (self->fix_openssl_combo, "changed", G_CALLBACK (combo_changed_cb), self);
-    gtk_grid_attach (GTK_GRID (grid), self->fix_openssl_combo, 1, row++, 1, 1);
-
     /* DNS Servers field */
     label = gtk_label_new (_("DNS Servers:"));
     gtk_widget_set_halign (label, GTK_ALIGN_START);
@@ -779,10 +757,6 @@ update_connection (NMVpnEditor *editor,
     /* Save DNS */
     nm_gpclient_editor_set_or_remove (s_vpn, "dns",
         gtk_editable_get_text (GTK_EDITABLE (self->dns_entry)));
-
-    /* Save the legacy TLS workaround */
-    nm_gpclient_editor_save_fix_openssl (s_vpn,
-        gtk_combo_box_get_active (GTK_COMBO_BOX (self->fix_openssl_combo)));
 
     nm_gpclient_editor_save_saml_auth (s_vpn,
         gtk_combo_box_get_active (GTK_COMBO_BOX (self->saml_auth_combo)));

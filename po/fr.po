@@ -34,10 +34,6 @@ msgstr ""
 "Adresse du portail GlobalProtect (p. ex. vpn.company.com).\n"
 "Si votre organisation vous a donné une adresse de passerelle, cochez aussi « L’adresse est une passerelle » ci-dessous."
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Always on"
-msgstr "Toujours activé"
-
 #: auth-dialog/nm-gpclient-auth-dialog.py
 #, python-format
 msgid "Authenticate VPN: %s"
@@ -55,10 +51,6 @@ msgstr "Authentification :"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Automatic"
 msgstr "Automatique"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Automatic (enable when the portal needs it)"
-msgstr "Automatique (activé quand le portail l’exige)"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Browser (SAML, passkey, 2FA)"
@@ -150,10 +142,6 @@ msgstr ""
 "Durée pendant laquelle NetworkManager attend la connexion du VPN, y compris la connexion dans le navigateur (vpn.timeout).\n"
 "0 utilise la valeur par défaut de NetworkManager, généralement 60 s - souvent trop courte pour une connexion SAML avec MFA. Une nouvelle connexion avec authentification par navigateur démarre à 360 s. Tant qu’une connexion n’a pas de délai propre (0) et que vous n’avez pas modifié ce champ, le choix de l’authentification par navigateur définit 360 s."
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Legacy TLS renegotiation:"
-msgstr "Renégociation TLS héritée :"
-
 #: plugins/gnome/nm-gpclient-editor-common.h
 msgid "Linux"
 msgstr "Linux"
@@ -175,10 +163,6 @@ msgstr ""
 "Taille maximale d’un paquet dans le tunnel.\n"
 "0 = Automatique. La réduire (par exemple à 1300-1400) peut aider quand le tunnel bascule d’ESP vers HTTPS avec « Message too long ».\n"
 "Elle n’a d’effet que si la passerelle n’envoie pas de MTU propre. Les valeurs de 1 à 575 sont enregistrées comme 576, la plus petite valeur utilisée."
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Never"
-msgstr "Jamais"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Operating system:"
@@ -213,14 +197,6 @@ msgstr "Mot de passe :"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Portal or gateway address:"
 msgstr "Adresse du portail ou de la passerelle :"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
-msgstr ""
-"Les portails dotés d’une ancienne pile TLS exigent une renégociation que OpenSSL 3 refuse par défaut.\n"
-"Automatique : réessayer une fois avec le contournement quand le portail le demande, puis passer ce paramètre à « Toujours activé », afin que la première tentative échouée ne se répète pas."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Preferred gateway:"

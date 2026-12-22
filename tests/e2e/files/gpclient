@@ -3,7 +3,7 @@
 
 Only what nm-gpclient-service.py uses is implemented:
 
-  gpclient [--log-format json] [--fix-openssl] connect [--hip] [--as-gateway] [--user U]
+  gpclient [--log-format json] connect [--hip] [--as-gateway] [--user U]
            [--interface I] [--script PATH]
            (--browser=<path> | --cookie-on-stdin) [--] <server>
   gpclient disconnect
@@ -349,7 +349,6 @@ def disconnect(_args):
 
 def main():
     parser = argparse.ArgumentParser(prog="gpclient")
-    parser.add_argument("--fix-openssl", action="store_true")
     parser.add_argument("--log-format", choices=("text", "json"), default="text")
     sub = parser.add_subparsers(dest="command", required=True)
     conn = sub.add_parser("connect")

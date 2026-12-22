@@ -41,11 +41,6 @@ msgstr ""
 "GlobalProtect atariaren helbidea (adib. vpn.company.com).\n"
 "Zure erakundeak atebide baten helbidea eman badizu, markatu behean «Helbidea atebide bat da» ere."
 
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Always on"
-msgstr "Beti aktibo"
-
 #: rc.cpp
 #, kde-format
 msgid "Authentication:"
@@ -55,11 +50,6 @@ msgstr "Autentifikazioa:"
 #, kde-format
 msgid "Automatic"
 msgstr "Automatikoa"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Automatic (enable when the portal needs it)"
-msgstr "Automatikoa (gaitu atariak behar duenean)"
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -162,11 +152,6 @@ msgstr ""
 msgid "Leave empty for automatic VPN DNS (recommended)"
 msgstr "Utzi hutsik VPNko DNS automatikorako (gomendatua)"
 
-#: rc.cpp
-#, kde-format
-msgid "Legacy TLS renegotiation:"
-msgstr "TLS birnegoziazio zaharra:"
-
 #: gpclientwidget.cpp
 #, kde-format
 msgid "Linux"
@@ -197,11 +182,6 @@ msgstr ""
 #, kde-format
 msgid "NetworkManager default (usually 60 s)"
 msgstr "NetworkManager-en lehenetsia (normalean 60 s)"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Never"
-msgstr "Inoiz ez"
 
 #: rc.cpp
 #, kde-format
@@ -248,15 +228,6 @@ msgstr "Pasahitza:"
 #, kde-format
 msgid "Portal or gateway address:"
 msgstr "Atariaren edo atebidearen helbidea:"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
-msgstr ""
-"TLS pila zaharra duten atariek OpenSSL 3-k lehenespenez baztertzen duen birnegoziazioa behar dute.\n"
-"Automatikoa: saiatu berriro behin soluzioarekin atariak eskatzen duenean, eta ondoren ezarpen hau «Beti aktibo» aukerara aldatu, huts egindako lehen saiakera errepikatu ez dadin."
 
 #: rc.cpp
 #, kde-format

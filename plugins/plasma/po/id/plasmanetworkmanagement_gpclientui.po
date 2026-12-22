@@ -41,11 +41,6 @@ msgstr ""
 "Alamat portal GlobalProtect (mis. vpn.company.com).\n"
 "Jika organisasi Anda memberi alamat gateway, centang juga “Alamat adalah gateway” di bawah."
 
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Always on"
-msgstr "Selalu aktif"
-
 #: rc.cpp
 #, kde-format
 msgid "Authentication:"
@@ -55,11 +50,6 @@ msgstr "Autentikasi:"
 #, kde-format
 msgid "Automatic"
 msgstr "Otomatis"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Automatic (enable when the portal needs it)"
-msgstr "Otomatis (aktifkan saat portal memerlukannya)"
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -162,11 +152,6 @@ msgstr ""
 msgid "Leave empty for automatic VPN DNS (recommended)"
 msgstr "Kosongkan untuk DNS VPN otomatis (disarankan)"
 
-#: rc.cpp
-#, kde-format
-msgid "Legacy TLS renegotiation:"
-msgstr "Renegosiasi TLS lama:"
-
 #: gpclientwidget.cpp
 #, kde-format
 msgid "Linux"
@@ -197,11 +182,6 @@ msgstr ""
 #, kde-format
 msgid "NetworkManager default (usually 60 s)"
 msgstr "Bawaan NetworkManager (biasanya 60 s)"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Never"
-msgstr "Tidak pernah"
 
 #: rc.cpp
 #, kde-format
@@ -248,15 +228,6 @@ msgstr "Kata sandi:"
 #, kde-format
 msgid "Portal or gateway address:"
 msgstr "Alamat portal atau gateway:"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
-msgstr ""
-"Portal dengan stack TLS lama memerlukan renegosiasi yang ditolak OpenSSL 3 secara bawaan.\n"
-"Otomatis: coba lagi sekali dengan solusi sementara saat portal memintanya, lalu ubah pengaturan ini ke “Selalu aktif”, agar percobaan pertama yang gagal tidak berulang."
 
 #: rc.cpp
 #, kde-format

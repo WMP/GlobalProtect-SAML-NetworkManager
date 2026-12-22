@@ -148,10 +148,6 @@ GpclientWidget::GpclientWidget(const NetworkManager::VpnSetting::Ptr &setting, Q
     setupPasswordField(m_ui->passwordField);
     setupPasswordField(m_ui->certPassField);
 
-    m_ui->fixOpensslComboBox->addItem(i18n("Automatic (enable when the portal needs it)"));
-    m_ui->fixOpensslComboBox->addItem(i18n("Always on"));
-    m_ui->fixOpensslComboBox->addItem(i18n("Never"));
-
     m_ui->samlAuthComboBox->addItem(i18n("In the service (default)"));
     m_ui->samlAuthComboBox->addItem(i18n("In the login dialog"));
 
@@ -208,7 +204,6 @@ GpclientWidget::GpclientWidget(const NetworkManager::VpnSetting::Ptr &setting, Q
     // The HIP script only matters while HIP is on
     connect(m_ui->hipCheckBox, &QCheckBox::toggled, m_ui->hipScriptLabel, &QWidget::setEnabled);
     connect(m_ui->hipCheckBox, &QCheckBox::toggled, m_ui->hipScriptLineEdit, &QWidget::setEnabled);
-    connect(m_ui->fixOpensslComboBox, &QComboBox::currentTextChanged, this, &GpclientWidget::settingChanged);
     connect(m_ui->samlAuthComboBox, &QComboBox::currentTextChanged, this, &GpclientWidget::settingChanged);
 
     auto update_valid = [this]() {
@@ -361,17 +356,6 @@ void GpclientWidget::loadConfig(const NetworkManager::Setting::Ptr &setting)
             m_ui->dnsLineEdit->setText(data.value(QLatin1String("dns")));
         }
 
-        // Legacy TLS renegotiation workaround; the service switches this to
-        // "Always on" itself after a connection that needed it
-        const QString fixOpenssl = data.value(QLatin1String("fix-openssl")).toLower();
-        if (fixOpenssl == QLatin1String("true")) {
-            m_ui->fixOpensslComboBox->setCurrentIndex(1);
-        } else if (fixOpenssl == QLatin1String("false")) {
-            m_ui->fixOpensslComboBox->setCurrentIndex(2);
-        } else {
-            m_ui->fixOpensslComboBox->setCurrentIndex(0);
-        }
-
         // Where the SAML login runs: only "dialog" selects the dialog
         m_ui->samlAuthComboBox->setCurrentIndex(data.value(QLatin1String("saml-auth")) == QLatin1String("dialog") ? 1 : 0);
 
@@ -490,21 +474,6 @@ QVariantMap GpclientWidget::setting() const
         data.insert(QLatin1String("dns"), m_ui->dnsLineEdit->text());
     } else {
         data.remove(QLatin1String("dns"));
-    }
-
-    // Save the legacy TLS workaround. Automatic stores nothing - the service
-    // reads a missing key as "auto" and switches the profile to "true" once a
-    // portal needs it.
-    switch (m_ui->fixOpensslComboBox->currentIndex()) {
-    case 1:
-        data.insert(QLatin1String("fix-openssl"), QLatin1String("true"));
-        break;
-    case 2:
-        data.insert(QLatin1String("fix-openssl"), QLatin1String("false"));
-        break;
-    default:
-        data.remove(QLatin1String("fix-openssl"));
-        break;
     }
 
     // Save where the SAML login runs (the service is the default, no key)

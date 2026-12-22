@@ -186,7 +186,7 @@ class TestGpclientCommand:
     ):
         result = json.dumps(GOOD, separators=(",", ":"))
         plugin = launcher(
-            _auth_result=result, as_gateway=True, hip_enabled=True, fix_openssl=True
+            _auth_result=result, as_gateway=True, hip_enabled=True
         )
 
         with caplog.at_level(logging.DEBUG):
@@ -197,7 +197,6 @@ class TestGpclientCommand:
         assert argv == [
             "--log-format",
             "json",
-            "--fix-openssl",
             "connect",
             "--hip",
             "--as-gateway",
@@ -257,17 +256,24 @@ class TestGpclientCommand:
         plugin = launcher(
             after=(
                 "sys.stdout.write(json.dumps({'timestamp': 't', 'level': 'ERROR', "
-                "'target': 'x', 'message': 'unsafe legacy renegotiation disabled'}) "
+                "'target': 'x', 'message': 'Cannot find gateway specified'}) "
                 "+ '\\r\\n'); sys.stdout.flush(); sys.exit(1)"
             ),
             _auth_result=result,
+            preferred_gateway="gw1",
+            _stored_gateway_list="gw1",
         )
+
+        async def new_login():  # the retry asks the auth dialog again
+            plugin._auth_result = result
+
+        plugin._request_auth_result = new_login
 
         run_to_the_end(plugin)
 
         first, second = launcher.launches()
-        assert "--fix-openssl" not in first["argv"]
-        assert "--fix-openssl" in second["argv"]
+        assert "--gateway=gw1" in first["argv"]
+        assert "--gateway=gw1" not in second["argv"]
         assert first["stdin"] == second["stdin"] == result + "\n"
 
     def test_the_old_command_without_a_result(self, launcher):
@@ -376,7 +382,6 @@ class TestSetupSession:
         assert json.loads(hint[len("x-gp-saml:") :]) == {
             "server": "vpn.example.com",
             "gateway": True,
-            "fix_openssl": "auto",
             "browser": sys.executable,
             "browser_target": "firefox",
             "os": None,

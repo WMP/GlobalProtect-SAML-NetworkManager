@@ -41,11 +41,6 @@ msgid ""
 "is a gateway\" below."
 msgstr ""
 
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Always on"
-msgstr ""
-
 #: rc.cpp
 #, kde-format
 msgid "Authentication:"
@@ -54,11 +49,6 @@ msgstr ""
 #: rc.cpp
 #, kde-format
 msgid "Automatic"
-msgstr ""
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Automatic (enable when the portal needs it)"
 msgstr ""
 
 #: gpclientwidget.cpp
@@ -173,11 +163,6 @@ msgstr ""
 msgid "Leave empty for automatic VPN DNS (recommended)"
 msgstr ""
 
-#: rc.cpp
-#, kde-format
-msgid "Legacy TLS renegotiation:"
-msgstr ""
-
 #: gpclientwidget.cpp
 #, kde-format
 msgid "Linux"
@@ -207,11 +192,6 @@ msgstr ""
 #: rc.cpp
 #, kde-format
 msgid "NetworkManager default (usually 60 s)"
-msgstr ""
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Never"
 msgstr ""
 
 #: rc.cpp
@@ -260,16 +240,6 @@ msgstr ""
 #: rc.cpp
 #, kde-format
 msgid "Portal or gateway address:"
-msgstr ""
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by "
-"default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and "
-"switch this setting to \"Always on\" afterwards, so the failed first attempt "
-"does not repeat."
 msgstr ""
 
 #: rc.cpp

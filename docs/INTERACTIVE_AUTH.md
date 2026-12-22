@@ -102,13 +102,12 @@ login dialog** writes `dialog`):
 
 1. The service asks the secret agent for the secret `gpauth-result`. The
    request carries the hint `x-gp-saml:<JSON>` with the server, the
-   `--gateway` and `--fix-openssl` settings, the browser and the `os` override.
+   `--gateway` setting, the browser and the `os` override.
 2. The auth dialog (`nm-gpclient-auth-dialog`, it runs as you) starts
    `/usr/bin/gpauth --log-format json` with the wrapper
    (`/usr/libexec/gpclient/browser-wrapper`, see
    [EDGE_WRAPPER.md](EDGE_WRAPPER.md#who-starts-the-wrapper)). It shows no
-   window of its own. When gpauth reports the legacy TLS error and
-   `fix-openssl=auto`, it runs gpauth once more with `--fix-openssl`.
+   window of its own.
 3. The dialog returns gpauth's result line. The service checks it (only a
    successful result with a username and a cookie is accepted; anything else
    fails the login), writes it once to gpclient's stdin
@@ -201,7 +200,8 @@ nmcli connection modify "My VPN" vpn.secrets cert-pass=...
   any other name is PEM. The copy keeps the extension.
 - The passphrase is never put on the command line (any user can read it in
   `/proc`). When the key or the PKCS#12 file is encrypted, gpclient asks
-  "Enter the PEM passphrase:" or "Enter the PKCS#12 passphrase:". The service
+  "Enter the private key password:" (PEM) or "Enter the certificate file
+  password:" (PKCS#12). The service
   answers this prompt (and only this prompt) with the `cert-pass` secret. It
   uses the stored value once. When none is stored, the secret agent is asked.
   The VPN password is never typed there.

@@ -94,8 +94,6 @@ def test_init_defaults(service_module):
     assert plugin.browser_target is None
     assert plugin.hip_enabled is True
     assert plugin._state == service_module.NM_VPN_SERVICE_STATE_INIT
-    assert plugin.fix_openssl_mode == "auto"
-    assert plugin.fix_openssl is False
     assert plugin.as_gateway is False
     assert plugin.preferred_gateway == ""
     assert plugin._connection_uuid == ""
@@ -281,8 +279,6 @@ class TestConnectSuccess:
         plugin._answered_password = True
         plugin._login_failed = True
         plugin._gateway_list = ["a", "b"]
-        plugin._openssl_error_seen = True
-        plugin._openssl_retried = True
         plugin._otp_flags_written = True
         plugin._pending_flags = {"otp-flags": "2"}
         plugin._pending_drop = ["otp"]
@@ -300,8 +296,6 @@ class TestConnectSuccess:
         assert plugin._answered_password is False
         assert plugin._login_failed is False
         assert plugin._gateway_list == []
-        assert plugin._openssl_error_seen is False
-        assert plugin._openssl_retried is False
         assert plugin._otp_flags_written is False
         assert plugin._pending_flags == {}
         assert plugin._pending_drop == []
@@ -515,48 +509,6 @@ class TestConnectData:
         connect(plugin, _conn(connection=connection_section))
 
         assert plugin._connection_uuid == expected
-
-    @pytest.mark.parametrize(
-        "value, expected_mode, expected_flag",
-        [
-            ("auto", "auto", False),
-            ("true", "true", True),
-            ("false", "false", False),
-            ("TRUE", "true", True),
-            ("False", "false", False),
-            ("Auto", "auto", False),
-        ],
-    )
-    def test_fix_openssl_valid_values(
-        self, service_module, monkeypatch, value, expected_mode, expected_flag
-    ):
-        plugin = _plugin(service_module, monkeypatch)
-
-        connect(plugin, _conn(data={"gateway": "g", "fix-openssl": value}))
-
-        assert plugin.fix_openssl_mode == expected_mode
-        assert plugin.fix_openssl is expected_flag
-
-    @pytest.mark.parametrize("value", ["yes", "1", "", "maybe", "truee"])
-    def test_fix_openssl_invalid_value_falls_back_to_auto(
-        self, service_module, monkeypatch, value
-    ):
-        plugin = _plugin(service_module, monkeypatch)
-
-        connect(plugin, _conn(data={"gateway": "g", "fix-openssl": value}))
-
-        assert plugin.fix_openssl_mode == "auto"
-        assert plugin.fix_openssl is False
-
-    def test_fix_openssl_absent_is_auto(self, service_module, monkeypatch):
-        plugin = _plugin(service_module, monkeypatch)
-        plugin.fix_openssl_mode = "true"
-        plugin.fix_openssl = True
-
-        connect(plugin, _conn())
-
-        assert plugin.fix_openssl_mode == "auto"
-        assert plugin.fix_openssl is False
 
     @pytest.mark.parametrize(
         "value, expected",
@@ -782,10 +734,6 @@ def _dirty(plugin):
     plugin.hip_enabled = False
     plugin.never_default = True
     plugin.browser_target = "edge"
-    plugin.fix_openssl_mode = "true"
-    plugin.fix_openssl = True
-    plugin._openssl_error_seen = True
-    plugin._openssl_retried = True
     plugin._otp_flags_written = True
     plugin._pending_flags = {"otp-flags": "2"}
     plugin.as_gateway = True
@@ -929,10 +877,6 @@ class TestDisconnect:
             "hip_enabled",
             "never_default",
             "browser_target",
-            "fix_openssl_mode",
-            "fix_openssl",
-            "_openssl_error_seen",
-            "_openssl_retried",
             "_otp_flags_written",
             "_pending_flags",
             "_pending_drop",

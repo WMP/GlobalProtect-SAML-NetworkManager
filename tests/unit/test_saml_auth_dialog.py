@@ -36,13 +36,7 @@ with open(os.environ["FAKE_LOG"], "a") as out:
     out.write(json.dumps({"argv": sys.argv[1:], "gp_browser": os.environ.get("GP_BROWSER"),
                           "pid": os.getpid()}) + "\n")
 mode = os.environ["FAKE_MODE"]
-if mode == "legacy" and "--fix-openssl" not in sys.argv:
-    sys.stderr.write('{"level":"ERROR","message":"The server requires unsafe legacy TLS renegotiation: x"}\n')
-    sys.exit(1)
-if mode == "legacy-always":
-    sys.stderr.write("error:0A000152:SSL routines:final_renegotiate:unsafe legacy renegotiation disabled\n")
-    sys.exit(1)
-if mode in ("success", "legacy"):
+if mode == "success":
     print(os.environ["FAKE_SUCCESS"])
 elif mode == "cancelled":
     print('"cancelled"')
@@ -78,7 +72,6 @@ RUNNER = (
 SAML = {
     "server": "vpn.example.com",
     "gateway": False,
-    "fix_openssl": "auto",
     "browser": "/usr/libexec/gpclient/browser-wrapper",
     "browser_target": "edge",
 }
@@ -188,13 +181,13 @@ class TestSuccess:
     def test_the_options_follow_the_request(self, fake):
         gtk_answer(
             fake, "success",
-            secret_hints(gateway=True, fix_openssl="true", browser_target=None,
+            secret_hints(gateway=True, browser_target=None,
                          browser="/opt/my-wrapper"),
         )
 
         (run,) = fake.runs()
         assert run["argv"] == [
-            "--log-format", "json", "--gateway", "--fix-openssl",
+            "--log-format", "json", "--gateway",
             "--browser=/opt/my-wrapper", "--", "vpn.example.com",
         ]
         assert run["gp_browser"] is None  # nothing from the caller's environment
@@ -281,31 +274,17 @@ class TestNonSamlPortal:
         assert "standard" not in out
 
 
-class TestLegacyTls:
-    def test_auto_retries_once_with_the_flag(self, fake):
-        status, key, value, _ = gtk_answer(fake, "legacy", secret_hints(os="Windows"))
-
-        assert (status, value) == (0, SUCCESS)
-        first, second = fake.runs()
-        assert "--fix-openssl" not in first["argv"]
-        assert "--fix-openssl" in second["argv"]
-        assert "--os=Windows" in first["argv"]
-        assert "--os=Windows" in second["argv"]
-
-    @pytest.mark.parametrize("mode", ["false", "true"])
-    def test_other_modes_do_not_retry(self, fake, mode):
-        status, out, _ = finish(
-            start(fake, "legacy-always", secret_hints(fix_openssl=mode))
+class TestHintOfAnOlderService:
+    @pytest.mark.parametrize("value", ["auto", "true", "maybe", 5])
+    def test_unknown_keys_are_ignored(self, fake, value):
+        # a service from before upstream 3.3.0 still sends fix_openssl
+        status, _, answer, _ = gtk_answer(
+            fake, "success", secret_hints(fix_openssl=value)
         )
 
-        assert status == 1
-        assert len(fake.runs()) == 1
-
-    def test_the_retry_happens_only_once(self, fake):
-        status, out, _ = finish(start(fake, "legacy-always", secret_hints()))
-
-        assert status == 1
-        assert len(fake.runs()) == 2
+        assert (status, answer) == (0, SUCCESS)
+        (run,) = fake.runs()
+        assert "--fix-openssl" not in run["argv"]
 
 
 class TestRequestIsChecked:
@@ -320,7 +299,6 @@ class TestRequestIsChecked:
             "x-gp-saml:" + json.dumps({**SAML, "server": ""}),
             "x-gp-saml:" + json.dumps({**SAML, "server": 5}),
             "x-gp-saml:" + json.dumps({**SAML, "gateway": "yes"}),
-            "x-gp-saml:" + json.dumps({**SAML, "fix_openssl": "maybe"}),
             "x-gp-saml:" + json.dumps({**SAML, "browser": "a b"}),
             "x-gp-saml:" + json.dumps({**SAML, "browser": "-x"}),
             "x-gp-saml:" + json.dumps({**SAML, "browser": None}),

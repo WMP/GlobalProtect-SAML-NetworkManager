@@ -41,11 +41,6 @@ msgstr ""
 "Naslov portala GlobalProtect (npr. vpn.company.com).\n"
 "Če vam je organizacija dala naslov prehoda, spodaj označite tudi »Naslov je prehod«."
 
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Always on"
-msgstr "Vedno vklopljeno"
-
 #: rc.cpp
 #, kde-format
 msgid "Authentication:"
@@ -55,11 +50,6 @@ msgstr "Overitev:"
 #, kde-format
 msgid "Automatic"
 msgstr "Samodejno"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Automatic (enable when the portal needs it)"
-msgstr "Samodejno (vklopi, ko portal to zahteva)"
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -162,11 +152,6 @@ msgstr ""
 msgid "Leave empty for automatic VPN DNS (recommended)"
 msgstr "Pustite prazno za samodejni DNS iz VPN (priporočeno)"
 
-#: rc.cpp
-#, kde-format
-msgid "Legacy TLS renegotiation:"
-msgstr "Starejše ponovno pogajanje TLS:"
-
 #: gpclientwidget.cpp
 #, kde-format
 msgid "Linux"
@@ -197,11 +182,6 @@ msgstr ""
 #, kde-format
 msgid "NetworkManager default (usually 60 s)"
 msgstr "Privzeto za NetworkManager (običajno 60 s)"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Never"
-msgstr "Nikoli"
 
 #: rc.cpp
 #, kde-format
@@ -248,15 +228,6 @@ msgstr "Geslo:"
 #, kde-format
 msgid "Portal or gateway address:"
 msgstr "Naslov portala ali prehoda:"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
-msgstr ""
-"Portali s starim skladom TLS potrebujejo ponovno pogajanje, ki ga OpenSSL 3 privzeto zavrne.\n"
-"Samodejno: ko portal to zahteva, se enkrat poskusi z obvodom, nato se ta nastavitev preklopi na »Vedno vklopljeno«, da se neuspel prvi poskus ne ponovi."
 
 #: rc.cpp
 #, kde-format

@@ -34,10 +34,6 @@ msgstr ""
 "Адреса порталу GlobalProtect (наприклад, vpn.company.com).\n"
 "Якщо ваша організація надала вам натомість адресу шлюзу, також позначте нижче «Адреса є шлюзом»."
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Always on"
-msgstr "Завжди увімкнено"
-
 #: auth-dialog/nm-gpclient-auth-dialog.py
 #, python-format
 msgid "Authenticate VPN: %s"
@@ -55,10 +51,6 @@ msgstr "Автентифікація:"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Automatic"
 msgstr "Автоматично"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Automatic (enable when the portal needs it)"
-msgstr "Автоматично (вмикати, коли цього потребує портал)"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Browser (SAML, passkey, 2FA)"
@@ -150,10 +142,6 @@ msgstr ""
 "Як довго NetworkManager чекає на з'єднання VPN, включно з входом у браузері (vpn.timeout).\n"
 "0 використовує типове значення NetworkManager, зазвичай 60 с — часто замало для входу SAML з MFA. Нове з'єднання з автентифікацією в браузері починається з 360 с. Поки з'єднання не має власного тайм-ауту (0) і ви не змінювали це поле, вибір автентифікації в браузері встановлює 360 с."
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Legacy TLS renegotiation:"
-msgstr "Застаріле повторне узгодження TLS:"
-
 #: plugins/gnome/nm-gpclient-editor-common.h
 msgid "Linux"
 msgstr "Linux"
@@ -175,10 +163,6 @@ msgstr ""
 "Максимальний розмір пакета в тунелі.\n"
 "0 = автоматично. Зменшення (наприклад, до 1300-1400) може допомогти, коли тунель переходить з ESP на HTTPS із помилкою «Message too long».\n"
 "Має значення, лише коли шлюз не надсилає власний MTU. Значення від 1 до 575 зберігаються як 576 — найменше значення, що використовується."
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Never"
-msgstr "Ніколи"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Operating system:"
@@ -213,14 +197,6 @@ msgstr "Пароль:"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Portal or gateway address:"
 msgstr "Адреса порталу або шлюзу:"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
-msgstr ""
-"Портали зі старим стеком TLS потребують повторного узгодження, яке OpenSSL 3 типово відхиляє.\n"
-"Автоматично: один раз повторити спробу з обхідним способом, коли цього вимагає портал, а потім перемкнути це налаштування на «Завжди увімкнено», щоб невдала перша спроба не повторювалася."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Preferred gateway:"

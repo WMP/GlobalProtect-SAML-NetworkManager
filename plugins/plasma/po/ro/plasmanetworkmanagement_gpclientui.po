@@ -42,11 +42,6 @@ msgstr ""
 "Adresa portalului GlobalProtect (de exemplu, vpn.company.com).\n"
 "Dacă organizația dumneavoastră v-a dat în schimb o adresă de gateway, bifați și „Adresa este un gateway” de mai jos."
 
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Always on"
-msgstr "Întotdeauna activat"
-
 #: rc.cpp
 #, kde-format
 msgid "Authentication:"
@@ -56,11 +51,6 @@ msgstr "Autentificare:"
 #, kde-format
 msgid "Automatic"
 msgstr "Automat"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Automatic (enable when the portal needs it)"
-msgstr "Automat (se activează când portalul are nevoie)"
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -172,11 +162,6 @@ msgstr ""
 msgid "Leave empty for automatic VPN DNS (recommended)"
 msgstr "Lăsați gol pentru DNS VPN automat (recomandat)"
 
-#: rc.cpp
-#, kde-format
-msgid "Legacy TLS renegotiation:"
-msgstr "Renegociere TLS veche:"
-
 #: gpclientwidget.cpp
 #, kde-format
 msgid "Linux"
@@ -210,11 +195,6 @@ msgstr ""
 #, kde-format
 msgid "NetworkManager default (usually 60 s)"
 msgstr "Valoarea implicită din NetworkManager (de obicei 60 s)"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Never"
-msgstr "Niciodată"
 
 #: rc.cpp
 #, kde-format
@@ -266,18 +246,6 @@ msgstr "Parolă:"
 #, kde-format
 msgid "Portal or gateway address:"
 msgstr "Adresa portalului sau a gatewayului:"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by "
-"default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and "
-"switch this setting to \"Always on\" afterwards, so the failed first attempt "
-"does not repeat."
-msgstr ""
-"Portalurile cu o stivă TLS veche au nevoie de renegociere, pe care OpenSSL 3 o refuză implicit.\n"
-"Automat: se reîncearcă o dată cu soluția de ocolire când portalul o cere, apoi această setare se schimbă în „Întotdeauna activat”, ca prima încercare eșuată să nu se repete."
 
 #: rc.cpp
 #, kde-format

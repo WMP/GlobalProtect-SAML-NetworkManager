@@ -41,11 +41,6 @@ msgstr ""
 "GlobalProtecti portaali aadress (nt vpn.company.com).\n"
 "Kui teie organisatsioon andis teile hoopis lüüsi aadressi, märkige allpool ka „Aadress on lüüs“."
 
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Always on"
-msgstr "Alati sees"
-
 #: rc.cpp
 #, kde-format
 msgid "Authentication:"
@@ -55,11 +50,6 @@ msgstr "Autentimine:"
 #, kde-format
 msgid "Automatic"
 msgstr "Automaatne"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Automatic (enable when the portal needs it)"
-msgstr "Automaatne (lülita sisse, kui portaal seda nõuab)"
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -162,11 +152,6 @@ msgstr ""
 msgid "Leave empty for automatic VPN DNS (recommended)"
 msgstr "Jätke tühjaks automaatse VPN-i DNS-i jaoks (soovitatav)"
 
-#: rc.cpp
-#, kde-format
-msgid "Legacy TLS renegotiation:"
-msgstr "Vana TLS-i uuesti läbirääkimine:"
-
 #: gpclientwidget.cpp
 #, kde-format
 msgid "Linux"
@@ -197,11 +182,6 @@ msgstr ""
 #, kde-format
 msgid "NetworkManager default (usually 60 s)"
 msgstr "NetworkManageri vaikeväärtus (tavaliselt 60 s)"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Never"
-msgstr "Mitte kunagi"
 
 #: rc.cpp
 #, kde-format
@@ -248,15 +228,6 @@ msgstr "Parool:"
 #, kde-format
 msgid "Portal or gateway address:"
 msgstr "Portaali või lüüsi aadress:"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
-msgstr ""
-"Vana TLS-i virnaga portaalid vajavad uuesti läbirääkimist, mida OpenSSL 3 vaikimisi keeldub tegemast.\n"
-"Automaatne: proovi üks kord uuesti kõrvalehoidega, kui portaal seda küsib, ja lülita see säte seejärel olekusse „Alati sees“, et ebaõnnestunud esimest katset ei korrataks."
 
 #: rc.cpp
 #, kde-format

@@ -34,10 +34,6 @@ msgstr ""
 "GlobalProtect 门户的地址（例如 vpn.company.com）。\n"
 "如果您的组织给您的是网关地址，请同时勾选下面的“地址是网关”。"
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Always on"
-msgstr "始终开启"
-
 #: auth-dialog/nm-gpclient-auth-dialog.py
 #, python-format
 msgid "Authenticate VPN: %s"
@@ -55,10 +51,6 @@ msgstr "验证："
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Automatic"
 msgstr "自动"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Automatic (enable when the portal needs it)"
-msgstr "自动（门户需要时启用）"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Browser (SAML, passkey, 2FA)"
@@ -150,10 +142,6 @@ msgstr ""
 "NetworkManager 等待 VPN 连接的时间，包括在浏览器中登录的时间 (vpn.timeout)。\n"
 "0 使用 NetworkManager 的默认值，通常为 60 秒 - 对于带 MFA 的 SAML 登录往往太短。使用浏览器验证的新连接从 360 秒开始。当连接没有自己的超时 (0) 且您没有更改此字段时，选择浏览器验证会将其设为 360 秒。"
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Legacy TLS renegotiation:"
-msgstr "旧版 TLS 重新协商："
-
 #: plugins/gnome/nm-gpclient-editor-common.h
 msgid "Linux"
 msgstr "Linux"
@@ -175,10 +163,6 @@ msgstr ""
 "隧道中数据包的最大大小。\n"
 "0 = 自动。降低该值（例如降到 1300-1400）可能有助于隧道从 ESP 回退到 HTTPS 并出现“Message too long”时的情况。\n"
 "仅当网关不发送自己的 MTU 时才有效。1 到 575 的值会保存为 576，即使用的最小值。"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Never"
-msgstr "从不"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Operating system:"
@@ -213,14 +197,6 @@ msgstr "密码："
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Portal or gateway address:"
 msgstr "门户或网关地址："
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
-msgstr ""
-"使用旧 TLS 栈的门户需要重新协商，而 OpenSSL 3 默认拒绝这样做。\n"
-"自动：当门户要求时，使用变通方法重试一次，之后将此设置切换为“始终开启”，这样失败的第一次尝试就不会重复。"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Preferred gateway:"

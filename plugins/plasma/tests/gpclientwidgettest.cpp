@@ -443,9 +443,6 @@ void GpclientWidgetTest::readsBooleansIgnoringCase_data()
     QTest::newRow("nm-routing no") << "nm-routing" << "no" << "";
     QTest::newRow("nm-routing true is on") << "nm-routing" << "true" << "yes";
     QTest::newRow("nm-routing other is off") << "nm-routing" << "1" << "";
-    QTest::newRow("fix-openssl TRUE") << "fix-openssl" << "TRUE" << "true";
-    QTest::newRow("fix-openssl False") << "fix-openssl" << "False" << "false";
-    QTest::newRow("fix-openssl other is auto") << "fix-openssl" << "yes" << "";
     QTest::newRow("saml-auth dialog") << "saml-auth" << "dialog" << "dialog";
     QTest::newRow("saml-auth Dialog is the service") << "saml-auth" << "Dialog" << "";
     QTest::newRow("saml-auth service") << "saml-auth" << "service" << "";

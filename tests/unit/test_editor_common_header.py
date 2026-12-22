@@ -89,7 +89,6 @@ int main (int argc, char **argv)
     else if (!strcmp (op, "data_is_yes")) ret = nm_gpclient_editor_data_is_yes (v, a[0]);
     else if (!strcmp (op, "hip_enabled")) ret = nm_gpclient_editor_hip_enabled (v);
     else if (!strcmp (op, "auth_index")) ret = nm_gpclient_editor_auth_index (v);
-    else if (!strcmp (op, "fix_openssl_index")) ret = nm_gpclient_editor_fix_openssl_index (v);
     else if (!strcmp (op, "timeout_initial")) ret = (long) nm_gpclient_editor_timeout_initial (atoi (a[0]), atol (a[1]), atoi (a[2]));
     else if (!strcmp (op, "parse_timeout")) ret = (long) nm_gpclient_editor_parse_timeout (a[0], 0, 4294967295.0);
     else if (!strcmp (op, "password_flags_initial")) ret = nm_gpclient_editor_password_flags_initial (v, a[0], atoi (a[1]));
@@ -97,7 +96,6 @@ int main (int argc, char **argv)
     else if (!strcmp (op, "save_cert")) { nm_gpclient_editor_save_cert (v, a[0], a[1], atoi (a[2]), atoi (a[3]), atoi (a[4]), a[5]); have_ret = 0; }
     else if (!strcmp (op, "default_otp")) { nm_gpclient_editor_default_otp_flags (v, atoi (a[0])); have_ret = 0; }
     else if (!strcmp (op, "save_mtu")) { nm_gpclient_editor_save_mtu (v, atoi (a[0]), a[1], atoi (a[2])); have_ret = 0; }
-    else if (!strcmp (op, "save_fix_openssl")) { nm_gpclient_editor_save_fix_openssl (v, atoi (a[0])); have_ret = 0; }
     else if (!strcmp (op, "saml_auth_index")) ret = nm_gpclient_editor_saml_auth_index (v);
     else if (!strcmp (op, "save_saml_auth")) { nm_gpclient_editor_save_saml_auth (v, atoi (a[0])); have_ret = 0; }
     else if (!strcmp (op, "save_browser")) { nm_gpclient_editor_save_browser (v, a[0]); have_ret = 0; }
@@ -256,16 +254,6 @@ def test_auth_index(program, items, expected):
     assert run(program, "auth_index", *items)[0] == expected
 
 
-# --- fix_openssl_index: true -> 1, false -> 2 (any case), the rest -> 0
-@pytest.mark.parametrize("items, expected", [
-    (["d:fix-openssl=true"], 1), (["d:fix-openssl=TRUE"], 1), (["d:fix-openssl=false"], 2),
-    (["d:fix-openssl=False"], 2), (["d:fix-openssl=auto"], 0), (["d:fix-openssl="], 0),
-    (["d:fix-openssl=yes"], 0), (["d:fix-openssl=1"], 0), ([], 0), (["nosetting"], 0),
-])
-def test_fix_openssl_index(program, items, expected):
-    assert run(program, "fix_openssl_index", *items)[0] == expected
-
-
 # --- timeout_initial(is_new, stored, auth_index): a new profile with 0 starts at
 # 360 for browser authentication; any other case shows the stored value
 @pytest.mark.parametrize("args, expected", [
@@ -415,17 +403,6 @@ def test_default_otp_flags(program, args, items, expected):
 ])
 def test_save_mtu(program, args, items, expected):
     assert run(program, "save_mtu", *a(*args), *items)[1] == expected
-
-
-# --- save_fix_openssl: 1 -> true, 2 -> false, anything else removes the key
-@pytest.mark.parametrize("index, expected", [(1, {"fix-openssl": "true"}), (2, {"fix-openssl": "false"})])
-def test_save_fix_openssl_writes(program, index, expected):
-    assert run(program, "save_fix_openssl", *a(index), "d:fix-openssl=old")[1] == expected
-
-
-@pytest.mark.parametrize("index", [0, -1, 3, 99])
-def test_save_fix_openssl_removes(program, index):
-    assert run(program, "save_fix_openssl", *a(index), "d:fix-openssl=true", "d:dns=1")[1] == {"dns": "1"}
 
 
 # --- save_browser: the "Custom..." prompt, "" and NULL store nothing

@@ -34,7 +34,9 @@ UNSUPPORTED_FLAGS = [
 WRAPPER = "/usr/libexec/gpclient/browser-wrapper"
 
 
-def _command(service_module, monkeypatch, tmp_path, browser_setting="", **settings):
+def _command(
+    service_module, monkeypatch, tmp_path, browser_setting="", data=None, **settings
+):
     """The argv gpclient gets for a plugin with `settings`, after the global
     flags and subcommand the service puts in front"""
     argv_file = tmp_path / "argv.json"
@@ -57,8 +59,15 @@ def _command(service_module, monkeypatch, tmp_path, browser_setting="", **settin
     for name, value in settings.items():
         setattr(plugin, name, value)
 
+    async def nothing():
+        return None
+
     async def run():
-        assert await plugin._start_gpclient()
+        if data is None:
+            assert await plugin._start_gpclient()
+        else:  # a whole Connect() with `data` as vpn.data
+            monkeypatch.setattr(plugin, "_cleanup_stale_gpd0", nothing)
+            await plugin._do_connect({"vpn": {"data": data}}, interactive=False)
         await asyncio.wait_for(plugin.stdout_monitor_task, 10)
 
     asyncio.run(run())
@@ -66,11 +75,28 @@ def _command(service_module, monkeypatch, tmp_path, browser_setting="", **settin
 
 
 TYPICAL = dict(
-    fix_openssl=True,
     hip_enabled=True,
     as_gateway=True,
     vpn_username="alice",
 )
+
+
+@pytest.mark.parametrize("value", ["true", "false", "auto", "maybe"])
+def test_an_old_fix_openssl_key_is_ignored(
+    service_module, monkeypatch, tmp_path, value
+):
+    # Profiles written before upstream 3.3.0 may still have the key: they
+    # connect, and gpclient gets no option for it
+    argv, _ = _command(
+        service_module,
+        monkeypatch,
+        tmp_path,
+        data={"gateway": "portal.example.com", "fix-openssl": value},
+    )
+
+    assert argv[-1] == "portal.example.com"
+    assert "connect" in argv
+    assert "--fix-openssl" not in argv
 
 
 def test_connect_command_passes_expected_flags(service_module, monkeypatch, tmp_path):
@@ -78,7 +104,6 @@ def test_connect_command_passes_expected_flags(service_module, monkeypatch, tmp_
         service_module, monkeypatch, tmp_path, browser_setting="firefox", **TYPICAL
     )
 
-    assert argv.index("--fix-openssl") < argv.index("connect")
     assert argv[argv.index("--log-format") + 1] == "json"
     assert argv.index("--log-format") < argv.index("connect")
     for flag in ("--hip", "--as-gateway"):
@@ -95,13 +120,12 @@ def test_connect_command_omits_optional_flags_by_default(
         service_module,
         monkeypatch,
         tmp_path,
-        fix_openssl=False,
         hip_enabled=False,
         as_gateway=False,
         vpn_username="",
     )
 
-    for flag in ("--fix-openssl", "--hip", "--as-gateway", "--user", "--os"):
+    for flag in ("--hip", "--as-gateway", "--user", "--os"):
         assert flag not in argv
     assert argv == [
         "--log-format",
@@ -161,8 +185,8 @@ BROWSER_SETTINGS = [
     "settings",
     [
         TYPICAL,
-        dict(fix_openssl=False, hip_enabled=False, as_gateway=False, vpn_username=""),
-        dict(fix_openssl=True, hip_enabled=True, as_gateway=False, vpn_username="bob"),
+        dict(hip_enabled=False, as_gateway=False, vpn_username=""),
+        dict(hip_enabled=True, as_gateway=False, vpn_username="bob"),
     ],
 )
 def test_connect_command_never_uses_unsupported_modes(
@@ -488,7 +512,7 @@ def test_connect_ignores_an_invalid_mtu_with_a_warning(
     assert "MTU: automatic" in caplog.text
 
 
-@pytest.mark.parametrize("settings", [TYPICAL, dict(fix_openssl=False, hip_enabled=False)])
+@pytest.mark.parametrize("settings", [TYPICAL, dict(hip_enabled=False)])
 def test_log_format_is_one_global_option_before_the_subcommand(
     service_module, monkeypatch, tmp_path, settings
 ):

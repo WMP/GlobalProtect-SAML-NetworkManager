@@ -41,11 +41,6 @@ msgstr ""
 "Διεύθυνση του portal GlobalProtect (π.χ. vpn.company.com).\n"
 "Αν ο οργανισμός σας σάς έδωσε αντί γι' αυτό διεύθυνση πύλης, επιλέξτε επίσης «Η διεύθυνση είναι πύλη» παρακάτω."
 
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Always on"
-msgstr "Πάντα ενεργό"
-
 #: rc.cpp
 #, kde-format
 msgid "Authentication:"
@@ -55,11 +50,6 @@ msgstr "Πιστοποίηση:"
 #, kde-format
 msgid "Automatic"
 msgstr "Αυτόματο"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Automatic (enable when the portal needs it)"
-msgstr "Αυτόματο (ενεργοποίηση όταν το απαιτεί το portal)"
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -162,11 +152,6 @@ msgstr ""
 msgid "Leave empty for automatic VPN DNS (recommended)"
 msgstr "Αφήστε το κενό για αυτόματο DNS του VPN (συνιστάται)"
 
-#: rc.cpp
-#, kde-format
-msgid "Legacy TLS renegotiation:"
-msgstr "Παλαιού τύπου επαναδιαπραγμάτευση TLS:"
-
 #: gpclientwidget.cpp
 #, kde-format
 msgid "Linux"
@@ -197,11 +182,6 @@ msgstr ""
 #, kde-format
 msgid "NetworkManager default (usually 60 s)"
 msgstr "Προεπιλογή του NetworkManager (συνήθως 60 s)"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Never"
-msgstr "Ποτέ"
 
 #: rc.cpp
 #, kde-format
@@ -248,15 +228,6 @@ msgstr "Κωδικός πρόσβασης:"
 #, kde-format
 msgid "Portal or gateway address:"
 msgstr "Διεύθυνση portal ή πύλης:"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
-msgstr ""
-"Τα portals με παλιά στοίβα TLS χρειάζονται επαναδιαπραγμάτευση, την οποία το OpenSSL 3 απορρίπτει από προεπιλογή.\n"
-"Αυτόματο: νέα προσπάθεια μία φορά με την προσωρινή λύση όταν το ζητήσει το portal και, στη συνέχεια, αλλαγή αυτής της ρύθμισης σε «Πάντα ενεργό», ώστε να μην επαναληφθεί η αποτυχημένη πρώτη προσπάθεια."
 
 #: rc.cpp
 #, kde-format

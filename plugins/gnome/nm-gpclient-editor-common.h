@@ -115,19 +115,6 @@ nm_gpclient_editor_auth_index (NMSettingVpn *s_vpn)
     return s_vpn && g_strcmp0 (nm_setting_vpn_get_data_item (s_vpn, "auth-mode"), "credentials") == 0 ? 1 : 0;
 }
 
-/* Index of the legacy TLS combo: 0 = automatic (no key), 1 = on, 2 = off */
-static inline int
-nm_gpclient_editor_fix_openssl_index (NMSettingVpn *s_vpn)
-{
-    const char *value = s_vpn ? nm_setting_vpn_get_data_item (s_vpn, "fix-openssl") : NULL;
-
-    if (g_ascii_strcasecmp (value ? value : "", "true") == 0)
-        return 1;
-    if (g_ascii_strcasecmp (value ? value : "", "false") == 0)
-        return 2;
-    return 0;
-}
-
 /* The value of the timeout spin button at load. A new profile starts with 360 s
  * for browser authentication; a stored 0 of an existing profile stays 0. */
 static inline double
@@ -260,25 +247,6 @@ nm_gpclient_editor_save_mtu (NMSettingVpn *s_vpn, int mtu, const char *mtu_store
 
         nm_setting_vpn_add_data_item (s_vpn, "mtu", mtu_text);
         g_free (mtu_text);
-    }
-}
-
-/* Save the legacy TLS workaround. Automatic stores nothing - the service reads
- * a missing key as "auto" and switches the profile to "true" once a portal
- * needs it. */
-static inline void
-nm_gpclient_editor_save_fix_openssl (NMSettingVpn *s_vpn, int index)
-{
-    switch (index) {
-    case 1:
-        nm_setting_vpn_add_data_item (s_vpn, "fix-openssl", "true");
-        break;
-    case 2:
-        nm_setting_vpn_add_data_item (s_vpn, "fix-openssl", "false");
-        break;
-    default:
-        nm_setting_vpn_remove_data_item (s_vpn, "fix-openssl");
-        break;
     }
 }
 

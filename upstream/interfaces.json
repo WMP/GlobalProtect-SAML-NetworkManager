@@ -18,7 +18,6 @@
       "kind": "runs-upstream",
       "upstream": [
         "gpauth-cli-gateway",
-        "gpauth-cli-fix-openssl",
         "gpauth-cli-browser",
         "gpauth-cli-os",
         "gpauth-cli-log-format",
@@ -35,7 +34,7 @@
         "tests/unit/test_saml_auth_dialog.py::TestNoAnswer::test_a_login_that_did_not_succeed_exits_with_1",
         "tests/unit/test_saml_auth_dialog.py::TestNonSamlPortal::test_standard_is_the_answer",
         "tests/unit/test_saml_auth_dialog.py::TestNonSamlPortal::test_another_error_is_not_standard",
-        "tests/unit/test_saml_auth_dialog.py::TestLegacyTls::test_auto_retries_once_with_the_flag"
+        "tests/unit/test_saml_auth_dialog.py::TestHintOfAnOlderService::test_unknown_keys_are_ignored"
       ]
     },
     {
@@ -189,7 +188,6 @@
         "gateway-chosen-selected",
         "gateway-chosen-only",
         "auth-banner",
-        "tls-legacy-detail",
         "gateway-not-found",
         "internal-network",
         "internal-gateway-state",
@@ -200,8 +198,6 @@
         "tests/unit/test_select_pty.py::test_username_and_password_are_typed_from_the_profile",
         "tests/unit/test_gateway_flag.py::TestGatewayNotFoundRestart::test_restarts_once_without_the_flag",
         "tests/unit/test_gateway_flag.py::TestGatewayNotFoundRestart::test_a_second_failure_is_not_retried",
-        "tests/unit/test_openssl_retry.py::test_v3_legacy_tls_error_triggers_retry",
-        "tests/unit/test_openssl_retry.py::test_v3_unrelated_tls_error_does_not_trigger_retry",
         "tests/unit/test_internal_network.py::test_internal_network_session_fails_activation",
         "tests/unit/test_internal_network.py::test_tunnel_log_lines_do_not_count_as_internal_network",
         "tests/unit/test_internal_network.py::test_every_internal_state_line_matches",
@@ -240,7 +236,8 @@
         "login-default-username",
         "login-default-password",
         "mfa-prompt",
-        "passphrase-prompt"
+        "passphrase-prompt-pkcs12",
+        "passphrase-prompt-pem"
       ],
       "tests": [
         "tests/unit/test_interactive_prompts.py::test_first_prompt_is_username_even_if_localized",
@@ -265,7 +262,6 @@
       "function": "service/nm-gpclient-service.py::GpclientVPNPlugin._start_gpclient",
       "kind": "runs-upstream",
       "upstream": [
-        "cli-fix-openssl",
         "cli-hip",
         "cli-as-gateway",
         "cli-gateway",

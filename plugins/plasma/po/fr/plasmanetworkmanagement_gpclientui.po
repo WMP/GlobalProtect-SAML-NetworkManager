@@ -41,11 +41,6 @@ msgstr ""
 "Adresse du portail GlobalProtect (p. ex. vpn.company.com).\n"
 "Si votre organisation vous a donné une adresse de passerelle, cochez aussi « L’adresse est une passerelle » ci-dessous."
 
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Always on"
-msgstr "Toujours activé"
-
 #: rc.cpp
 #, kde-format
 msgid "Authentication:"
@@ -55,11 +50,6 @@ msgstr "Authentification :"
 #, kde-format
 msgid "Automatic"
 msgstr "Automatique"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Automatic (enable when the portal needs it)"
-msgstr "Automatique (activé quand le portail l’exige)"
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -162,11 +152,6 @@ msgstr ""
 msgid "Leave empty for automatic VPN DNS (recommended)"
 msgstr "Laisser vide pour le DNS du VPN automatique (recommandé)"
 
-#: rc.cpp
-#, kde-format
-msgid "Legacy TLS renegotiation:"
-msgstr "Renégociation TLS héritée :"
-
 #: gpclientwidget.cpp
 #, kde-format
 msgid "Linux"
@@ -197,11 +182,6 @@ msgstr ""
 #, kde-format
 msgid "NetworkManager default (usually 60 s)"
 msgstr "Valeur par défaut de NetworkManager (généralement 60 s)"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Never"
-msgstr "Jamais"
 
 #: rc.cpp
 #, kde-format
@@ -248,15 +228,6 @@ msgstr "Mot de passe :"
 #, kde-format
 msgid "Portal or gateway address:"
 msgstr "Adresse du portail ou de la passerelle :"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
-msgstr ""
-"Les portails dotés d’une ancienne pile TLS exigent une renégociation que OpenSSL 3 refuse par défaut.\n"
-"Automatique : réessayer une fois avec le contournement quand le portail le demande, puis passer ce paramètre à « Toujours activé », afin que la première tentative échouée ne se répète pas."
 
 #: rc.cpp
 #, kde-format

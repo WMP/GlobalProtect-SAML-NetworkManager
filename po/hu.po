@@ -34,10 +34,6 @@ msgstr ""
 "A GlobalProtect-portál címe (pl. vpn.company.com).\n"
 "Ha a szervezete egy átjáró címét adta meg, jelölje be alább az „A cím egy átjáró” lehetőséget is."
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Always on"
-msgstr "Mindig bekapcsolva"
-
 #: auth-dialog/nm-gpclient-auth-dialog.py
 #, python-format
 msgid "Authenticate VPN: %s"
@@ -55,10 +51,6 @@ msgstr "Hitelesítés:"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Automatic"
 msgstr "Automatikus"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Automatic (enable when the portal needs it)"
-msgstr "Automatikus (bekapcsolás, ha a portál igényli)"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Browser (SAML, passkey, 2FA)"
@@ -150,10 +142,6 @@ msgstr ""
 "Mennyi ideig vár a NetworkManager a VPN kapcsolódására, a böngészőben történő bejelentkezést is beleértve (vpn.timeout).\n"
 "A 0 a NetworkManager alapértelmezését használja, általában 60 s - ez gyakran túl rövid MFA-s SAML-bejelentkezéshez. A böngészős hitelesítésű új kapcsolat 360 s-sel indul. Amíg a kapcsolatnak nincs saját időkorlátja (0), és Ön nem módosította ezt a mezőt, a böngészős hitelesítés kiválasztása 360 s-ot állít be."
 
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Legacy TLS renegotiation:"
-msgstr "Régi TLS-újratárgyalás:"
-
 #: plugins/gnome/nm-gpclient-editor-common.h
 msgid "Linux"
 msgstr "Linux"
@@ -175,10 +163,6 @@ msgstr ""
 "Egy csomag legnagyobb mérete az alagútban.\n"
 "0 = Automatikus. Csökkentése (például 1300-1400-ra) segíthet, ha az alagút ESP-ről HTTPS-re vált „Message too long” hibával.\n"
 "Csak akkor van hatása, ha az átjáró nem küld saját MTU-t. Az 1 és 575 közötti értékek 576-ként kerülnek mentésre, ez a legalacsonyabb használt érték."
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid "Never"
-msgstr "Soha"
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Operating system:"
@@ -213,14 +197,6 @@ msgstr "Jelszó:"
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Portal or gateway address:"
 msgstr "A portál vagy az átjáró címe:"
-
-#: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
-msgstr ""
-"A régi TLS-veremmel rendelkező portáloknak olyan újratárgyalás kell, amelyet az OpenSSL 3 alapértelmezetten elutasít.\n"
-"Automatikus: egyszeri újrapróbálás a kerülő megoldással, ha a portál kéri, majd ennek a beállításnak az átállítása „Mindig bekapcsolva” értékre, hogy a sikertelen első kísérlet ne ismétlődjön."
 
 #: plugins/gnome/nm-gpclient-editor-gtk3.c plugins/gnome/nm-gpclient-editor.c
 msgid "Preferred gateway:"

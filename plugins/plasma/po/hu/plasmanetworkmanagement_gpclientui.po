@@ -41,11 +41,6 @@ msgstr ""
 "A GlobalProtect-portál címe (pl. vpn.company.com).\n"
 "Ha a szervezete egy átjáró címét adta meg, jelölje be alább az „A cím egy átjáró” lehetőséget is."
 
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Always on"
-msgstr "Mindig bekapcsolva"
-
 #: rc.cpp
 #, kde-format
 msgid "Authentication:"
@@ -55,11 +50,6 @@ msgstr "Hitelesítés:"
 #, kde-format
 msgid "Automatic"
 msgstr "Automatikus"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Automatic (enable when the portal needs it)"
-msgstr "Automatikus (bekapcsolás, ha a portál igényli)"
 
 #: gpclientwidget.cpp
 #, kde-format
@@ -162,11 +152,6 @@ msgstr ""
 msgid "Leave empty for automatic VPN DNS (recommended)"
 msgstr "Hagyja üresen az automatikus VPN DNS-hez (ajánlott)"
 
-#: rc.cpp
-#, kde-format
-msgid "Legacy TLS renegotiation:"
-msgstr "Régi TLS-újratárgyalás:"
-
 #: gpclientwidget.cpp
 #, kde-format
 msgid "Linux"
@@ -197,11 +182,6 @@ msgstr ""
 #, kde-format
 msgid "NetworkManager default (usually 60 s)"
 msgstr "A NetworkManager alapértelmezése (általában 60 s)"
-
-#: gpclientwidget.cpp
-#, kde-format
-msgid "Never"
-msgstr "Soha"
 
 #: rc.cpp
 #, kde-format
@@ -248,15 +228,6 @@ msgstr "Jelszó:"
 #, kde-format
 msgid "Portal or gateway address:"
 msgstr "A portál vagy az átjáró címe:"
-
-#: rc.cpp
-#, kde-format
-msgid ""
-"Portals with an old TLS stack need renegotiation that OpenSSL 3 refuses by default.\n"
-"Automatic: retry once with the workaround when the portal asks for it, and switch this setting to \"Always on\" afterwards, so the failed first attempt does not repeat."
-msgstr ""
-"A régi TLS-veremmel rendelkező portáloknak olyan újratárgyalás kell, amelyet az OpenSSL 3 alapértelmezetten elutasít.\n"
-"Automatikus: egyszeri újrapróbálás a kerülő megoldással, ha a portál kéri, majd ennek a beállításnak az átállítása „Mindig bekapcsolva” értékre, hogy a sikertelen első kísérlet ne ismétlődjön."
 
 #: rc.cpp
 #, kde-format
