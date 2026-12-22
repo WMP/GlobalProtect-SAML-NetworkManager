@@ -2,6 +2,460 @@
   "baseline": "2.6.5",
   "entries": [
     {
+      "version": "3.8.0",
+      "section": "Added",
+      "text": "Start GP Connect automatically at login, with the option to keep the main window hidden.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.8.0",
+      "section": "Added",
+      "text": "Remember usernames separately for each VPN portal and gateway.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.8.0",
+      "section": "Added",
+      "text": "Include Bitdefender GravityZone version information in HIP reports on Linux and Windows.",
+      "status": "no-action",
+      "reason": "The built-in HIP report of gpclient finds one more product. The service only switches HIP on or off, or passes your own script."
+    },
+    {
+      "version": "3.8.0",
+      "section": "Added",
+      "text": "On Linux, FreeBSD, and OpenBSD, choose **Use alternate storage** in the **Reset State** dialog if secure storage prevents GP Connect from starting. Resetting clears local settings.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.8.0",
+      "section": "Improved",
+      "text": "Keep the VPN connected if secure storage becomes temporarily unavailable while the license is still authorized.",
+      "status": "not-applicable",
+      "reason": "License and secure storage are used by gpgui only."
+    },
+    {
+      "version": "3.8.0",
+      "section": "Improved",
+      "text": "Keep Local Proxy connected even when the full route list is too large to show in connection details.",
+      "status": "not-applicable",
+      "reason": "The service does not use Local Proxy mode."
+    },
+    {
+      "version": "3.8.0",
+      "section": "Fixed",
+      "text": "Prevent HTTPS and SSH connections from stalling on some AES-GCM VPNs when MTU is set to Auto.",
+      "status": "no-action",
+      "reason": "Fixed in the bundled openconnect: the automatic MTU of an ESP tunnel is smaller with AES-GCM. The service passes on the MTU that openconnect reports to the vpnc-script; vpn.data mtu still overrides it."
+    },
+    {
+      "version": "3.8.0",
+      "section": "Fixed",
+      "text": "Bring the main window and Settings to the front on X11 even when `wmctrl` is missing.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.8.0",
+      "section": "Fixed",
+      "text": "Make the macOS menu bar icon respond to clicks again after you hide and show it.",
+      "status": "not-applicable",
+      "reason": "macOS only."
+    },
+    {
+      "version": "3.8.0",
+      "section": "Fixed",
+      "text": "On Windows, apply the VPN’s DNS servers when all DNS traffic goes through the VPN and restore the previous settings on disconnect.",
+      "status": "not-applicable",
+      "reason": "Windows only."
+    },
+    {
+      "version": "3.8.0",
+      "section": "Fixed",
+      "text": "Prevent `gpclient` from reusing another account’s saved credentials when you specify a username.",
+      "status": "no-action",
+      "reason": "gpclient compares the user name of its cookie cache with --user. No option or output that the service reads changed."
+    },
+    {
+      "version": "3.7.1",
+      "section": "Added",
+      "text": "Show a desktop notification on Windows, Linux, FreeBSD, and OpenBSD when the VPN disconnects unexpectedly and automatic reconnect fails.",
+      "status": "not-applicable",
+      "reason": "Sent by gpgui. The service reports a lost connection to NetworkManager."
+    },
+    {
+      "version": "3.7.1",
+      "section": "Fixed",
+      "text": "Make the Native Shell Close button visible in light mode and give it a consistent appearance across Linux themes.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.7.1",
+      "section": "Fixed",
+      "text": "Allow turning off Compatibility Graphics in the Tauri interface.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.7.0",
+      "section": "",
+      "text": "Linux now opens Native Shell by default on supported systems, including Alpine. Upgrades keep your saved interface choice.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.7.0",
+      "section": "",
+      "text": "To choose an interface after quitting GP Connect, run `gpclient launch-gui --interface tauri` or `gpclient launch-gui --interface nsh`.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.7.0",
+      "section": "",
+      "text": "Linux packages include both Native Shell and Tauri so you can switch interfaces without a separate download.",
+      "status": "not-applicable",
+      "reason": "We build our own packages; upstream's packages, Nix and AUR files are not used."
+    },
+    {
+      "version": "3.7.0",
+      "section": "",
+      "text": "The README now documents source and prebuilt installation from the Gentoo overlay.",
+      "status": "not-applicable",
+      "reason": "Documentation of upstream's own packages."
+    },
+    {
+      "version": "3.7.0",
+      "section": "",
+      "text": "Source builds with `BUILD_WEBVIEW_AUTH=0` disable embedded browser sign-in in both `gpclient` and `gpauth`.",
+      "status": "no-action",
+      "reason": "We build with the default feature webview-auth, so the embedded browser stays available."
+    },
+    {
+      "version": "3.6.0",
+      "section": "",
+      "text": "Added command-line VPN connections on Windows x64 and ARM64.",
+      "status": "not-applicable",
+      "reason": "Windows only."
+    },
+    {
+      "version": "3.6.0",
+      "section": "",
+      "text": "Added support for Windows 10 1809 and Windows Server 2019 with Desktop Experience.",
+      "status": "not-applicable",
+      "reason": "Windows only."
+    },
+    {
+      "version": "3.6.0",
+      "section": "",
+      "text": "Improved light and dark theme contrast and fixed the tray icon on older Windows versions.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.6.0",
+      "section": "",
+      "text": "Simplified log access and feedback in Diagnostics.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.5.0",
+      "section": "Added",
+      "text": "Added Windows x64 and ARM64 support, with signed installers, built-in browser sign-in, desktop notifications, and in-app updates.",
+      "status": "not-applicable",
+      "reason": "Windows only."
+    },
+    {
+      "version": "3.5.0",
+      "section": "Added",
+      "text": "Added a Windows system tray flyout, native HIP reports, and background Windows Update checks.",
+      "status": "not-applicable",
+      "reason": "Windows only."
+    },
+    {
+      "version": "3.5.0",
+      "section": "Added",
+      "text": "Added a Compatibility Graphics option on Linux for display problems.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.5.0",
+      "section": "Improved",
+      "text": "Refined Windows settings, controls, icons, and window behavior.",
+      "status": "not-applicable",
+      "reason": "Windows only."
+    },
+    {
+      "version": "3.5.0",
+      "section": "Improved",
+      "text": "Made HIP Preview faster on Windows and polished connection details across platforms.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.5.0",
+      "section": "Fixed",
+      "text": "Fixed Windows keyboard activation, menu dismissal, dropdown feedback, and scrollbars.",
+      "status": "not-applicable",
+      "reason": "Windows only."
+    },
+    {
+      "version": "3.5.0",
+      "section": "Fixed",
+      "text": "Restored focus to GP Connect after browser sign-in on Windows.",
+      "status": "not-applicable",
+      "reason": "Windows only."
+    },
+    {
+      "version": "3.5.0",
+      "section": "Fixed",
+      "text": "Improved recovery from temporary sign-in and license verification failures.",
+      "status": "not-applicable",
+      "reason": "License verification and the sign-in retry are part of gpgui."
+    },
+    {
+      "version": "3.5.0",
+      "section": "Fixed",
+      "text": "Corrected native HIP host information on Windows, macOS, Linux, and BSD.",
+      "status": "no-action",
+      "reason": "The content of the built-in HIP report is made by gpclient; the service does not read it."
+    },
+    {
+      "version": "3.5.0",
+      "section": "Fixed",
+      "text": "Kept sensitive authentication and tunnel data out of debug logs.",
+      "status": "no-action",
+      "reason": "The service masks secrets in gpclient output itself and does not read the removed debug lines."
+    },
+    {
+      "version": "3.5.0",
+      "section": "Fixed",
+      "text": "Removed unnecessary Linux and FreeBSD package dependencies.",
+      "status": "not-applicable",
+      "reason": "We build our own packages; upstream's packages, Nix and AUR files are not used."
+    },
+    {
+      "version": "3.4.0",
+      "section": "Added",
+      "text": "Added gateway selection and switching directly from the system tray or macOS menu bar.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.4.0",
+      "section": "Improved",
+      "text": "Added a Retry Activation action to recover from temporary license activation failures without re-entering the key.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.4.0",
+      "section": "Improved",
+      "text": "Made sign-in prompts and connection errors visible when connecting or switching gateways from the tray.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.4.0",
+      "section": "Fixed",
+      "text": "Fixed a Native Shell crash after license activation.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.4.0",
+      "section": "Fixed",
+      "text": "Fixed the macOS Tauri interface opening unexpectedly after signing in from the tray while the main window was hidden.",
+      "status": "not-applicable",
+      "reason": "macOS only."
+    },
+    {
+      "version": "3.4.0",
+      "section": "Fixed",
+      "text": "Fixed the Native Shell update button text becoming unreadable when pressed.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.4.0",
+      "section": "Fixed",
+      "text": "Fixed Linux Nix builds using unavailable WebKitGTK dependencies.",
+      "status": "not-applicable",
+      "reason": "We build our own packages; upstream's packages, Nix and AUR files are not used."
+    },
+    {
+      "version": "3.3.1",
+      "section": "Improved",
+      "text": "Made client certificate errors clearer and added more detail to gateway sign-in logs.",
+      "status": "no-action",
+      "reason": "The service passes gpclient's error lines on; it matches none of the certificate texts. The two password prompts are contract items and are read by _classify_prompt_kind."
+    },
+    {
+      "version": "3.3.1",
+      "section": "Fixed",
+      "text": "Restored support for client certificates with private extensions and legacy RC4-encrypted PKCS#12 files.",
+      "status": "no-action",
+      "reason": "Read by gpclient from the files of vpn.data cert and key; the service does not open them."
+    },
+    {
+      "version": "3.3.1",
+      "section": "Fixed",
+      "text": "Fixed certificate chain selection for PKCS#12 files containing multiple possible issuers.",
+      "status": "no-action",
+      "reason": "Internal to gpclient; the arguments did not change."
+    },
+    {
+      "version": "3.3.1",
+      "section": "Fixed",
+      "text": "Fixed certificate validation and recovery guidance in both desktop interfaces.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.3.1",
+      "section": "Fixed",
+      "text": "Fixed Native Shell Settings windows failing to activate from the macOS menu or reopening on the wrong page.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.3.1",
+      "section": "Fixed",
+      "text": "Fixed keyboard navigation and Escape handling in the macOS Native Shell interface.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.3.1",
+      "section": "Fixed",
+      "text": "Fixed AUR package builds and dependency metadata.",
+      "status": "not-applicable",
+      "reason": "We build our own packages; upstream's packages, Nix and AUR files are not used."
+    },
+    {
+      "version": "3.3.0",
+      "section": "Added",
+      "text": "Added Native Shell, a new desktop interface for macOS and Linux. macOS builds now use it by default.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.3.0",
+      "section": "Added",
+      "text": "Added an Interface setting on Linux to switch between Tauri and Native Shell.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.3.0",
+      "section": "Added",
+      "text": "Added tray icon appearance options for light and dark desktop panels on Linux, FreeBSD, and OpenBSD.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.3.0",
+      "section": "Added",
+      "text": "Added in-app feature highlights, with a setting to turn them off.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.3.0",
+      "section": "Improved",
+      "text": "Made System VPN and Local Proxy modes selectable directly from the main window.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.3.0",
+      "section": "Improved",
+      "text": "Refined connection details, saved-server selection, keyboard navigation, and dialog appearance.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.3.0",
+      "section": "Improved",
+      "text": "Removed the need for OpenSSL compatibility configuration and external OpenSSL conversion tools.",
+      "status": "tested",
+      "reason": "gpclient and gpauth use rustls and GnuTLS, which accept servers with legacy renegotiation without an option. The setting fix-openssl and the retry were removed, and our packages do not depend on OpenSSL any more.",
+      "tests": [
+        "tests/unit/test_gpclient_command.py::test_an_old_fix_openssl_key_is_ignored"
+      ]
+    },
+    {
+      "version": "3.3.0",
+      "section": "Fixed",
+      "text": "Fixed macOS VPN DNS configuration and cleanup, including split-tunnel connections.",
+      "status": "not-applicable",
+      "reason": "macOS only."
+    },
+    {
+      "version": "3.3.0",
+      "section": "Fixed",
+      "text": "Fixed background CLI reconnections failing after the initial connection.",
+      "status": "not-applicable",
+      "reason": "The service does not use gpclient --background."
+    },
+    {
+      "version": "3.3.0",
+      "section": "Fixed",
+      "text": "Fixed server addresses losing custom ports when pasted as URLs.",
+      "status": "not-applicable",
+      "reason": "Text field of gpgui. The service passes vpn.data gateway on as it is."
+    },
+    {
+      "version": "3.3.0",
+      "section": "Fixed",
+      "text": "Fixed gateway login address handling for servers with explicit ports.",
+      "status": "no-action",
+      "reason": "Internal to gpclient. The service compares gateway addresses with their port, see is_portal_fallback."
+    },
+    {
+      "version": "3.3.0",
+      "section": "Fixed",
+      "text": "Fixed browser sign-in registration when desktop-specific settings override the callback handler on Linux, FreeBSD, or OpenBSD.",
+      "status": "no-action",
+      "reason": "gpauth now also updates <desktop>-mimeapps.list of the user. The callback handler is still gpgui.desktop, which our packages install (contract items callback-handler-desktop and callback-mime-type)."
+    },
+    {
+      "version": "3.3.0",
+      "section": "Fixed",
+      "text": "Fixed Okta FastPass failing to open Okta Verify from the embedded sign-in window on Linux, FreeBSD, and OpenBSD.",
+      "status": "no-action",
+      "reason": "Internal to the embedded browser of gpauth."
+    },
+    {
+      "version": "3.3.0",
+      "section": "Fixed",
+      "text": "Fixed supplied server certificate pins not being enforced during tunnel setup.",
+      "status": "no-action",
+      "reason": "The service passes no server certificate pin."
+    },
+    {
+      "version": "3.3.0",
+      "section": "Fixed",
+      "text": "Fixed delayed clicks activating a different control after a Native Shell view changed.",
+      "status": "not-applicable",
+      "reason": "GUI only (gpgui, its tray icon or its settings): the service does not run gpgui and we do not package it."
+    },
+    {
+      "version": "3.3.0",
+      "section": "Command-line notes",
+      "text": "Deprecated `--fix-openssl` on Linux, FreeBSD, and OpenBSD. Existing commands still accept it, but it has no effect.",
+      "status": "tested",
+      "reason": "The service and the auth dialog do not pass --fix-openssl any more; an old fix-openssl key of a profile is ignored.",
+      "tests": [
+        "tests/unit/test_gpclient_command.py::test_an_old_fix_openssl_key_is_ignored"
+      ]
+    },
+    {
       "version": "3.2.0",
       "section": "Added",
       "text": "Added Local Proxy mode with configurable SOCKS5 and HTTP listeners, so selected apps can use the VPN without changing system routes or DNS.",
@@ -58,6 +512,13 @@
       "reason": "GUI shortcuts of gpgui. The desktop file that we install is unchanged (contract item desktop-exec is OK)."
     },
     {
+      "version": "3.2.0",
+      "section": "Fixed",
+      "text": "Fixed invisible desktop icons on systems using older versions of librsvg.",
+      "status": "not-applicable",
+      "reason": "Icons of upstream's own packages; ours install none of them."
+    },
+    {
       "version": "3.1.0",
       "section": "Added",
       "text": "Added a Connection Details panel showing VPN information and live upload and download activity.",
@@ -100,7 +561,7 @@
       "section": "Improved",
       "text": "Made sign-in errors clearer and added recovery options within the app.",
       "status": "no-action",
-      "reason": "Error texts of the GUI and recovery options in the app. The only error text we parse (legacy TLS renegotiation) is guarded by contract items tls-legacy-* and code-tls-classifier."
+      "reason": "Error texts of the GUI and recovery options in the app. The service reads none of them."
     },
     {
       "version": "3.1.0",
@@ -247,12 +708,8 @@
       "version": "3.0.3",
       "section": "Fixed",
       "text": "Fixed legacy TLS configuration while preserving device identities.",
-      "status": "tested",
-      "reason": "gpclient v3 prints the legacy renegotiation text that makes the service retry with --fix-openssl.",
-      "tests": [
-        "tests/unit/test_openssl_retry.py::test_v3_legacy_tls_error_triggers_retry",
-        "tests/unit/test_openssl_retry.py::test_v3_unrelated_tls_error_does_not_trigger_retry"
-      ]
+      "status": "no-action",
+      "reason": "The service read the legacy renegotiation error and restarted gpclient with --fix-openssl. Upstream 3.3.0 made the option useless and the retry was removed, see that version."
     },
     {
       "version": "3.0.3",

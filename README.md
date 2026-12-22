@@ -386,7 +386,7 @@ Older versions added `resolve [!UNAVAIL=return]` to the `hosts:` line of `/etc/n
 
 - GNOME plugins: `libglib2.0-dev`, `libnm-dev`, `libgtk-3-dev`, `libgtk-4-dev`, `libnma-dev`
 - Plasma plugin: `cmake`, `extra-cmake-modules`, `plasma-nm-dev`, Qt5 libraries
-- VPN client: `cargo` (Rust), `libssl-dev`, `libopenconnect-dev`
+- VPN client: `cargo` (Rust), `libopenconnect-dev`
 
 ### Build
 
@@ -414,7 +414,7 @@ cd plugins/plasma && ./build.sh  # Build only Plasma plugin
 
 ## GlobalProtect-openconnect version
 
-Upstream version: [`v3.2.0`](https://github.com/yuezk/GlobalProtect-openconnect/releases/tag/v3.2.0)
+Upstream version: [`v3.8.0`](https://github.com/yuezk/GlobalProtect-openconnect/releases/tag/v3.8.0)
 
 The `external/GlobalProtect-openconnect` submodule is pinned to a release tag,
 never to upstream `main`.

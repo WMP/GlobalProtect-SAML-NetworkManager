@@ -1,7 +1,7 @@
 {
-  "tag": "v3.2.0",
-  "commit": "915c130c708582a61bbd5ccf747f94347d732364",
-  "version": "3.2.0",
+  "tag": "v3.8.0",
+  "commit": "d16705f0e5666ed9462c0739c4fbf2a7b5dd5b86",
+  "version": "3.8.0",
   "items": [
     {
       "id": "log-json-level",
@@ -171,14 +171,14 @@
     {
       "id": "callback-handler-desktop",
       "kind": "anchor",
-      "path": "crates/auth/src/callback.rs",
+      "path": "crates/auth/src/callback/xdg.rs",
       "text": "gpgui.desktop",
       "used_by": "service/nm-gpclient-service.py: browser callback handling (scripts/browser-wrapper.sh)"
     },
     {
       "id": "callback-mime-type",
       "kind": "anchor",
-      "path": "crates/auth/src/callback.rs",
+      "path": "crates/auth/src/callback/xdg.rs",
       "text": "x-scheme-handler/globalprotectcallback",
       "used_by": "debian/rules: gpgui.desktop; scripts/browser-wrapper.sh"
     },
@@ -445,7 +445,7 @@
       "id": "code-tunnel-address-display",
       "kind": "block",
       "role": "code",
-      "path": "crates/gpapi/src/session/tunnel.rs",
+      "path": "crates/gpapi/src/session/desktop/tunnel.rs",
       "start": "pub fn display(&self) -> String {",
       "sha256": "4b0d7bf9da4f7a10c26a98edf67853328bc667fe614268ed2ab802bee214e5bc",
       "used_by": "service/nm-gpclient-service.py: TUNNEL_MESSAGE_RE"
@@ -456,7 +456,7 @@
       "role": "code",
       "path": "apps/gpclient/src/connect/credential.rs",
       "start": "pub(super) async fn obtain_credential(",
-      "sha256": "07bf58eaa1aabd790cc6d1c2ea2a0dc558fecda8b937b99123d6d29392ecd82c",
+      "sha256": "1663bd96bd0fc06473ae9b07b6e6fbc99c11b23fd39092567eb77b8c00d6a718",
       "used_by": "service/nm-gpclient-service.py: AUTH_BANNER_RE, credentials prompt detection"
     },
     {
@@ -473,8 +473,8 @@
       "kind": "block",
       "role": "code",
       "path": "crates/gpapi/src/portal/prelogin.rs",
-      "start": "fn parse_res_xml(",
-      "sha256": "57157b59d671dde230678903396faaebeb10102c20d7d98be3e083854b27a74b",
+      "start": "pub fn parse_prelogin_response(",
+      "sha256": "f84fdd1ce26bb8578c3b32d33412c69faaa9bc018c49f52fb6cb6f83098599e0",
       "used_by": "service/nm-gpclient-service.py: credentials prompt detection (labels, banner)"
     },
     {
@@ -483,7 +483,7 @@
       "role": "code",
       "path": "apps/gpclient/src/connect/gateway.rs",
       "start": "async fn login_gateway(",
-      "sha256": "5cfe0ca90a0ac058c41b6b8ab63a3dcd0e63a0e4d09ec6f67e79b70bccbea2e5",
+      "sha256": "183701bac5e63f916a056002bde467be65ece77bbd9213a1994178579dd9f19c",
       "used_by": "service/nm-gpclient-service.py: OTP prompt detection (MFA)"
     },
     {
@@ -492,7 +492,7 @@
       "role": "code",
       "path": "apps/gpclient/src/connect/mod.rs",
       "start": "async fn connect_portal_with_prelogin(",
-      "sha256": "49e7f896f9233c16b1950d4f9828ba5b9088fb8b43b356a5efcd8cbfa1eda0e4",
+      "sha256": "c1baf625b34d1cbf4aa8594d8c1a6c6746e29fb4411f05f52769ae8d750dec5e",
       "used_by": "service/nm-gpclient-service.py: GATEWAY_CHOSEN_RE, gateway selection"
     },
     {
@@ -508,9 +508,9 @@
       "id": "code-ensure-callback-handler",
       "kind": "block",
       "role": "code",
-      "path": "crates/auth/src/callback.rs",
-      "start": "#[cfg(any(target_os = \"linux\", target_os = \"freebsd\", target_os = \"openbsd\"))]\npub fn ensure_auth_callback_handler()",
-      "sha256": "9776f7753517995c3a43925c74595ea96096754ace7c8f13ad62e4788f2b23e3",
+      "path": "crates/auth/src/callback/xdg.rs",
+      "start": "pub fn ensure_auth_callback_handler(",
+      "sha256": "3823550ca471a8ee36fbf9b153d72a32c33a3e74262b622cd6ca72e64a83adbd",
       "used_by": "scripts/browser-wrapper.sh: xdg-mime handler for globalprotectcallback; debian/control: xdg-utils"
     },
     {
@@ -528,7 +528,7 @@
       "role": "code",
       "path": "apps/gpclient/src/connect/internal.rs",
       "start": "async fn run_internal_session(",
-      "sha256": "300da6bb01b96e56561f5a36233ab3a3f0ea826029319f24cc6745829bf02c4d",
+      "sha256": "85aea029b1f51b202e1362975ed98fb651926358c7dabe0c94e0c5bd88af32ad",
       "used_by": "service/nm-gpclient-service.py: INTERNAL_NETWORK_RE"
     },
     {
@@ -598,7 +598,7 @@
       "id": "test-replaces_any_other_callback_handler",
       "kind": "block",
       "role": "test",
-      "path": "crates/auth/src/callback.rs",
+      "path": "crates/auth/src/callback/xdg.rs",
       "start": "fn replaces_any_other_callback_handler(",
       "sha256": "edcc0f610f178e7cee29ad71d5868c7a21eb91a4656c4ba25efcb98e61b53858",
       "used_by": "scripts/browser-wrapper.sh: callback handler"
@@ -679,7 +679,7 @@
       "id": "cargo-inquire",
       "kind": "cargo-lock",
       "package": "inquire",
-      "version": "0.9.4",
+      "version": "0.9.5",
       "used_by": "service/nm-gpclient-service.py: ScreenBuffer, EscapeTokenizer, OutputScanner, SELECT_HELP_RE, detect_screen_prompt (model the inquire rendering)"
     },
     {
@@ -693,7 +693,7 @@
       "id": "cargo-unicode-width",
       "kind": "cargo-lock",
       "package": "unicode-width",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "used_by": "service/nm-gpclient-service.py: ScreenBuffer (cell width)"
     }
   ]
